@@ -1,0 +1,70 @@
+{
+  "stage": 1,
+  "action": "LeanEinstein.V37Substrate.action",
+  "status": "verified; signed off",
+  "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "scope": "native centered equations and exact populated body/reference on the infinite C19 lattice",
+  "source": "positive excess on eight sites; all sufficiently small positive strengths; common ambient density and step 1/19",
+  "limit": "large radius at fixed spacing and source strength, screened clock tail",
+  "verification": {
+    "commands": [
+      "lake build",
+      "lake env lean tools/Stage1Audit.lean"
+    ],
+    "build_jobs": 3257,
+    "project_artifacts_at_build_start": "empty",
+    "third_party_dependencies": "pinned, cached",
+    "axioms": {
+      "LeanEinstein.Stage1.equations_of_motion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanEinstein.Stage1.potential_split": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanEinstein.Stage1.bond_reciprocal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanEinstein.Stage1.incident_is_native": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanEinstein.Stage1.core_card": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanEinstein.Stage1.matched_free_histories": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "sha256_normalized_lf": {
+    "LeanEinstein.lean": "f80a1b3fa4ec9b7fc3ee7cb7dad7490d67c680517513ba7bfd9e77f47f7369c3",
+    "tools/Stage1Audit.lean": "e530168ad94b6d1f6a1d89db70b4afa5bc9b541f2e074bcb3e2513ab97db9763",
+    "lakefile.toml": "f21172cc230583b1cb86b35c16b7b2491f59db5fe6a239b907a3aae5ee6d1946",
+    "lake-manifest.json": "bb299bc7a40b843f2d3ad60f4e957963a29777453f5a972cf1dbe19b0cb33d00",
+    "lean-toolchain": "8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a",
+    "LeanEinstein/Stage1/Equations.lean": "03df4904fe92e9e038e58c499874390eba3d00a6541667a5df6bd52c29cca641",
+    "LeanEinstein/Stage1/Histories.lean": "e391ed457eb7021fe61223b31f5a6621b2127c72278f7006dc8d6a3a0e42ab52",
+    "LeanEinstein/Stage1/OrbitTools.lean": "7d8ca304b85eb5ee5a41e64fa4c3ce2b0c8a463087434aa6ffb70a50eed6d70b",
+    "LeanEinstein/Stage1/RadialProfile.lean": "4bb1229f7525976724ea26de0ff7ce88cff42d8326e0b626a34df6c74739567e",
+    "LeanEinstein/Stage1/VariationalTools.lean": "b0cd47bec2fc79bca85267d407cc145b83fd372c6e28cefefebb2057c36a593d",
+    "LeanEinstein/Stage1.lean": "3030d6a079066a7373b1d4182abe7b52882479096a7889afd1dc0dcebb3b56f2",
+    "LeanEinstein/V37Substrate.lean": "4867edadd217af1c685b66e9ccbb1016a7a6c1e7bc15eec0a6dc5ec0f17890d7"
+  },
+  "sign_off": {
+    "by": "G. D. Partin",
+    "date": "2026-12-05",
+    "scope": "Stage 1 native equations and matched free histories"
+  }
+}
