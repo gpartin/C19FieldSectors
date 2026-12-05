@@ -15,7 +15,7 @@ The action is `LeanEinstein.V37Substrate.action`. On any finite reciprocal C19 l
 
 The paired theorem holds at every committed layer. The reference has χ magnitude 10 and uniform positive Ψ density determined by the action's stationarity condition. Both histories use the same dimensionless timestep 1/19. For every sufficiently small positive source strength N, the body has precisely N more Ψ density at each of eight sites and the reference density everywhere else. Its χ magnitude is lower in the core and tends to 10 with distance. The matter phase evolves freely. The static χ profile solves its own variational equation. No sites are held fixed during evolution.
 
-The far-field statement is at fixed spacing and source strength. On this aligned populated solution the inverse-distance clock coefficient vanishes. Stage 1 proves admissibility. Stage 2 must derive a nonzero energy-sourced clock potential on an admissible family. For the proposed continuum derivation take the weak-source derivative on each mesh before refining at fixed physical positions, using the same ambient population and clock calibration. The numerical timestep, physical time unit and inhabitant clock rate have separate meanings.
+The far-field statement is at fixed spacing and source strength. On this aligned populated solution the inverse-distance clock coefficient vanishes. Stage 1 proves admissibility. Stage 2 below derives a nonzero energy-sourced clock potential on a second populated family. For the proposed continuum derivation take the weak-source derivative on each mesh before refining at fixed physical positions, using the same ambient population and clock calibration. The numerical timestep, physical time unit and inhabitant clock rate have separate meanings.
 
 The audit checks the finite equations, directed-bond decomposition and reciprocity, the local-energy identity, the eight-site count, and the matched free histories against Lean’s standard axiom allowlist. The standalone build and all six axiom checks passed. G. D. Partin signed off on Stage 1 on 2026-12-05. [Verification record](results/stage1/verification.json)
 
@@ -28,3 +28,39 @@ The audit checks the finite equations, directed-bond decomposition and reciproci
 5. Assemble the sourced static weak-field Einstein equation in the continuum.
 
 Each stage requires proof and sign-off before release.
+
+## Stage 2 · Energy sources the weak-field clock
+
+Stage 1's body has a vanishing inverse-distance clock coefficient in its populated exterior. A different occupied state of the same action has a nonzero coefficient. Both native fields rotate along a common internal direction. The distant χ amplitude is 16 and the spacing and time conventions are inherited from Stage 1. The radius 16 is a chosen reference preparation. Given that radius, the cancellation condition below fixes its population. The proof assumes this preparation.
+
+Write `y = |χ|²`, `p = |Ψ|²`, `w(y) = 3(y−361)⁵/19⁸`, and `m = w′(256)`. The homogeneous Euler row sets the squared χ frequency to `K = p₀ + w(256)`. Independently, summing the two kinetic terms and the onsite energy of that motion gives the bulk energy `(y−361)⁶/(4·19⁸) + yp + 3p²/4 + Ky/2`. The directed χ bonds also contribute to the exact local energy. They start at second order about the homogeneous state. The exterior-area term vanishes on the aligned family.
+
+On that family the coefficient of a local clock perturbation in the first energy variation vanishes when `m(256 + 3p₀/2) = K + p₀/2`. Solving gives `p₀ ≈ 22.2090` and `K ≈ 19.9546`. These are state data. The V3.7 action and its coefficients are exactly those released in Stage 1.
+
+The remaining first-order term is `E₁ = 12D Ld₁`, where `D = 256 + 3p₀/2`, `L` is the positive normalized C19 operator, and `d₁` is the fractional clock deficit relative to the distant clock. For the lattice fundamental solution, the independently read energy derivative is positive on one site and zero elsewhere. The matched reference has positive Ψ everywhere, and all sufficiently weak perturbed histories retain positive Ψ at every site and every time. They obey the released Euler equations at every update. The clock returns to the same calibration at infinity.
+
+At fixed spacing, `r d₁ → M/(4π·12D)` with `M = 12D/16` in the theorem's source-strength units. At fixed physical separation, the proof differentiates first on each mesh and then refines with fixed physical source strength. The large-distance and refinement limits are distinct.
+
+### The extended-body result
+
+**Stage 2 establishes the static, first-order source law for the declared clock on the rotating populated family.** Place a bounded distribution of material into its containing cells at each mesh spacing. The first variation of the native two-layer energy determines its physical energy measure, `dE₁ = (12D/16) dμ`, where μ is the input material measure in physical space. This calculation includes both fields, the onsite energy and the directed bonds. The source for the clock equation is that measured excess energy.
+
+With the far clock held at 16/19, write `d₁` for the positive fractional clock dent and `Φ = −d₁`. The continuum result in three-dimensional space is
+
+```text
+ΔΦ = E₁/(12D)                         (Poisson equation in Green form)
+d₁(y) = ∫ dE₁(x) / (4π · 12D · |y−x|)
+lim |y| d₁(y) = total E₁ / (4π · 12D)   as |y| → ∞
+```
+
+The same integral covers the source, its surface and its exterior wherever the detector carries no point mass and inverse distance is integrable against the material measure. The solid-ball theorem discharges this condition for **every** observation point of a uniform three-dimensional ball of any positive radius, including its centre. Inside the body, the answer depends on the distribution of energy. Only the far-field coefficient is determined by total energy alone. [General body and total-mass limit](LeanEinstein/Stage2/BodyContinuum.lean) · [Solid ball](LeanEinstein/Stage2/SolidBody.lean)
+
+At spacing `a`, first differentiate the same freely evolving history with respect to physical source strength. The physical cell mass is `a` times the derivative of its native site energy with respect to physical source strength, evaluated on the history with lattice strength `s/a`. Divide cell mass by `a³` to obtain density. The positive C19 Laplacian of the measured dent divided by `a²` equals that density divided by `12D` at **every site**. On refinement, both cell energy and clock curvature converge when tested against bounded continuous functions. The independent stencil calculation recovers minus the trace of the ordinary Hessian on smooth functions. The Green-function limit determines the clock itself, including at interior points. This is a weak-source result on each mesh followed by a mesh limit. [Native measurements](LeanEinstein/Stage2/Extended.lean) · [Continuum stencil](LeanEinstein/Stage2/Stencil.lean)
+
+A converse theorem starts from any bounded, decaying perturbation on this family with compactly supported measured first-order energy. The native C19 equation and the calibration at infinity uniquely determine the clock profile. The local energy used for this measurement sums to the V3.7 kinetic plus potential energy on a finite lattice, with the directed bonds counted exactly as in the action. The continuum coupling uses the mesh and energy units stated above. [Source and uniqueness proofs](LeanEinstein/Stage2/SourceAudit.lean)
+
+**Clock interpretation.** The framework defines the clock reading as χ magnitude divided by 19. Lean proves that the χ phase advances by the same factor at every site on these histories, even where the magnitude varies. Identifying this readout with the ticking of a freely running inhabitant clock requires a separate physical argument. The released inverse-distance law applies to the declared magnitude readout.
+
+The localization statement concerns first-order excess total energy. The freely running Ψ and χ can vary outside the body. The construction uses the selected rotating reference and prepared initial data. The spatial metric is the subject of Stage 3.
+
+Run `lake build`, `lake env lean tools/Stage1Audit.lean`, and `lake env lean tools/Stage2Audit.lean`. [Stage 2 verification](results/stage2/verification.json) · [Red-team findings](results/stage2/REVIEW.md)
