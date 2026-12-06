@@ -4,6 +4,12 @@ The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), 
 
 **Stage 2 covers three results from the same V3.7 action.** A solid sphere produces a weak inverse-distance clock dent. The four-face corkscrew yields a source-free Maxwell wave. The free Dirac sector includes a positive-frequency rest mode with zero current. Each result specifies the state on which it holds. [Stage 2 proof and scope](results/stage2/THREE_SECTORS.md)
 
+## Paper and archived proof version
+
+Greg Partin (2026). *Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action*, version V1.0. Zenodo. [DOI 10.5281/zenodo.24899715](https://doi.org/10.5281/zenodo.24899715)
+
+The [v1.0.0 source tag](https://github.com/gpartin/LeanEinsteinDerivation/tree/v1.0.0) identifies commit `e30a7ca6ec72e5f1f3bb55879993af4def112fe8`, the upstream Stage 2 proof imported in [LeanPool PR #1194](https://github.com/LeanPool/lean-pool/pull/1194).
+
 ## Stage 1 verification
 
 Run the two commands from this checkout with the recorded Lean toolchain and pinned Mathlib. Stage 1 imports only local Einstein modules and Mathlib. The default build also checks the Stage 2 bridge to the pinned Dirac package.
