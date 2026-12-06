@@ -66,26 +66,26 @@ theorem measured_cells (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ c
     let u := potential cut p
     (∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory u (s/a)) ∧
       ∀ n, (∀ j, 0 < density ((bodyHistory u (s/a) n).psi j)) ∧
-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory u (s/a) n) j) cofinite (𝓝 (16/19))) ∧
-    (∀ i, cellEnergy u a t i = (12*D/16)*p i) ∧
-    (∀ i, cellDent u a t i = u i/a/16) ∧
+        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory u (s/a) n) j) cofinite (𝓝 (χref/19))) ∧
+    (∀ i, cellEnergy u a t i = (12*D/χref)*p i) ∧
+    (∀ i, cellDent u a t i = u i/a/χref) ∧
     ∀ i, FlatClock.L (cellDent u a t) i / a^2 =
       (cellEnergy u a t i/a^3)/(12*D) := by
   intro u
   obtain ⟨row,hb,hd⟩ := potential_facts cut p out
   have res := measured_body u hb hd t
   have ds := (hasDerivAt_id' (0:ℝ)).div_const a
-  have energy i : cellEnergy u a t i=(12*D/16)*p i := by
+  have energy i : cellEnergy u a t i=(12*D/χref)*p i := by
     have h : HasDerivAt (fun s => nativeEnergy (bodyHistory u s t) (bodyHistory u s (t+1)) i)
-        (12*D*FlatClock.L u i/16) ((0:ℝ)/a) := by simpa using res.1 i
+        (12*D*FlatClock.L u i/χref) ((0:ℝ)/a) := by simpa using res.1 i
     have hc := ((h.comp 0 ds).const_mul a).deriv
     unfold cellEnergy
     refine hc.trans ?_
-    change a * (12*D*FlatClock.L (potential cut p) i/16 * (1/a))=_
+    change a * (12*D*FlatClock.L (potential cut p) i/χref * (1/a))=_
     rw [row]
     field_simp [ha.ne']
-  have dent i : cellDent u a t i=u i/a/16 := by
-    have h : HasDerivAt (fun s => bodyDent u s t i) (u i/16) ((0:ℝ)/a) := by simpa using res.2 i
+  have dent i : cellDent u a t i=u i/a/χref := by
+    have h : HasDerivAt (fun s => bodyDent u s t i) (u i/χref) ((0:ℝ)/a) := by simpa using res.2 i
     have hc := (h.comp 0 ds).deriv
     unfold cellDent
     refine hc.trans ?_
@@ -95,14 +95,14 @@ theorem measured_cells (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ c
     filter_upwards [pull.eventually (body_histories u hb hd)] with s hs
     exact ⟨hs.1,fun n => ⟨(hs.2 n).1,(hs.2 n).2.2⟩⟩
   · intro i
-    have lap : FlatClock.L (cellDent u a t) i = FlatClock.L u i/a/16 := by
+    have lap : FlatClock.L (cellDent u a t) i = FlatClock.L u i/a/χref := by
       unfold FlatClock.L radialLaplacian
       simp_rw [dent,Finset.sum_div]
       apply Finset.sum_congr rfl
       intro j _
       ring
     rw [lap,energy]
-    change FlatClock.L (potential cut p) i/a/16/a^2=_
+    change FlatClock.L (potential cut p) i/a/χref/a^2=_
     rw [row]
     field_simp [ha.ne', background_interior.2.1.ne']
 

@@ -50,12 +50,12 @@ theorem solid_ball (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
     let u n := bodyProfile μ (ballPosition R) R (a n)
     (∀ n, ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory (u n) (s/a n)) ∧
       ∀ k, (∀ j, 0 < V37Substrate.density ((bodyHistory (u n) (s/a n) k).psi j)) ∧
-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝 (16/19))) ∧
-    (∀ n i, cellEnergy (u n) (a n) t i = (12*D/16)*loadAt μ (ballPosition R) (a n) i) ∧
+        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝 (χref/19))) ∧
+    (∀ n i, cellEnergy (u n) (a n) t i = (12*D/χref)*loadAt μ (ballPosition R) (a n) i) ∧
     (∀ n i, FlatClock.L (cellDent (u n) (a n) t) i/(a n)^2 =
        (cellEnergy (u n) (a n) t i/(a n)^3)/(12*D)) ∧
     ∀ y : PhysicalSpace, Tendsto (fun n => cellDent (u n) (a n) t (cellOf (a n) y)) atTop
-      (𝓝 (∫ x, (12*D/16)/(4*Real.pi*(12*D)*‖y-x‖) ∂μ)) := by
+      (𝓝 (∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y-x‖) ∂μ)) := by
   classical
   intro μ u
   let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall (0:PhysicalSpace) R).measure_lt_top.ne
@@ -81,10 +81,10 @@ theorem solid_ball_energy_and_tail (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : 
     let u n := bodyProfile μ (ballPosition R) R (a n)
     (∀ f : PhysicalSpace → ℝ, Continuous f → ∀ B : ℝ, (∀ z, |f z| ≤ B) →
       Tendsto (fun n => ∑ i ∈ cover R (a n), f (a n • vectorOf i)*cellEnergy (u n) (a n) t i)
-        atTop (𝓝 ((12*D/16)*(∫ x, f x ∂μ)))) ∧
+        atTop (𝓝 ((12*D/χref)*(∫ x, f x ∂μ)))) ∧
     ∀ y : ℕ → PhysicalSpace, Tendsto (fun n => ‖y n‖) atTop atTop →
-      Tendsto (fun n => ‖y n‖ * ∫ x, (12*D/16)/(4*Real.pi*(12*D)*‖y n-x‖) ∂μ) atTop
-        (𝓝 (((12*D/16)*μ.real univ)/(4*Real.pi*(12*D)))) := by
+      Tendsto (fun n => ‖y n‖ * ∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y n-x‖) ∂μ) atTop
+        (𝓝 (((12*D/χref)*μ.real univ)/(4*Real.pi*(12*D)))) := by
   intro μ u
   let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall (0:PhysicalSpace) R).measure_lt_top.ne
   constructor

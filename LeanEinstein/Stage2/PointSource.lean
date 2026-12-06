@@ -26,7 +26,7 @@ sufficiently small strength, for all times and sites with a common clock at infi
 theorem point_histories : ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (history s) ∧
     ∀ n, (∀ i, 0 < density ((history s n).psi i)) ∧
       (∀ i, V37CycleClockLoad.clock (history s n) i = radius s (c19SliceKernel i)/19) ∧
-      Tendsto (fun i => V37CycleClockLoad.clock (history s n) i) cofinite (𝓝 (16/19)) := by
+      Tendsto (fun i => V37CycleClockLoad.clock (history s n) i) cofinite (𝓝 (χref/19)) := by
   exact body_histories c19SliceKernel point_bound kernel_decay
 
 def relativeDent (s : ℝ) (n : ℕ) (i : Site) := bodyDent c19SliceKernel s n i
@@ -35,12 +35,12 @@ def relativeDent (s : ℝ) (n : ℕ) (i : Site) := bodyDent c19SliceKernel s n i
 measured two-layer energies. The exact nonlinear energy is never prescribed. -/
 theorem measured_point_response (n : ℕ) :
     (∀ i, HasDerivAt (fun s => nativeEnergy (history s n) (history s (n+1)) i)
-      (if i=0 then 12*D/16 else 0) 0) ∧
-    (∀ i, HasDerivAt (fun s => relativeDent s n i) (c19SliceKernel i/16) 0) ∧
+      (if i=0 then 12*D/χref else 0) 0) ∧
+    (∀ i, HasDerivAt (fun s => relativeDent s n i) (c19SliceKernel i/χref) 0) ∧
     Tendsto (fun i => latticeRadius i * deriv (fun s => relativeDent s n i) 0) cofinite
-      (𝓝 ((12*D/16)/(4*Real.pi*(12*D)))) := by
+      (𝓝 ((12*D/χref)/(4*Real.pi*(12*D)))) := by
   have measured := measured_body c19SliceKernel point_bound kernel_decay n
-  have clock (i : Site) : HasDerivAt (fun s => relativeDent s n i) (c19SliceKernel i/16) 0 :=
+  have clock (i : Site) : HasDerivAt (fun s => relativeDent s n i) (c19SliceKernel i/χref) 0 :=
     measured.2 i
   refine ⟨?_,clock,?_⟩
   · intro i
@@ -48,7 +48,7 @@ theorem measured_point_response (n : ℕ) :
     rw [show FlatClock.L c19SliceKernel i = _ from c19_slice_kernel_fundamental i] at e
     split_ifs at e ⊢ <;> simpa [history] using e
   · simp only [(clock _).deriv,← mul_div_assoc]
-    convert c19_slice_kernel_asymptotic.div_const 16 using 2
+    convert c19_slice_kernel_asymptotic.div_const χref using 2
     field_simp [background_interior.2.1.ne',Real.pi_ne_zero]
 
 
@@ -59,12 +59,12 @@ theorem continuum_point (n : ℕ) (spacing : ℕ → ℝ) (offset : ℕ → Site
     {d : ℝ} (hd : 0 < d)
     (sep : Tendsto (fun j => spacing j*latticeRadius (offset j)) atTop (𝓝 d)) :
     Tendsto (fun j => deriv (fun s => relativeDent (s/spacing j) n (offset j)) 0)
-      atTop (𝓝 (((12*D/16)/(4*Real.pi*(12*D)))/d)) := by
+      atTop (𝓝 (((12*D/χref)/(4*Real.pi*(12*D)))/d)) := by
   have pr j : HasDerivAt (fun s => relativeDent (s/spacing j) n (offset j))
-      ((c19SliceKernel (offset j)/16)*(1/spacing j)) 0 := by
+      ((c19SliceKernel (offset j)/χref)*(1/spacing j)) 0 := by
     have hc := (measured_point_response n).2.1 (offset j)
     have e : (0:ℝ)/spacing j=0 := zero_div _
-    have hc' : HasDerivAt (fun t : ℝ => relativeDent t n (offset j)) (c19SliceKernel (offset j)/16) ((0:ℝ)/spacing j) := by rwa [e]
+    have hc' : HasDerivAt (fun t : ℝ => relativeDent t n (offset j)) (c19SliceKernel (offset j)/χref) ((0:ℝ)/spacing j) := by rwa [e]
     have comp := hc'.comp (0:ℝ) ((hasDerivAt_id' (0:ℝ)).div_const (spacing j))
     exact comp
   let rad := fun j => latticeRadius (offset j)
@@ -80,11 +80,11 @@ theorem continuum_point (n : ℕ) (spacing : ℕ → ℝ) (offset : ℕ → Site
     filter_upwards [grow.eventually_gt_atTop (latticeRadius i)] with j hj
     intro h
     simp [rad,h] at hj
-  have raw := ((c19_slice_kernel_asymptotic.comp away).div sep hd.ne').div_const 16
+  have raw := ((c19_slice_kernel_asymptotic.comp away).div sep hd.ne').div_const χref
   have point := raw.congr' (f₂ := fun j => deriv (fun s => relativeDent (s/spacing j) n (offset j)) 0) (by
     filter_upwards [grow.eventually_gt_atTop 0] with j hj
     rw [(pr j).deriv]
-    change (rad j*c19SliceKernel (offset j)/(spacing j*rad j))/16=_
+    change (rad j*c19SliceKernel (offset j)/(spacing j*rad j))/χref=_
     field_simp [hj.ne',(steps j).ne'])
   convert point using 2
   field_simp [background_interior.2.1.ne',Real.pi_ne_zero,hd.ne']

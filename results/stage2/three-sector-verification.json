@@ -1,0 +1,19 @@
+{
+  "stage": 2,
+  "theorem": "LeanEinstein.Stage2.three_sectors",
+  "source_base": "7a2b8141df12a81eddf45a145e1f284de9ce6426",
+  "dirac_revision": "b9a928a71746a23a154c91f3211110e12fe18a22",
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "action_delta": "none",
+  "sphere_reference_chi": "7565233/500000",
+  "clock_readout": "chi magnitude divided by 19; first-order fractional deficit relative to infinity",
+  "optical_sector": "Either handedness along the chosen axis and transverse frame; exact quarter-turn discrete wave and long-wave continuum branch in vacuum",
+  "matter_sector": "Vacuum transverse linearization; free continuum generator and explicit C19 spatial symbol remainder; spatially uniform rest example",
+  "release_checks": {
+    "default_build": "pass (3932 jobs)",
+    "dependency_revision_check": "pass for every git revision in lake-manifest.json",
+    "axiom_allowlist": ["propext", "Classical.choice", "Quot.sound"],
+    "audits": ["tools/Stage1Audit.lean", "tools/Stage2Audit.lean"],
+    "scope_regressions": ["common_chi_phase_step", "ball_distinct_from_vacuum_launch", "clock_from_measured_energy", "measured_fields", "action_to_dirac"]
+  }
+}

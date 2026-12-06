@@ -24,7 +24,7 @@ private theorem body_admissible (u : Site → ℝ) (bound : BoundedProfile u) :
 theorem body_histories (u : Site → ℝ) (bound : BoundedProfile u) (decay : Tendsto u cofinite (𝓝 0)) : ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory u s) ∧
     ∀ n, (∀ i, 0 < density ((bodyHistory u s n).psi i)) ∧
       (∀ i, V37CycleClockLoad.clock (bodyHistory u s n) i = radius s (u i)/19) ∧
-      Tendsto (fun i => V37CycleClockLoad.clock (bodyHistory u s n) i) cofinite (𝓝 (16/19)) := by
+      Tendsto (fun i => V37CycleClockLoad.clock (bodyHistory u s n) i) cofinite (𝓝 (χref/19)) := by
   filter_upwards [body_admissible u bound] with s hs
   refine ⟨free_family _ s (fun i => (hs i).1) (fun i => (hs i).2.1) (fun i => (hs i).2.2.le),?_⟩
   intro n
@@ -36,22 +36,22 @@ theorem body_histories (u : Site → ℝ) (bound : BoundedProfile u) (decay : Te
     rw [density_aligned_complex_scale _ _ (by simp [density,haloDirection,basis]),
       infinite_clock_density _ _ _ _ (hs i).2.1.le (hs i).2.2.le]
     exact (hs i).2.1
-  · have target : Tendsto (fun i => radius s (u i)/19) cofinite (𝓝 (16/19)) := by
-      simpa [radius] using ((tendsto_const_nhds (x:=(16:ℝ))).sub (decay.const_mul s)).div_const 19
+  · have target : Tendsto (fun i => radius s (u i)/19) cofinite (𝓝 (χref/19)) := by
+      simpa [radius] using ((tendsto_const_nhds (x:=(χref:ℝ))).sub (decay.const_mul s)).div_const 19
     exact target.congr' (Eventually.of_forall fun i => (read i).symm)
 
 def bodyDent (u : Site → ℝ) (s : ℝ) (n : ℕ) (i : Site) :=
-  1 - V37CycleClockLoad.clock (bodyHistory u s n) i / (16/19)
+  1 - V37CycleClockLoad.clock (bodyHistory u s n) i / (χref/19)
 
 /-- Both observables are taken on the same two native layers. -/
 theorem measured_body (u : Site → ℝ) (bound : BoundedProfile u)
     (decay : Tendsto u cofinite (𝓝 0)) (n : ℕ) :
     (∀ i, HasDerivAt (fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n+1)) i)
-      (12*D*FlatClock.L u i/16) 0) ∧
-    (∀ i, HasDerivAt (fun s => bodyDent u s n i) (u i/16) 0) := by
+      (12*D*FlatClock.L u i/χref) 0) ∧
+    (∀ i, HasDerivAt (fun s => bodyDent u s n i) (u i/χref) 0) := by
   have energy (i : Site) := full_first_variation u i
-  have clock (i : Site) : HasDerivAt (fun s => bodyDent u s n i) (u i/16) 0 := by
-    have h := (hasDerivAt_id' (0:ℝ)).mul_const (u i/16)
+  have clock (i : Site) : HasDerivAt (fun s => bodyDent u s n i) (u i/χref) 0 := by
+    have h := (hasDerivAt_id' (0:ℝ)).mul_const (u i/χref)
     rw [one_mul] at h
     apply h.congr_of_eventuallyEq
     filter_upwards [body_histories u bound decay] with s hs

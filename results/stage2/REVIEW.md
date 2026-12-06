@@ -1,8 +1,10 @@
 # Stage 2 top-down review
 
+The findings below concern the source and reference. The current Stage 2 review also covers the approved Maxwell light wave and the free Dirac sector. [Current results and sign-off scope](THREE_SECTORS.md)
+
 | Question | Evidence and result |
 |---|---|
-| Does the proof start with the released action? | Stage 1 gives both centered equations by variation. Stage 2 uses those equations for the source and reference at every layer. Its rotated reference has χ amplitude 16 and a population fixed by cancellation of the local term in the first energy variation. |
+| Does the proof start with the released action? | Stage 1 gives both centered equations by variation. Stage 2 uses those equations for the source and reference at every layer. Its rotated reference has χ amplitude 15.130466 and a population fixed by cancellation of the local term in the first energy variation. |
 | Could the prescribed Green profile account for the result by construction? | The new theorem `clock_from_measured_energy` starts with an arbitrary bounded, decaying tangent on the admitted family. Its measured energy can have any finite support. The discrete maximum principle removes a possible homogeneous remainder. The measured source and boundary value consequently determine the response uniquely. |
 | Is the source truly the native energy? | `energy_allocation` sums the two-layer site observable on any finite C19 lattice and recovers the kinetic and potential energies in V3.7. `native_energy_allocation` identifies the infinite-lattice site expression used for the body. These are accounting identities. Energy conservation for arbitrary discrete histories is a separate assertion. |
 | What physically changes at a site? | The clock readout is defined as χ magnitude divided by 19. The theorem `common_chi_phase_step` proves that χ advances by a common phase multiplier everywhere on this family. The magnitude readout has the inverse-distance response. Interpreting it as inhabitant proper time requires an independent clock argument. |

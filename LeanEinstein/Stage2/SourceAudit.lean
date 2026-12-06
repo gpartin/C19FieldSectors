@@ -33,7 +33,7 @@ theorem common_chi_phase_step (u : Site → ℝ) (s : ℝ) (n : ℕ) (i : Site) 
       ((bodyHistory u s n).chi i) := by
   funext j
   simp [bodyHistory,rotatingLayers,V2.clockAmplitude,c3ScaleComplex,pow_succ]
-  <;> ring
+  ring
 
 private theorem c19_exterior_maximum (u : CubicSite → ℝ) (boundary : Set CubicSite) {L : ℝ}
     (hL : L ≤ 0) (hVac : Tendsto u cofinite (𝓝 L))
@@ -134,10 +134,10 @@ theorem clock_from_measured_energy (u : Site → ℝ) (bounded : BoundedProfile 
   rw [(measured.2 i).deriv]
   have src (j : Site) : c19SliceKernel (i-j) * deriv (fun s => nativeEnergy
       (bodyHistory u s n) (bodyHistory u s (n+1)) j) 0 =
-      (12*D/16)*(c19SliceKernel (i-j)*FlatClock.L u j) := by rw [(measured.1 j).deriv]; ring
+      (12*D/χref)*(c19SliceKernel (i-j)*FlatClock.L u j) := by rw [(measured.1 j).deriv]; ring
   simp_rw [src]
   rw [← Finset.mul_sum, sub_eq_zero.mp uniq]
-  change v i/16 = (12*D/16)*v i/(12*D)
+  change v i/χref = (12*D/χref)*v i/(12*D)
   field_simp [background_interior.2.1.ne']
 
 end

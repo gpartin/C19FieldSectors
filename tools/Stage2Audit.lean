@@ -1,6 +1,7 @@
 import LeanEinstein.Stage2.SolidBody
 import LeanEinstein.Stage2.Stencil
 import LeanEinstein.Stage2.SourceAudit
+import LeanEinstein.Stage2.ThreeSectors
 import Lean.Util.CollectAxioms
 
 open Lean in
@@ -15,7 +16,13 @@ run_cmd do
       ``LeanEinstein.Stage2.solid_ball_energy_and_tail,
       ``LeanEinstein.Stage2.Stencil.native_test_laplacian,
       ``LeanEinstein.Stage2.energy_allocation, ``LeanEinstein.Stage2.native_energy_allocation,
-      ``LeanEinstein.Stage2.common_chi_phase_step, ``LeanEinstein.Stage2.clock_from_measured_energy] do
+      ``LeanEinstein.Stage2.common_chi_phase_step, ``LeanEinstein.Stage2.clock_from_measured_energy,
+      ``LeanEinstein.Stage2.FreeDiracSector.action_agrees, ``LeanEinstein.Stage2.FreeDiracSector.action_to_dirac,
+      ``LeanEinstein.Stage2.FreeDiracSector.rest_mode, ``LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell,
+      ``LeanEinstein.Stage2.CorkscrewMaxwell.propagating_family, ``LeanEinstein.Stage2.CorkscrewMaxwell.approved_pitch,
+      ``LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields, ``LeanEinstein.Stage2.CorkscrewMaxwell.continuum_maxwell,
+      ``LeanEinstein.Stage2.massive_ball_clock, ``LeanEinstein.Stage2.three_sectors,
+      ``LeanEinstein.Stage2.ball_distinct_from_vacuum_launch] do
     let deps ← collectAxioms name
     unless (deps.filter fun ax => !allowed.contains ax).isEmpty do
       throwError "{name} uses unexpected axioms {deps}"
