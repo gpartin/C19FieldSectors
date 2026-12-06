@@ -105,14 +105,14 @@ theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cel
     (C : ℝ) (hc : 1≤C)
     (rounding : ∀ n,∀ᵐ x ∂μ,
       |a n*latticeRadius (detector n-cell n x)-distance x| ≤ C*a n) :
-    Tendsto (fun n => potential (cut n) (cellMass μ (cell n)) (detector n)/a n/16) atTop
-      (𝓝 (∫ x,(12*D/16)/(4*Real.pi*(12*D)*distance x) ∂μ)) := by
+    Tendsto (fun n => potential (cut n) (cellMass μ (cell n)) (detector n)/a n/χref) atTop
+      (𝓝 (∫ x,(12*D/χref)/(4*Real.pi*(12*D)*distance x) ∂μ)) := by
   classical
   obtain ⟨M,hM,kernel⟩ := c19_slice_kernel_inverse_distance_bound
   let off := fun n x => detector n-cell n x
-  let F := fun n x => c19SliceKernel (off n x)/a n/16
+  let F := fun n x => c19SliceKernel (off n x)/a n/χref
   have fm (n) : AEStronglyMeasurable (F n) μ :=
-    ((measurable_of_countable (fun i : Site => c19SliceKernel (detector n-i)/a n/16)).comp (meas n)).aestronglyMeasurable
+    ((measurable_of_countable (fun i : Site => c19SliceKernel (detector n-i)/a n/χref)).comp (meas n)).aestronglyMeasurable
   have dom (n) : ∀ᵐ x ∂μ, ‖F n x‖ ≤ (M*C)*(distance x)⁻¹ := by
     filter_upwards [positive,rounding n] with x dx err
     let z := latticeRadius (off n x)
@@ -122,16 +122,16 @@ theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cel
       change -(C*a n)≤a n*z-distance x at lo
       nlinarith only [lo,mul_nonneg (mul_nonneg (sub_nonneg.mpr hc) zp) (ap n).le]
     have b := (le_div_iff₀ (by linarith : 0<1+z)).mp (kernel (off n x))
-    change ‖c19SliceKernel (off n x)/a n/16‖≤_
-    rw [Real.norm_eq_abs,abs_div,abs_div,abs_of_pos (ap n),abs_of_pos (by norm_num : (0:ℝ)<16),
+    change ‖c19SliceKernel (off n x)/a n/χref‖≤_
+    rw [Real.norm_eq_abs,abs_div,abs_div,abs_of_pos (ap n),abs_of_pos (by norm_num : (0:ℝ)<χref),
       ← div_eq_mul_inv,le_div_iff₀ dx]
-    have eq : |c19SliceKernel (off n x)|/a n/16*distance x =
-        (|c19SliceKernel (off n x)| * distance x)/(16*a n) := by ring
+    have eq : |c19SliceKernel (off n x)|/a n/χref*distance x =
+        (|c19SliceKernel (off n x)| * distance x)/(χref*a n) := by ring
     rw [eq,div_le_iff₀ (by positivity [ap n])]
     have h := mul_le_mul_of_nonneg_left den (abs_nonneg (c19SliceKernel (off n x)))
     nlinarith only [h,mul_le_mul_of_nonneg_right b (mul_nonneg (by linarith : 0≤C) (ap n).le),
       mul_nonneg (mul_nonneg hM (by linarith : 0≤C)) (ap n).le]
-  have limits : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝 ((12*D/16)/(4*Real.pi*(12*D)*distance x))) := by
+  have limits : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝 ((12*D/χref)/(4*Real.pi*(12*D)*distance x))) := by
     filter_upwards [positive,ae_all_iff.mpr rounding] with x dx err
     have dist : Tendsto (fun n => a n*latticeRadius (off n x)) atTop (𝓝 (distance x)) := by
       rw [Metric.tendsto_nhds]
@@ -139,13 +139,13 @@ theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cel
       have sm := (mesh.const_mul C).eventually (gt_mem_nhds (by simpa using hb : C*0<b))
       filter_upwards [sm] with n hn
       exact (err n).trans_lt hn
-    have v := (scaled_green a (fun n => off n x) ap mesh dx dist).div_const 16
+    have v := (scaled_green a (fun n => off n x) ap mesh dx dist).div_const χref
     convert v using 2
     field_simp [background_interior.2.1.ne',Real.pi_ne_zero,dx.ne']
   have lim := tendsto_integral_of_dominated_convergence _ fm (integrableInv.const_mul (M*C)) dom limits
   apply lim.congr' (Eventually.of_forall fun n => ?_)
   rw [← cell_quadrature μ (cell n) (meas n) (cut n) (inside n)
-    (fun i => c19SliceKernel (detector n-i)/a n/16)]
+    (fun i => c19SliceKernel (detector n-i)/a n/χref)]
   simp only [potential,Finset.sum_div]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
@@ -181,13 +181,13 @@ theorem extended_body (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ)
     let u n := bodyProfile μ X R (a n)
     (∀ n, ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory (u n) (s/a n)) ∧
       ∀ k, (∀ j, 0 < density ((bodyHistory (u n) (s/a n) k).psi j)) ∧
-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝 (16/19))) ∧
-    (∀ n i, cellEnergy (u n) (a n) t i = (12*D/16)*loadAt μ X (a n) i) ∧
+        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝 (χref/19))) ∧
+    (∀ n i, cellEnergy (u n) (a n) t i = (12*D/χref)*loadAt μ X (a n) i) ∧
     (∀ n i, FlatClock.L (cellDent (u n) (a n) t) i/(a n)^2 =
       (cellEnergy (u n) (a n) t i/(a n)^3)/(12*D)) ∧
     ∀ y : PhysicalSpace, (∀ᵐ x ∂μ, 0 < ‖y-X x‖) → Integrable (fun x => ‖y-X x‖⁻¹) μ →
       Tendsto (fun n => cellDent (u n) (a n) t (cellOf (a n) y)) atTop
-        (𝓝 (∫ x, (12*D/16)/(4*Real.pi*(12*D)*‖y-X x‖) ∂μ)) := by
+        (𝓝 (∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y-X x‖) ∂μ)) := by
   classical
   intro u
   let cell := fun n x => cellOf (a n) (X x)
@@ -213,7 +213,7 @@ theorem continuum_energy (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ
     (hf : Continuous f) (B : ℝ) (bound : ∀ z, |f z|≤B) :
     Tendsto (fun n => ∑ j ∈ cover R (a n), f (a n • vectorOf j) *
       cellEnergy (bodyProfile μ X R (a n)) (a n) t j) atTop
-      (𝓝 ((12*D/16)*(∫ x, f (X x) ∂μ))) := by
+      (𝓝 ((12*D/χref)*(∫ x, f (X x) ∂μ))) := by
   let F := fun n x => f (a n • vectorOf (cellOf (a n) (X x)))
   have fm n : AEStronglyMeasurable (F n) μ :=
     ((measurable_of_countable (fun j : Site => f (a n • vectorOf j))).comp (cell_meas X hX (a n))).aestronglyMeasurable
@@ -224,7 +224,7 @@ theorem continuum_energy (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ
     simpa using mesh.const_mul 2
   have h := tendsto_integral_of_dominated_convergence (fun _ : Ω => B) fm (integrable_const _)
     (fun n => Eventually.of_forall fun x => bound _) (Eventually.of_forall lim)
-  apply (h.const_mul (12*D/16)).congr' (Eventually.of_forall fun n => ?_)
+  apply (h.const_mul (12*D/χref)).congr' (Eventually.of_forall fun n => ?_)
   rw [← cell_quadrature μ _ (cell_meas X hX _) (cover R (a n)) (fun x => in_cover (ap n) _ (bounded x))
     (fun j => f (a n • vectorOf j)), Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -243,7 +243,7 @@ theorem weak_clock_equation (X : Ω → PhysicalSpace) (hX : Measurable X) (R : 
     let u n := bodyProfile μ X R (a n)
     Tendsto (fun n => ∑ i ∈ cover R (a n), f (a n • vectorOf i) *
       ((FlatClock.L (cellDent (u n) (a n) t) i/(a n)^2)*(a n)^3)) atTop
-      (𝓝 (((12*D/16)*(∫ x, f (X x) ∂μ))/(12*D))) := by
+      (𝓝 (((12*D/χref)*(∫ x, f (X x) ∂μ))/(12*D))) := by
   intro u
   apply ((continuum_energy μ X hX R bounded a ap mesh t f hf B bf).div_const (12*D)).congr'
   filter_upwards with n
@@ -258,8 +258,8 @@ The numerator in the limiting coefficient is its integrated native energy. -/
 theorem total_mass_tail (X : Ω → PhysicalSpace) (hX : Measurable X)
     (R : ℝ) (hb : ∀ x, ‖X x‖ ≤ R) (y : ℕ → PhysicalSpace)
     (escape : Tendsto (fun n => ‖y n‖) atTop atTop) :
-    Tendsto (fun n => ‖y n‖ * ∫ x, (12*D/16)/(4*Real.pi*(12*D)*‖y n-X x‖) ∂μ) atTop
-      (𝓝 (((12*D/16)*μ.real Set.univ)/(4*Real.pi*(12*D)))) := by
+    Tendsto (fun n => ‖y n‖ * ∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y n-X x‖) ∂μ) atTop
+      (𝓝 (((12*D/χref)*μ.real Set.univ)/(4*Real.pi*(12*D)))) := by
   let F := fun n x => ‖y n‖ / ‖y n-X x‖
   have diff n x : |‖y n‖-‖y n-X x‖| ≤ R := by
     have h := abs_norm_sub_norm_le (y n) (y n-X x)
@@ -288,8 +288,8 @@ theorem total_mass_tail (X : Ω → PhysicalSpace) (hX : Measurable X)
   have h := tendsto_integral_filter_of_dominated_convergence (μ:=μ) (F:=F) (f:=fun _ => (1:ℝ))
     (fun _ => (2:ℝ)) (Eventually.of_forall fun n => (measurable_const.div (measurable_const.sub hX).norm).aestronglyMeasurable)
     bound (integrable_const _) (Eventually.of_forall lim)
-  let c := (12*D/16)/(4*Real.pi*(12*D))
-  have fact n : ‖y n‖ * (∫ x, (12*D/16)/(4*Real.pi*(12*D)*‖y n-X x‖) ∂μ) = c*∫ x, F n x ∂μ := by
+  let c := (12*D/χref)/(4*Real.pi*(12*D))
+  have fact n : ‖y n‖ * (∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y n-X x‖) ∂μ) = c*∫ x, F n x ∂μ := by
     rw [← integral_const_mul,← integral_const_mul]
     apply integral_congr_ae
     filter_upwards with x

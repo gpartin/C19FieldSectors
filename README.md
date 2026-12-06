@@ -2,9 +2,11 @@
 
 The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), with the two live complex fields, C19 geometry, unit χ inertia and the sixth-power radial well. This checkout builds the action directly with pinned Mathlib.
 
+**Stage 2 covers three results from the same V3.7 action.** A solid sphere produces a weak inverse-distance clock dent. The four-face corkscrew yields a source-free Maxwell wave. The free Dirac sector includes a positive-frequency rest mode with zero current. Each result specifies the state on which it holds. [Stage 2 proof and scope](results/stage2/THREE_SECTORS.md)
+
 ## Stage 1 verification
 
-Run the two commands from this checkout with the recorded Lean toolchain and pinned Mathlib. The standalone proof imports only local Einstein modules and Mathlib.
+Run the two commands from this checkout with the recorded Lean toolchain and pinned Mathlib. Stage 1 imports only local Einstein modules and Mathlib. The default build also checks the Stage 2 bridge to the pinned Dirac package.
 
 ```text
 lake build
@@ -22,30 +24,34 @@ The audit checks the finite equations, directed-bond decomposition and reciproci
 ## Five-stage order
 
 1. Vary V3.7 and establish admissible native histories.
-2. Relate independently measured native energy to the clock potential.
+2. Derive the sphere’s inverse-distance clock dent, the corkscrew Maxwell wave and the free Dirac equation with its rest mode from V3.7.
 3. Recover spatial geometry from the same histories’ waves and clocks.
 4. Identify the remaining leading momentum and stress on that family.
 5. Assemble the sourced static weak-field Einstein equation in the continuum.
 
 Each stage requires proof and sign-off before release.
 
-## Stage 2 · Energy sources the weak-field clock
+## Stage 2 · Gravity, light and free matter
 
-Stage 1's body has a vanishing inverse-distance clock coefficient in its populated exterior. A different occupied state of the same action has a nonzero coefficient. Both native fields rotate along a common internal direction. The distant χ amplitude is 16 and the spacing and time conventions are inherited from Stage 1. The radius 16 is a chosen reference preparation. Given that radius, the cancellation condition below fixes its population. The proof assumes this preparation.
+Start with the joint theorem [three_sectors](LeanEinstein/Stage2/ThreeSectors.lean). The Maxwell and Dirac waves share the continuum speed √12 in the repository’s units. The Dirac proof uses the pinned public LeanDiracDerivation and checks its full action against the local action. The sphere’s freely rotating populated state and the two wave sectors have distinct hypotheses. Localized electron binding, motion beside the sphere and observational calibration remain separate research questions.
 
-Write `y = |χ|²`, `p = |Ψ|²`, `w(y) = 3(y−361)⁵/19⁸`, and `m = w′(256)`. The homogeneous Euler row sets the squared χ frequency to `K = p₀ + w(256)`. Independently, summing the two kinetic terms and the onsite energy of that motion gives the bulk energy `(y−361)⁶/(4·19⁸) + yp + 3p²/4 + Ky/2`. The directed χ bonds also contribute to the exact local energy. They start at second order about the homogeneous state. The exterior-area term vanishes on the aligned family.
+### Energy sources the weak-field clock
 
-On that family the coefficient of a local clock perturbation in the first energy variation vanishes when `m(256 + 3p₀/2) = K + p₀/2`. Solving gives `p₀ ≈ 22.2090` and `K ≈ 19.9546`. These are state data. The V3.7 action and its coefficients are exactly those released in Stage 1.
+Stage 1's body has a vanishing inverse-distance clock coefficient in its populated exterior. A different occupied state of the same action has a nonzero coefficient. Both native fields rotate along a common internal direction. The distant χ amplitude is A = 15.130466 and the spacing and time conventions are inherited from Stage 1. This starting amplitude was selected from one finite redshift comparison. Given that radius, the cancellation condition below fixes its population. The proof assumes this preparation. The earlier public example used amplitude 16. The present example fixes 15.130466 as initial data and makes no claim that observations determine this value.
 
-The remaining first-order term is `E₁ = 12D Ld₁`, where `D = 256 + 3p₀/2`, `L` is the positive normalized C19 operator, and `d₁` is the fractional clock deficit relative to the distant clock. For the lattice fundamental solution, the independently read energy derivative is positive on one site and zero elsewhere. The matched reference has positive Ψ everywhere, and all sufficiently weak perturbed histories retain positive Ψ at every site and every time. They obey the released Euler equations at every update. The clock returns to the same calibration at infinity.
+Write `y = |χ|²`, `p = |Ψ|²`, `w(y) = 3(y−361)⁵/19⁸`, and `m = w′(A²)`. The homogeneous Euler row sets the squared χ frequency to `K = p₀ + w(A²)`. Independently, summing the two kinetic terms and the onsite energy of that motion gives the bulk energy `(y−361)⁶/(4·19⁸) + yp + 3p²/4 + Ky/2`. The directed χ bonds also contribute to the exact local energy. They start at second order about the homogeneous state. The exterior-area term vanishes on the aligned family.
 
-At fixed spacing, `r d₁ → M/(4π·12D)` with `M = 12D/16` in the theorem's source-strength units. At fixed physical separation, the proof differentiates first on each mesh and then refines with fixed physical source strength. The large-distance and refinement limits are distinct.
+On that family the coefficient of a local clock perturbation in the first energy variation vanishes when `m(A² + 3p₀/2) = K + p₀/2`. Solving gives `p₀ ≈ 62.546867` and `K ≈ 55.449507`. These are state data. The V3.7 action and its coefficients are exactly those released in Stage 1.
+
+The remaining first-order term is `E₁ = 12D Ld₁`, where `D = A² + 3p₀/2`, `L` is the positive normalized C19 operator, and `d₁` is the fractional clock deficit relative to the distant clock. For the lattice fundamental solution, the independently read energy derivative is positive on one site and zero elsewhere. The matched reference has positive Ψ everywhere, and all sufficiently weak perturbed histories retain positive Ψ at every site and every time. They obey the released Euler equations at every update. The clock returns to the same calibration at infinity.
+
+At fixed spacing, `r d₁ → M/(4π·12D)` with `M = 12D/A` in the theorem's source-strength units. At fixed physical separation, the proof differentiates first on each mesh and then refines with fixed physical source strength. The large-distance and refinement limits are distinct.
 
 ### The extended-body result
 
-**Stage 2 establishes the static, first-order source law for the declared clock on the rotating populated family.** Place a bounded distribution of material into its containing cells at each mesh spacing. The first variation of the native two-layer energy determines its physical energy measure, `dE₁ = (12D/16) dμ`, where μ is the input material measure in physical space. This calculation includes both fields, the onsite energy and the directed bonds. The source for the clock equation is that measured excess energy.
+**Stage 2 establishes the static, first-order source law for the declared clock on the rotating populated family.** Place a bounded distribution of material into its containing cells at each mesh spacing. The first variation of the native two-layer energy determines its physical energy measure, `dE₁ = (12D/A) dμ`, where μ is the input material measure in physical space. This calculation includes both fields, the onsite energy and the directed bonds. The source for the clock equation is that measured excess energy.
 
-With the far clock held at 16/19, write `d₁` for the positive fractional clock dent and `Φ = −d₁`. The continuum result in three-dimensional space is
+With the far clock held at A/19, write `d₁` for the positive fractional clock dent and `Φ = −d₁`. The continuum result in three-dimensional space is
 
 ```text
 ΔΦ = E₁/(12D)                         (Poisson equation in Green form)
@@ -63,4 +69,4 @@ A converse theorem starts from any bounded, decaying perturbation on this family
 
 The localization statement concerns first-order excess total energy. The freely running Ψ and χ can vary outside the body. The construction uses the selected rotating reference and prepared initial data. The spatial metric is the subject of Stage 3.
 
-Run `lake build`, `lake env lean tools/Stage1Audit.lean`, and `lake env lean tools/Stage2Audit.lean`. [Stage 2 verification](results/stage2/verification.json) · [Red-team findings](results/stage2/REVIEW.md)
+Run `lake build`, `lake env lean tools/Stage1Audit.lean`, and `lake env lean tools/Stage2Audit.lean`. [Three-sector review](results/stage2/THREE_SECTORS.md) · [Historical verification at A = 16](results/stage2/verification.json) · [Source audit](results/stage2/REVIEW.md)
