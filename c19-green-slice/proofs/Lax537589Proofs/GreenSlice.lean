@@ -47,6 +47,12 @@ private theorem c19_one_sub_cos_bound {x : ℝ} (hx : |x| ≤ Real.pi) :
   rw [hCos]
   linarith only [hSq,Real.sin_sq_add_cos_sq (x/2)]
 
+/--
+---
+conclusion: Lax537589.GreenSlice.c19_slice_discriminant_lower
+---
+Factor the squared discriminant and apply the half-angle sine bound to each transverse coordinate.
+-/
 theorem c19_slice_discriminant_lower_proof (x y : ℝ) (hx : |x| ≤ Real.pi) (hy : |y| ≤ Real.pi) :
     max |x| |y| / Real.pi ≤
       latticeSliceDiscriminant (c19SliceDiagonal x y) (c19SliceAdjacent x y) := by
