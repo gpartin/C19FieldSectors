@@ -1,0 +1,16 @@
+specVersion: "1"
+id: lax-537589
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "A global discriminant bound for the C19 lattice Green function"
+authors:
+  - name: "G. D. Partin"
+    github: "gpartin"
+bibEntries:
+  - |
+    @software{partin2026c19,
+      author = {Greg Partin},
+      title = {Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action},
+      year = {2026},
+      doi = {10.5281/zenodo.24899715}
+    }
