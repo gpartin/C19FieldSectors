@@ -1,0 +1,40 @@
+version: "v0.4"
+project:
+  name: C19 Green function transverse discriminant bound
+  description: >-
+    The discriminant of the normal Fourier recurrence for the C19 Green kernel is at least max(|x|, |y|)/π throughout the closed transverse frequency square. This quantitative estimate controls the singularity in the inverse operator near zero momentum.
+  authors: ["G. D. Partin"]
+  license: MIT
+  responsible_maintainers: ["G. D. Partin"]
+classification:
+  arxiv: ["math.AP", "math-ph"]
+  msc2020: ["39A12", "31C20"]
+sources:
+  - title: "Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action"
+    type: original-proof
+    relationship: other
+    id: "https://doi.org/10.5281/zenodo.24899715"
+    location: "https://github.com/gpartin/LeanEinsteinDerivation/blob/e30a7ca6ec72e5f1f3bb55879993af4def112fe8/LeanEinstein/Stage2/C19GreenSlices.lean"
+    license: MIT
+    author_endorsement: participated
+related_formalizations: []
+status:
+  scope: "One estimate for the Fourier slices of the C19 lattice Green function on the closed transverse frequency square."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results: ["LeanEinstein.c19_slice_discriminant_lower"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+      framework: Codex desktop
+      tool_setup: Human-directed research with AI-assisted Lean implementation and submission preparation.
+      cost:
+        spend_usd: "Not tracked"
+  spend_usd: "Not tracked"
+fidelity:
+  divergences: "The submission extracts one estimate. It retains the source definitions and proof, with a standalone module layout. The paper discusses the larger derivation."
+review:
+  status: self-assessed and agent-reviewed
+  notes: "The wider Stage 2 project was imported into LeanPool in PR 1194."

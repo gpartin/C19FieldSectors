@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LeanEinstein.c19_slice_discriminant_lower"
+  ],
+  "definition_names": [
+    "LeanEinstein.c19SliceDiagonal",
+    "LeanEinstein.c19SliceAdjacent",
+    "LeanEinstein.latticeSliceDiscriminant"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
