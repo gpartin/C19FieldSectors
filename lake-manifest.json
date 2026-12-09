@@ -123,7 +123,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "LeanEinsteinDerivation",
+ "name": "C19FieldSectors",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

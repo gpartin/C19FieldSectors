@@ -1,4 +1,6 @@
-# Einstein weak-field derivation
+# Clock Green function and free waves of a reciprocal cubic lattice action
+
+The Lean package is `C19FieldSectors`. Use `import C19FieldSectors` to load the derivation. [LeanPool project](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/C19FieldSectors.lean)
 
 The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), with the two live complex fields, C19 geometry, unit χ inertia and the sixth-power radial well. This checkout builds the action directly with pinned Mathlib.
 
@@ -8,7 +10,7 @@ The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), 
 
 Greg Partin (2026). *Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action*, version V1.0. Zenodo. [DOI 10.5281/zenodo.24899715](https://doi.org/10.5281/zenodo.24899715)
 
-The [v1.0.0 source tag](https://github.com/gpartin/LeanEinsteinDerivation/tree/v1.0.0) identifies commit `e30a7ca6ec72e5f1f3bb55879993af4def112fe8`, the upstream Stage 2 proof imported in [LeanPool PR #1194](https://github.com/LeanPool/lean-pool/pull/1194).
+The [v1.0.0 source tag](https://github.com/gpartin/C19FieldSectors/tree/v1.0.0) identifies commit `e30a7ca6ec72e5f1f3bb55879993af4def112fe8`, the upstream Stage 2 proof imported in [LeanPool PR #1194](https://github.com/LeanPool/lean-pool/pull/1194).
 
 ## Stage 1 verification
 

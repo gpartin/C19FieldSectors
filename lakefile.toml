@@ -1,5 +1,8 @@
-name = "LeanEinsteinDerivation"
-defaultTargets = ["LeanEinstein"]
+name = "C19FieldSectors"
+defaultTargets = ["C19FieldSectors"]
+
+[[lean_lib]]
+name = "C19FieldSectors"
 
 [[lean_lib]]
 name = "LeanEinstein"
