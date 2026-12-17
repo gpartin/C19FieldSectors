@@ -8,12 +8,21 @@ name = "C19FieldSectors"
 name = "LeanEinstein"
 
 [[require]]
-name = "mathlib"
-scope = "leanprover-community"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "42fa2f292425e150ec916830c7422ad3d5ef5d6b"
 
 [[require]]
 name = "LeanDiracDerivation"
 git = "https://github.com/gpartin/LeanDiracDerivation.git"
-rev = "b9a928a71746a23a154c91f3211110e12fe18a22"
+rev = "340127503e4d5563369b29c740abcf1f6bc2561c"
+
+[[require]]
+name = "LeanMaxwellDerivation"
+git = "https://github.com/gpartin/LeanMaxwellDerivation.git"
+rev = "d097c32c77979b0fdd37470f9c70de91e99d6f5a"
+
+[[require]]
+name = "LeanGravityDerivation"
+git = "https://github.com/gpartin/LeanGravityDerivation.git"
+rev = "dc23a2b0e899feb807e326cf0e5ec1b8f2194670"

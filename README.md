@@ -2,7 +2,7 @@
 
 The Lean package is `C19FieldSectors`. Use `import C19FieldSectors` to load the derivation. [LeanPool project](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/C19FieldSectors.lean)
 
-The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), with the two live complex fields, C19 geometry, unit χ inertia and the sixth-power radial well. This checkout builds the action directly with pinned Mathlib.
+The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), with the two live complex fields, C19 geometry, unit χ inertia and the sixth-power radial well. The compatibility imports now resolve to C19Core, LeanGravityDerivation, LeanMaxwellDerivation and LeanDiracDerivation. The joint sector theorem and the distinct-launch obstruction remain here.
 
 **Stage 2 covers three results from the same V3.7 action.** A solid sphere produces a weak inverse-distance clock dent. The four-face corkscrew yields a source-free Maxwell wave. The free Dirac sector includes a positive-frequency rest mode with zero current. Each result specifies the state on which it holds. [Stage 2 proof and scope](results/stage2/THREE_SECTORS.md)
 
@@ -14,11 +14,12 @@ The [v1.0.0 source tag](https://github.com/gpartin/C19FieldSectors/tree/v1.0.0) 
 
 ## Stage 1 verification
 
-Run the two commands from this checkout with the recorded Lean toolchain and pinned Mathlib. Stage 1 imports only local Einstein modules and Mathlib. The default build also checks the Stage 2 bridge to the pinned Dirac package.
+Run the two commands from this checkout with the recorded Lean toolchain and pinned Mathlib. Stage 1 now uses the independent stationarity presentation in C19Core and histories from LeanGravityDerivation. The default build also checks the Stage 2 bridge to the pinned Dirac package.
 
 ```text
 lake build
 lake env lean tools/Stage1Audit.lean
+lake env lean tools/Stage2Audit.lean
 ```
 
 The action is `LeanEinstein.V37Substrate.action`. On any finite reciprocal C19 lattice, stationarity in all independent complex Ψ and χ directions is equivalent to both centered equations of motion for every nonzero timestep. On the infinite cubic lattice, varying one site involves its onsite energy and the incoming and outgoing copies of its 18 bonds. Lean identifies that local energy with the one used to prove the histories solve the equations. [Finite variational equations and bond accounting](LeanEinstein/Stage1/Equations.lean) · [Local energy identity and paired histories](LeanEinstein/Stage1.lean)
