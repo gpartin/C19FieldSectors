@@ -23,6 +23,9 @@ jobs:
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           build: false
-      - run: lake build C19FieldSectors LeanEinstein
+      - run: lake build C19FieldSectors LeanEinstein LeanEinstein.Corkscrew LeanEinstein.ApprovedLight LeanEinstein.Stage2.CorkscrewMaxwell
       - run: lake env lean tools/Stage1Audit.lean
       - run: lake env lean tools/Stage2Audit.lean
+      - run: lake env lean tools/LegacyCorkscrew.lean
+      - run: lake env lean tools/LegacyApprovedLight.lean
+      - run: lake env lean tools/LegacyCorkscrewMaxwell.lean
