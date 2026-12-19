@@ -1,5 +1,7 @@
 # Clock Green function and free waves of a reciprocal cubic lattice action
 
+[Explore the research](https://emergentphysicslab.com/research) · [Support the lab monthly](https://emergentphysicslab.com/sponsor)
+
 The Lean package is `C19FieldSectors`. Use `import C19FieldSectors` to load the derivation. [LeanPool project](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/C19FieldSectors.lean)
 
 The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), with the two live complex fields, C19 geometry, unit χ inertia and the sixth-power radial well. The compatibility imports now resolve to C19Core, LeanGravityDerivation, LeanMaxwellDerivation and LeanDiracDerivation. The joint sector theorem and the distinct-launch obstruction remain here.
