@@ -10,7 +10,7 @@ The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), 
 
 ## Paper and archived proof version
 
-Greg Partin (2026). *Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action*, version V1.0. Zenodo. [DOI 10.5281/zenodo.24899715](https://doi.org/10.5281/zenodo.24899715)
+Greg D. Partin (2026). *Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action*, version V1.0. Zenodo. [DOI 10.5281/zenodo.24899715](https://doi.org/10.5281/zenodo.24899715). [Download paper (PDF)](paper/LFM_PAPER_121_LeanEinstein_Stage2_v1.0.0.pdf).
 
 The [v1.0.0 source tag](https://github.com/gpartin/C19FieldSectors/tree/v1.0.0) identifies commit `e30a7ca6ec72e5f1f3bb55879993af4def112fe8`, the upstream Stage 2 proof imported in [LeanPool PR #1194](https://github.com/LeanPool/lean-pool/pull/1194).
 
@@ -81,3 +81,5 @@ A converse theorem starts from any bounded, decaying perturbation on this family
 The localization statement concerns first-order excess total energy. The freely running Ψ and χ can vary outside the body. The construction uses the selected rotating reference and prepared initial data. The spatial metric is the subject of Stage 3.
 
 Run `lake build`, `lake env lean tools/Stage1Audit.lean`, and `lake env lean tools/Stage2Audit.lean`. [Three-sector review](results/stage2/THREE_SECTORS.md) · [Historical verification at A = 16](results/stage2/verification.json) · [Source audit](results/stage2/REVIEW.md)
+
+The archived PDF is reproduced unchanged under its [paper-specific license](paper/NOTICE.md), separate from the repository code license.
