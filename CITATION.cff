@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these Lean proofs or build on this research, please cite this repository using the metadata below and identify the exact release or commit used."
+message: "If you use these Lean proofs or build on this research, please cite this repository using the metadata below and identify the exact release or commit used. V1.0 below identifies the historical archived proof; the current clock-sector edition V1.1 is https://doi.org/10.5281/zenodo.25694183 in LeanGravityDerivation."
 title: "Clock Green function and free waves of a reciprocal cubic lattice action"
 type: software
 authors:
