@@ -26,3 +26,9 @@ rev = "d449d19b82332a442e2d974a8455f0fb38c575c5"
 name = "LeanGravityDerivation"
 git = "https://github.com/gpartin/LeanGravityDerivation.git"
 rev = "dc5d8faa1a1dc758f769272e4662f26356aca88e"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
