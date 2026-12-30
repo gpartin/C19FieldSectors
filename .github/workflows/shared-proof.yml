@@ -24,8 +24,11 @@ jobs:
         with:
           build: false
       - run: lake build C19FieldSectors LeanEinstein LeanEinstein.Corkscrew LeanEinstein.ApprovedLight LeanEinstein.Stage2.CorkscrewMaxwell
+      - run: lake build C19FieldSectors.Action C19FieldSectors.Gravity C19FieldSectors.Maxwell C19FieldSectors.Dirac C19FieldSectors.Unified
+      - run: lake env lean tools/CanonicalApiAudit.lean
       - run: lake env lean tools/Stage1Audit.lean
       - run: lake env lean tools/Stage2Audit.lean
       - run: lake env lean tools/LegacyCorkscrew.lean
       - run: lake env lean tools/LegacyApprovedLight.lean
       - run: lake env lean tools/LegacyCorkscrewMaxwell.lean
+
