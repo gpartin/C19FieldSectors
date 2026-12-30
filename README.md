@@ -1,12 +1,32 @@
-# Clock Green function and free waves of a reciprocal cubic lattice action
+# C19 Field Sectors: three laws, one action
 
 [Explore the research](https://emergentphysicslab.com/research) · [Support the lab monthly](https://emergentphysicslab.com/sponsor)
 
-The Lean package is `C19FieldSectors`. Use `import C19FieldSectors` to load the derivation. [LeanPool project](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/C19FieldSectors.lean)
+This repository brings together three **separately prepared** sectors of the same reciprocal cubic lattice V3.7 action: an inverse-distance magnitude-clock response, source-free Maxwell waves, and free Dirac dynamics. It proves precise conditional mathematical results, not a complete interacting unification or the full Einstein field equations.
 
-The proof starts from the native [V3.7 action](LeanEinstein/V37Substrate.lean), with the two live complex fields, C19 geometry, unit χ inertia and the sixth-power radial well. The compatibility imports now resolve to C19Core, LeanGravityDerivation, LeanMaxwellDerivation and LeanDiracDerivation. The joint sector theorem and the distinct-launch obstruction remain here.
+## Start here
 
-**Stage 2 covers three results from the same V3.7 action.** A solid sphere produces a weak inverse-distance clock dent. The four-face corkscrew yields a source-free Maxwell wave. The free Dirac sector includes a positive-frequency rest mode with zero current. Each result specifies the state on which it holds. [Stage 2 proof and scope](results/stage2/THREE_SECTORS.md)
+| Research question | Canonical Lean import | Result |
+|---|---|---|
+| What is the starting action? | [C19FieldSectors.Action](C19FieldSectors/Action.lean) | Native action, variational equations, matched free histories |
+| Where does the inverse-distance law arise? | [C19FieldSectors.Gravity](C19FieldSectors/Gravity.lean) | Measured-energy solid-ball clock law and far-field coefficient |
+| How do the light modes behave? | [C19FieldSectors.Maxwell](C19FieldSectors/Maxwell.lean) | Prepared vacuum staggered Maxwell equations and continuum wave |
+| How does the free Dirac sector arise? | [C19FieldSectors.Dirac](C19FieldSectors/Dirac.lean) | Action equality, tangent certificate and zero-current rest mode |
+| How do the three connect? | [C19FieldSectors.Unified](C19FieldSectors/Unified.lean) | Exact eleven-part joint theorem and distinct-launch obstruction |
+
+```lean
+import C19FieldSectors
+
+#check C19FieldSectors.three_sectors
+#check C19FieldSectors.ball_distinct_from_vacuum_launch
+#check C19FieldSectors.Gravity.massive_ball_clock
+#check C19FieldSectors.Maxwell.continuum_maxwell
+#check C19FieldSectors.Dirac.action_to_dirac
+```
+
+The thematic files expose the existing proofs rather than copying them. The two canonical joint theorem declarations have precisely the original statements and delegate to the established proofs. The old `LeanEinstein.*` paths and declaration names remain supported for clients, archived editions, and LeanPool. They originated in a historical five-stage weak-field Einstein program, not a claim that Einstein's field equations were derived. [Architecture, proof map, dependencies and immutable provenance](docs/PROOF_MAP.md).
+
+[LeanPool project](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/C19FieldSectors.lean) · [Original three-sector proof and scope](results/stage2/THREE_SECTORS.md).
 
 ## Paper and archived proof version
 
@@ -18,12 +38,13 @@ The [v1.0.0 source tag](https://github.com/gpartin/C19FieldSectors/tree/v1.0.0) 
 
 ## Stage 1 verification
 
-Run the two commands from this checkout with the recorded Lean toolchain and pinned Mathlib. Stage 1 now uses the independent stationarity presentation in C19Core and histories from LeanGravityDerivation. The default build also checks the Stage 2 bridge to the pinned Dirac package.
+Run these commands from this checkout with the recorded Lean toolchain and pinned Mathlib. Stage 1 now uses the independent stationarity presentation in C19Core and histories from LeanGravityDerivation. The default build also checks the Stage 2 bridge to the pinned Dirac package.
 
 ```text
 lake build
 lake env lean tools/Stage1Audit.lean
 lake env lean tools/Stage2Audit.lean
+lake env lean tools/CanonicalApiAudit.lean
 ```
 
 The action is `LeanEinstein.V37Substrate.action`. On any finite reciprocal C19 lattice, stationarity in all independent complex Ψ and χ directions is equivalent to both centered equations of motion for every nonzero timestep. On the infinite cubic lattice, varying one site involves its onsite energy and the incoming and outgoing copies of its 18 bonds. Lean identifies that local energy with the one used to prove the histories solve the equations. [Finite variational equations and bond accounting](LeanEinstein/Stage1/Equations.lean) · [Local energy identity and paired histories](LeanEinstein/Stage1.lean)
@@ -46,7 +67,7 @@ Each stage requires proof and sign-off before release.
 
 ## Stage 2 · Gravity, light and free matter
 
-Start with the joint theorem [three_sectors](LeanEinstein/Stage2/ThreeSectors.lean). The Maxwell and Dirac waves share the continuum speed √12 in the repository’s units. The Dirac proof uses the pinned public LeanDiracDerivation and checks its full action against the local action. The sphere’s freely rotating populated state and the two wave sectors have distinct hypotheses. Localized electron binding, motion beside the sphere and observational calibration remain separate research questions.
+Start with the canonical joint theorem [C19FieldSectors.three_sectors](C19FieldSectors/Unified.lean), which preserves the exact [original joint proof](LeanEinstein/Stage2/ThreeSectors.lean). The Maxwell and Dirac waves share the continuum speed √12 in the repository’s units. The Dirac proof uses the pinned public LeanDiracDerivation and checks its full action against the local action. The sphere’s freely rotating populated state and the two wave sectors have distinct hypotheses. Localized electron binding, motion beside the sphere and observational calibration remain separate research questions.
 
 ### Energy sources the weak-field clock
 
