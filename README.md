@@ -28,6 +28,18 @@ The thematic files expose the existing proofs rather than copying them. The two 
 
 [LeanPool project](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/C19FieldSectors.lean) · [Original three-sector proof and scope](results/stage2/THREE_SECTORS.md).
 
+## Reproduce the formal verification
+
+The exact combined statement and a separate proof were accepted by all six checker modes in the official Lean Comparator on 2026-12-30 UTC. [Verification receipt](docs/COMPARATOR_RECEIPT.md) · [Hosted check](https://github.com/gpartin/C19FieldSectors/actions/runs/52645838457/job/162918770824).
+
+A reviewer can start with the immutable [review snapshot](https://github.com/gpartin/C19FieldSectors/tree/c15ed7a80d70ed0f77b8a5db448ce9c48f746630), read [Challenge.lean](https://github.com/gpartin/C19FieldSectors/blob/c15ed7a80d70ed0f77b8a5db448ce9c48f746630/Challenge.lean), then inspect [Solution.lean](https://github.com/gpartin/C19FieldSectors/blob/c15ed7a80d70ed0f77b8a5db448ce9c48f746630/Solution.lean) and the pinned dependencies. To reproduce it in the configured Linux environment, follow the review branch workflow setup and run:
+
+```text
+lake comparator --config comparator.json --paranoid
+```
+
+The checker validates the *stated mathematics* against its proofs and permitted axioms. Because the challenge imports the owner's pinned mathematical definitions, this is not a separate Mathlib-only rederivation, human referee report, novelty assessment or empirical confirmation. Reviewers are especially invited to scrutinize the action-to-readout mappings and the hypotheses for each distinct prepared sector. See the [proof map](docs/PROOF_MAP.md) for the relationship between the canonical API and original sources.
+
 ## Paper and archived proof version
 
 **Current edition:** [V1.1, DOI 10.5281/zenodo.25694183](https://doi.org/10.5281/zenodo.25694183) updates the clock-sector paper with the reviewed uniform weak-source shell theorem, now maintained in [LeanGravityDerivation](https://github.com/gpartin/LeanGravityDerivation) ([exact proof pin](https://github.com/gpartin/LeanGravityDerivation/tree/74b436532a45665b8e94b6b01970c58dbea0e308); [LeanPool PR #1674](https://github.com/LeanPool/lean-pool/pull/1674)). The two editions retain the same [concept DOI 10.5281/zenodo.24899714](https://doi.org/10.5281/zenodo.24899714). The V1.0 PDF and historical proof tag in this repository remain unchanged; cite V1.0 for that exact historical release.
@@ -55,7 +67,7 @@ The far-field statement is at fixed spacing and source strength. On this aligned
 
 The audit checks the finite equations, directed-bond decomposition and reciprocity, the local-energy identity, the eight-site count, and the matched free histories against Lean’s standard axiom allowlist. The standalone build and all six axiom checks passed. G. D. Partin signed off on Stage 1 on 2026-12-05. [Verification record](results/stage1/verification.json)
 
-## Five-stage order
+## Historical five-stage research roadmap (not completed)
 
 1. Vary V3.7 and establish admissible native histories.
 2. Derive the sphere’s inverse-distance clock dent, the corkscrew Maxwell wave and the free Dirac equation with its rest mode from V3.7.
