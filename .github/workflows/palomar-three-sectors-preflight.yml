@@ -75,6 +75,329 @@ jobs:
                   print('SOLUTION',' '.join(tokens[1][max(c-24,0):min(d+24,len(tokens[1]))]))
               print('difference count',len(changes))
           PY
+      - name: Audit exact reachable project definition types and values (diagnostic only)
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/palomar-definition-names.json" <<'JSON'
+          [
+          "LeanDirac.Bond",
+          "LeanDirac.C19Edge",
+          "LeanDirac.C19Lattice",
+          "LeanDirac.C19Neighbor",
+          "LeanDirac.C3",
+          "LeanDirac.CubicalCell4",
+          "LeanDirac.CubicalCell8",
+          "LeanDirac.CubicalCorner",
+          "LeanDirac.LatticeMomentum",
+          "LeanDirac.PeriodicC19FourierMode",
+          "LeanDirac.PeriodicCubicSite",
+          "LeanDirac.State",
+          "LeanDirac.UniformCell2",
+          "LeanDirac.UniformTwoChannelPhase",
+          "LeanDirac.Velocity",
+          "LeanDirac.basis",
+          "LeanDirac.c19Bond",
+          "LeanDirac.c19Character",
+          "LeanDirac.c19ContinuumSpeed",
+          "LeanDirac.c19Coord",
+          "LeanDirac.c19PhaseAngle",
+          "LeanDirac.c19QuadraticSymbol",
+          "LeanDirac.c19Reverse",
+          "LeanDirac.c19SpatialRemainder",
+          "LeanDirac.c19TransportSymbol",
+          "LeanDirac.c19Weight",
+          "LeanDirac.c19_reverse_coord",
+          "LeanDirac.c3Add",
+          "LeanDirac.c3Line",
+          "LeanDirac.c3RealPair",
+          "LeanDirac.c3ScaleReal",
+          "LeanDirac.c3Zero",
+          "LeanDirac.chi0",
+          "LeanDirac.chiKineticNormalization",
+          "LeanDirac.cubicalAlpha",
+          "LeanDirac.cubicalBit0",
+          "LeanDirac.cubicalBit1",
+          "LeanDirac.cubicalCovariantDiracResidual",
+          "LeanDirac.cubicalDiracEmbedMinus",
+          "LeanDirac.cubicalEmbedMinus",
+          "LeanDirac.cubicalFlip",
+          "LeanDirac.cubicalFlip0",
+          "LeanDirac.cubicalFlip1",
+          "LeanDirac.cubicalFlip2",
+          "LeanDirac.cubicalGamma",
+          "LeanDirac.cubicalGammaSpace",
+          "LeanDirac.cubicalGammaTime",
+          "LeanDirac.cubicalIncidenceLinear",
+          "LeanDirac.cubicalIncidenceSign",
+          "LeanDirac.cubicalNativeSpatial",
+          "LeanDirac.cubicalPhaseLower",
+          "LeanDirac.cubicalPhaseReadout",
+          "LeanDirac.cubicalReferenceUnitVector",
+          "LeanDirac.cubicalSpatialLower",
+          "LeanDirac.cubicalStandardAlphaX",
+          "LeanDirac.cubicalStandardAlphaY",
+          "LeanDirac.cubicalStandardAlphaZ",
+          "LeanDirac.cubicalStandardBeta",
+          "LeanDirac.cubicalUpperEmbedding",
+          "LeanDirac.cubicalVectorToBivector",
+          "LeanDirac.density",
+          "LeanDirac.difference",
+          "LeanDirac.exteriorAreaBond",
+          "LeanDirac.kappa",
+          "LeanDirac.kinetic",
+          "LeanDirac.negativeFlavorCoordinateRead",
+          "LeanDirac.orientedCubicalSpatialCoordinates",
+          "LeanDirac.periodicC19Geometry",
+          "LeanDirac.periodicC19LinearizedAcceleration",
+          "LeanDirac.periodicC19Neighbor",
+          "LeanDirac.periodicFullNativeTangentEmbed",
+          "LeanDirac.periodicModeField",
+          "LeanDirac.periodicModeState",
+          "LeanDirac.periodicModeVelocity",
+          "LeanDirac.periodicNativeTangentState",
+          "LeanDirac.periodicNativeTangentVelocity",
+          "LeanDirac.periodicNativeTransverseTangentGenerator",
+          "LeanDirac.periodicSiteCount",
+          "LeanDirac.periodic_c19_neighbor_reverse",
+          "LeanDirac.standardToCubicalMinus",
+          "LeanDirac.uniformActionToStandardDirac",
+          "LeanDirac.uniformCell2Density",
+          "LeanDirac.uniformContinuumPx",
+          "LeanDirac.uniformContinuumPy",
+          "LeanDirac.uniformContinuumPz",
+          "LeanDirac.uniformPlaneWaveSpatialDerivative",
+          "LeanDirac.uniformTransverseState",
+          "LeanDirac.uniformTransverseVelocity",
+          "LeanDirac.uniformVacuumContinuumAcceleration",
+          "LeanDirac.uniformVacuumContinuumGenerator",
+          "LeanDirac.uniformVacuumModalAcceleration",
+          "LeanDirac.uniformVacuumModalKinetic",
+          "LeanDirac.uniformVacuumModalLagrangian",
+          "LeanDirac.uniformVacuumModalPotential",
+          "LeanDirac.uniformVacuumModalSquare",
+          "LeanDirac.uniformVacuumNativeGenerator",
+          "LeanDirac.wedge",
+          "LeanEinstein.ApprovedLight.Probe",
+          "LeanEinstein.ApprovedLight.Probe.hand",
+          "LeanEinstein.ApprovedLight.Probe.rightHand",
+          "LeanEinstein.ApprovedLight.angle₀",
+          "LeanEinstein.ApprovedLight.face",
+          "LeanEinstein.ApprovedLight.launch",
+          "LeanEinstein.ApprovedLight.pitch₀",
+          "LeanEinstein.ApprovedLight.step",
+          "LeanEinstein.Corkscrew.circulation",
+          "LeanEinstein.Corkscrew.electric",
+          "LeanEinstein.Corkscrew.face",
+          "LeanEinstein.Corkscrew.field",
+          "LeanEinstein.Corkscrew.history",
+          "LeanEinstein.EulerStepForSitePotential",
+          "LeanEinstein.FlatClock.L",
+          "LeanEinstein.FlatClock.Site",
+          "LeanEinstein.Stage1.FreelyEvolves",
+          "LeanEinstein.Stage1.bond",
+          "LeanEinstein.Stage1.incidentPotential",
+          "LeanEinstein.Stage1.onsite",
+          "LeanEinstein.Stage1.potential_split",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.B",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.ContinuumMaxwell",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.E",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.F",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.LatticeMaxwell",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.MeasuredFields",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.axialCurl",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.curl",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.diff",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.divg",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.electricField",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.h",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.magneticField",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.phaseAdvance",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.profile",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.shift",
+          "LeanEinstein.Stage2.CorkscrewMaxwell.tangent",
+          "LeanEinstein.Stage2.D",
+          "LeanEinstein.Stage2.FreeDiracSector.ModeCertificate",
+          "LeanEinstein.Stage2.FreeDiracSector.lattice",
+          "LeanEinstein.Stage2.FreeDiracSector.modeAction",
+          "LeanEinstein.Stage2.FreeDiracSector.state",
+          "LeanEinstein.Stage2.FreeDiracSector.velocity",
+          "LeanEinstein.Stage2.K",
+          "LeanEinstein.Stage2.PhysicalSpace",
+          "LeanEinstein.Stage2.Site",
+          "LeanEinstein.Stage2.SolidBallClock",
+          "LeanEinstein.Stage2.ballPosition",
+          "LeanEinstein.Stage2.ballSource",
+          "LeanEinstein.Stage2.bath",
+          "LeanEinstein.Stage2.bodyDent",
+          "LeanEinstein.Stage2.bodyHistory",
+          "LeanEinstein.Stage2.bodyProfile",
+          "LeanEinstein.Stage2.cellDent",
+          "LeanEinstein.Stage2.cellEnergy",
+          "LeanEinstein.Stage2.cellMass",
+          "LeanEinstein.Stage2.cellOf",
+          "LeanEinstein.Stage2.cover",
+          "LeanEinstein.Stage2.loadAt",
+          "LeanEinstein.Stage2.nativeEnergy",
+          "LeanEinstein.Stage2.population",
+          "LeanEinstein.Stage2.potential",
+          "LeanEinstein.Stage2.radius",
+          "LeanEinstein.Stage2.slope",
+          "LeanEinstein.Stage2.w",
+          "LeanEinstein.V37CycleClockLoad.clock",
+          "LeanEinstein.V37CycleClockLoad.y",
+          "LeanEinstein.V37Substrate.C19Edge",
+          "LeanEinstein.V37Substrate.C19Lattice",
+          "LeanEinstein.V37Substrate.C19Neighbor",
+          "LeanEinstein.V37Substrate.C3",
+          "LeanEinstein.V37Substrate.PeriodicCubicSite",
+          "LeanEinstein.V37Substrate.State",
+          "LeanEinstein.V37Substrate.Velocity",
+          "LeanEinstein.V37Substrate.action",
+          "LeanEinstein.V37Substrate.c19Coord",
+          "LeanEinstein.V37Substrate.c19Reverse",
+          "LeanEinstein.V37Substrate.c19Weight",
+          "LeanEinstein.V37Substrate.c19_reverse_coord",
+          "LeanEinstein.V37Substrate.chi0",
+          "LeanEinstein.V37Substrate.density",
+          "LeanEinstein.V37Substrate.difference",
+          "LeanEinstein.V37Substrate.kappa",
+          "LeanEinstein.V37Substrate.kinetic",
+          "LeanEinstein.V37Substrate.periodicC19Geometry",
+          "LeanEinstein.V37Substrate.periodicC19Neighbor",
+          "LeanEinstein.V37Substrate.periodic_c19_neighbor_reverse",
+          "LeanEinstein.V37Substrate.potential",
+          "LeanEinstein.V37Substrate.radialWell",
+          "LeanEinstein.V37Substrate.wedge",
+          "LeanEinstein.V37WeakSourceBalance.rotatingLayers",
+          "LeanEinstein.antisymmetricComponents",
+          "LeanEinstein.c19FrequencyInterval",
+          "LeanEinstein.c19FrequencySquare",
+          "LeanEinstein.c19ShiftedFrequencySlice",
+          "LeanEinstein.c19ShiftedSliceKernel",
+          "LeanEinstein.c19ShiftedSliceWave",
+          "LeanEinstein.c19SliceAdjacent",
+          "LeanEinstein.c19SliceDiagonal",
+          "LeanEinstein.c19SliceKernel",
+          "LeanEinstein.latticeSliceDiscriminant",
+          "LeanEinstein.latticeSliceGreen",
+          "LeanEinstein.latticeSliceRoot",
+          "Stage1Native.Bond",
+          "Stage1Native.SharedAction.CubicSite",
+          "Stage1Native.SharedAction.infiniteGeometry",
+          "Stage1Native.SharedAction.normalizedWeight",
+          "Stage1Native.SharedAction.radialLaplacian",
+          "Stage1Native.V2.centeredPhaseRateSq",
+          "Stage1Native.V2.clockAmplitude",
+          "Stage1Native.V2.harmonicPhaseStep",
+          "Stage1Native.basis",
+          "Stage1Native.c19Bond",
+          "Stage1Native.c3Add",
+          "Stage1Native.c3Line",
+          "Stage1Native.c3RealPair",
+          "Stage1Native.c3ScaleComplex",
+          "Stage1Native.c3ScaleReal",
+          "Stage1Native.c3Zero",
+          "Stage1Native.exteriorAreaBond",
+          "Stage1Native.haloDirection",
+          "Stage1Native.kinetic",
+          "Stage1Native.potential",
+          "Stage1Native.sitePotential",
+          "PalomarC19ThreeSectors.common_action_three_sectors",
+          "PalomarC19ThreeSectors.distinct_preparations"
+          ]
+          JSON
+          python - <<'PY'
+          import json, os, pathlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          names=json.loads((root/'palomar-definition-names.json').read_text())
+          template=r"""import Lean
+          import MODULE
+          open Lean Elab Command
+          partial def normalizedDiagnosticExpr : Expr → Expr
+            | .lam _ d b _ => .lam `x (normalizedDiagnosticExpr d) (normalizedDiagnosticExpr b) .default
+            | .forallE _ d b _ => .forallE `x (normalizedDiagnosticExpr d) (normalizedDiagnosticExpr b) .default
+            | .letE _ t v b nd => .letE `x (normalizedDiagnosticExpr t) (normalizedDiagnosticExpr v) (normalizedDiagnosticExpr b) nd
+            | .app f a => .app (normalizedDiagnosticExpr f) (normalizedDiagnosticExpr a)
+            | .mdata _ b => normalizedDiagnosticExpr b
+            | .proj n i b => .proj n i (normalizedDiagnosticExpr b)
+            | e => e
+          def diagName (s : String) : Name := (s.splitOn ".").foldl Name.str .anonymous
+          def isProjectDecl (env : Environment) (n : Name) : Bool :=
+            match env.getModuleIdxFor? n with
+            | none => false
+            | some idx =>
+              let r := env.header.moduleNames[idx.toNat]!.getRoot
+              r == `LeanPool || r == `PalomarC19ThreeSectorsChallenge || r == `PalomarC19ThreeSectorsSolution
+          run_cmd do
+            let env ← getEnv
+            let roots : List String := NAMES
+            let mut stack := roots.map diagName
+            let mut seen : NameSet := {}
+            while !stack.isEmpty do
+              let n := stack.head!
+              stack := stack.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | do
+                liftIO <| IO.println ("CONST-MISSING " ++ toString n)
+                continue
+              let mut used := c.type.getUsedConstants
+              liftIO <| IO.println ("CONST-BEGIN " ++ toString n)
+              liftIO <| IO.println (reprStr (normalizedDiagnosticExpr c.type))
+              match c with
+              | .defnInfo d =>
+                liftIO <| IO.println "DEF-VALUE"
+                liftIO <| IO.println (reprStr (normalizedDiagnosticExpr d.value))
+                used := used ++ d.value.getUsedConstants
+              | .inductInfo i =>
+                liftIO <| IO.println "INDUCTIVE"
+                liftIO <| IO.println (reprStr i.ctors)
+                used := used ++ i.ctors.toArray
+              | _ => pure ()
+              liftIO <| IO.println ("CONST-END " ++ toString n)
+              for dep in used do
+                if !seen.contains dep && isProjectDecl env dep then stack := dep :: stack
+          """
+          quoted='['+', '.join(json.dumps(n,ensure_ascii=False) for n in names)+']'
+          for module in ['PalomarC19ThreeSectorsChallenge','PalomarC19ThreeSectorsSolution']:
+              (root/(module+'.dump.lean')).write_text(template.replace('MODULE',module).replace('NAMES',quoted))
+          PY
+          mkdir -p "$RUNNER_TEMP/definition-audit"
+          for m in PalomarC19ThreeSectorsChallenge PalomarC19ThreeSectorsSolution; do
+            lake env lean --stdin < "$RUNNER_TEMP/$m.dump.lean" > "$RUNNER_TEMP/definition-audit/$m.txt" 2>&1 || { tail -80 "$RUNNER_TEMP/definition-audit/$m.txt"; exit 1; }
+          done
+          python - <<'PY'
+          import hashlib, json, os, pathlib, re
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'definition-audit'
+          pats=re.compile(r'^CONST-BEGIN (.+?)\n(.*?)^CONST-END \1$',re.M|re.S)
+          docs=[]
+          for m in ['PalomarC19ThreeSectorsChallenge','PalomarC19ThreeSectorsSolution']:
+              f=root/(m+'.txt')
+              if f.stat().st_size>64*1024*1024:raise SystemExit('definition audit exceeded bounded 64MiB per side')
+              s=f.read_text();docs.append({n:v for n,v in pats.findall(s)})
+          left,right=docs; same=[];diff=[];missing=[]
+          for n in sorted(left.keys()|right.keys()):
+              if n not in left or n not in right:
+                  missing.append({'name':n,'challenge':n in left,'solution':n in right});continue
+              a,b=([x for x in re.findall(r'\w+|[^\w\s]',v)] for v in [left[n],right[n]])
+              if a==b:same.append(n);continue
+              first=next((i for i,(x,y) in enumerate(zip(a,b)) if x!=y),min(len(a),len(b)))
+              last=next((i for i,(x,y) in enumerate(zip(reversed(a),reversed(b))) if x!=y),min(len(a),len(b)))
+              diff.append({'name':n,'challenge_tokens':len(a),'solution_tokens':len(b),'first_difference':first,'equal_suffix':last,'challenge_first_context':' '.join(a[max(0,first-18):first+32]),'solution_first_context':' '.join(b[max(0,first-18):first+32])})
+          report={'challenge_count':len(left),'solution_count':len(right),'identical':same,'different':diff,'missing':missing}
+          (root/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print('DEFINITION AUDIT counts',len(left),len(right),'identical',len(same),'different',len(diff),'missing',len(missing))
+          for x in diff[:60]:print('DEF-DIFF',x['name'],x['challenge_tokens'],x['solution_tokens'],x['first_difference']);print('  C',x['challenge_first_context']);print('  S',x['solution_first_context'])
+          for x in missing[:60]:print('DEF-MISSING',x)
+          PY
+          gzip -9 "$RUNNER_TEMP/definition-audit/PalomarC19ThreeSectorsChallenge.txt" "$RUNNER_TEMP/definition-audit/PalomarC19ThreeSectorsSolution.txt"
+      - name: Preserve bounded diagnostic source declaration comparison
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: definition-audit
+          path: ${{ runner.temp }}/definition-audit/
+          if-no-files-found: error
+          retention-days: 7
   palomar:
     needs: preliminary
     name: Exact official mechanical preflight, no registry intake
