@@ -891,7 +891,7 @@ namespace LeanEinstein.Stage2
 noncomputable section
 open BigOperators Filter Topology Set MeasureTheory
 /-- Lebesgue measure restricted to the declared closed Euclidean ball. -/ def ballSource (R : ℝ) : Measure PhysicalSpace := volume.restrict (Metric.closedBall 0 R)
-/-- Position map agreeing with the source inside its support. -/ def ballPosition (R : ℝ) (x : PhysicalSpace) := by
+/-- Position map agreeing with the source inside its support. -/ def ballPosition (R : ℝ) (x : PhysicalSpace) : PhysicalSpace := by
   classical
   exact if x ∈ Metric.closedBall (0:PhysicalSpace) R then x else 0
 end
