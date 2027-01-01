@@ -39,6 +39,42 @@ jobs:
           #print axioms PalomarC19ThreeSectors.common_action_three_sectors
           #print axioms PalomarC19ThreeSectors.distinct_preparations
           LEAN
+      - name: Diagnose exact elaborated comparator declaration types (read-only)
+        run: |
+          set -euo pipefail
+          for m in PalomarC19ThreeSectorsChallenge PalomarC19ThreeSectorsSolution; do
+            { echo 'import Lean'; echo "import $m"; cat <<'LEAN'
+          open Lean Elab Command
+          run_cmd do
+            let env ← getEnv
+            for n in [`PalomarC19ThreeSectors.common_action_three_sectors, `PalomarC19ThreeSectors.distinct_preparations] do
+              let some c := env.find? n | throwError "Missing selected theorem {n}"
+              liftIO <| IO.println ("TYPE-BEGIN " ++ toString n)
+              liftIO <| IO.println (reprStr c.type)
+              liftIO <| IO.println ("TYPE-END " ++ toString n)
+          set_option pp.all true in
+          #check PalomarC19ThreeSectors.common_action_three_sectors
+          set_option pp.all true in
+          #check PalomarC19ThreeSectors.distinct_preparations
+          LEAN
+            } | lake env lean --stdin > "$RUNNER_TEMP/$m.types" 2>&1 || { cat "$RUNNER_TEMP/$m.types"; exit 1; }
+          done
+          python - <<'PY'
+          import difflib, os, pathlib, re
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          names=['PalomarC19ThreeSectors.common_action_three_sectors','PalomarC19ThreeSectors.distinct_preparations']
+          texts=[(root/(m+'.types')).read_text() for m in ['PalomarC19ThreeSectorsChallenge','PalomarC19ThreeSectorsSolution']]
+          for name in names:
+              values=[t.split('TYPE-BEGIN '+name+'\n',1)[1].split('TYPE-END '+name,1)[0] for t in texts]
+              tokens=[re.findall(r'\w+|[^\w\s]',x) for x in values]
+              print('TYPE',name,'token counts',list(map(len,tokens)),'raw equality',tokens[0]==tokens[1])
+              changes=[x for x in difflib.SequenceMatcher(None,*tokens,autojunk=False).get_opcodes() if x[0]!='equal']
+              for op,a,b,c,d in changes[:12]:
+                  print('DIFF',op,a,b,c,d)
+                  print('CHALLENGE',' '.join(tokens[0][max(a-24,0):min(b+24,len(tokens[0]))]))
+                  print('SOLUTION',' '.join(tokens[1][max(c-24,0):min(d+24,len(tokens[1]))]))
+              print('difference count',len(changes))
+          PY
   palomar:
     needs: preliminary
     name: Exact official mechanical preflight, no registry intake
