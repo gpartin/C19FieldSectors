@@ -1,31 +1,15 @@
 name = "C19FieldSectors"
-defaultTargets = ["C19FieldSectors"]
+defaultTargets = ["PalomarC19ThreeSectorsChallenge", "PalomarC19ThreeSectorsSolution"]
+requiresModuleSystem = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
 
 [[lean_lib]]
-name = "C19FieldSectors"
-
-[[lean_lib]]
-name = "LeanEinstein"
-
-[[require]]
-name = "C19Core"
-git = "https://github.com/gpartin/C19Core.git"
-rev = "0604380407f4bf6806e378802ae226bcc0826383"
-
-[[require]]
-name = "LeanDiracDerivation"
-git = "https://github.com/gpartin/LeanDiracDerivation.git"
-rev = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
-
-[[require]]
-name = "LeanMaxwellDerivation"
-git = "https://github.com/gpartin/LeanMaxwellDerivation.git"
-rev = "fbf44950579a604367eb020520e65dd03b62cf77"
-
-[[require]]
-name = "LeanGravityDerivation"
-git = "https://github.com/gpartin/LeanGravityDerivation.git"
-rev = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
+name = "LeanPool"
+globs = ["LeanPool.*"]
 
 [[lean_lib]]
 name = "PalomarC19ThreeSectorsChallenge"

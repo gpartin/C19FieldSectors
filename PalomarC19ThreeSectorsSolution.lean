@@ -1,6 +1,6 @@
-/- Copyright (c) 2026 G. D. Partin. MIT. Exact owner bridge for hosted verification. -/
+/- Copyright (c) 2026 G. D. Partin. MIT. Exact accepted LeanPool proof adapter for hosted verification. -/
 module
-public import C19FieldSectors.Unified
+public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
 @[expose] public section
 /-! # Three scoped consequences of one reciprocal two-field lattice action
 The exact finite action is explicit above. The infinite-lattice stationarity test
@@ -30,7 +30,7 @@ theorem common_action_three_sectors (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha :
       (m : LeanDirac.PeriodicC19FourierMode L k) (s : LeanDirac.UniformTwoChannelPhase) (r : ℝ),
       0≤r → (∀ j, |k j|≤r) → 2*r≤1 → FreeDiracSector.ModeCertificate k m s r) := by
   obtain ⟨gravity, lattice, family, continuum, measured, pitch, speed, _action, dirac, _density, _current⟩ :=
-    C19FieldSectors.three_sectors R hR a ha mesh t
+    LeanEinstein.Stage2.three_sectors R hR a ha mesh t
   exact ⟨gravity, lattice, family, continuum, measured, pitch, speed, dirac⟩
 
 /-- The populated solid-ball history is not an approved vacuum light launch. -/
@@ -38,6 +38,6 @@ theorem distinct_preparations (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n
     (mesh : Tendsto a atTop (𝓝 0)) (n : ℕ) :
     let u := bodyProfile (ballSource R) (ballPosition R) R (a n)
     ∀ᶠ s : ℝ in 𝓝 0, ∀ m p,bodyHistory u (s/a n) m≠ApprovedLight.launch p m := by
-  exact C19FieldSectors.ball_distinct_from_vacuum_launch R hR a ha mesh n
+  exact LeanEinstein.Stage2.ball_distinct_from_vacuum_launch R hR a ha mesh n
 end
 end PalomarC19ThreeSectors

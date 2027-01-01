@@ -1,6 +1,6 @@
 version: "v0.4"
 project:
-  name: "Three prepared field sectors from one explicit reciprocal C19 lattice action"
+  name: "One Action, Many Laws: Three Machine-Checked Electromagnetic, Quantum and Gravitational Clock Readouts"
   description: >-
     A scoped formal comparison of light, free Dirac and inverse-distance
     clock-response readouts from one reciprocal two-field lattice action.
@@ -57,6 +57,9 @@ sources:
     relationship: "background"
     note: "Prior general asymptotics of discrete Green functions, including Newtonian distance dependence."
 related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/blob/e17b20495593b6877267a3fdd9856c17959b4e30/LeanPool/C19FieldSectors/Stage2/ThreeSectors.lean"
+    relationship: "adapts"
+    note: "Exact accepted module-system proof by G. D. Partin, adapted by LeanPool contributors. The complete relevant proof module closure is included verbatim in this submission, with upstream copyright, license and notice. The Solution imports this local substantive proof; the independent Challenge imports only Mathlib. The upstream accepted port is Apache 2.0 and the new adapter remains MIT."
   - id: "https://github.com/gpartin/C19FieldSectors/tree/9ce60bf34ba70cedf385eb24b9fa91f74fc22159"
     relationship: "adapts"
     note: "Exact current substantive owner proof before module-system migration and statement adapter."
@@ -101,7 +104,7 @@ automation:
     - method: "agent"
       models: []
       framework: "ChatGPT and Codex-assisted Lean development and source adapter"
-      tool_setup: "Pinned Lean 4.37.0, Mathlib and owner proofs; hosted Lean, Comparator and axiom audit."
+      tool_setup: "Pinned Lean 4.37.0, Mathlib and verbatim accepted LeanPool substantive source closure; hosted Lean, Comparator and axiom audit."
       prompting_notes: "Human-directed research, source-based proof adaptation, exact definitions, distinct preparations and claim limits. Earlier exact model identifiers were not recorded."
   notes: >-
     Greg D. Partin directed the mathematical investigation. AI assistants
@@ -111,7 +114,7 @@ automation:
 fidelity:
   divergences: >-
     This compared theorem is an explicit conjunction projection of the
-    full current owner three-sectors theorem: it retains the complete
+    full accepted LeanPool three-sectors theorem: it retains the complete
     core light/Dirac/solid-ball mathematical results, including the
     native Dirac action Hessian and actual infinite-lattice Euler rows.
     It omits the separately reported full-action equality clause for

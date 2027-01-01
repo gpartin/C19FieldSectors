@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preliminary:
-    name: Owner module migration and independent statement compile
+    name: Independent statement and accepted theorem adapter compile
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -27,25 +27,18 @@ jobs:
           lean --version
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
-          test "$(git -C .lake/packages/C19Core rev-parse HEAD)" = "0604380407f4bf6806e378802ae226bcc0826383"
-          test "$(git -C .lake/packages/LeanDiracDerivation rev-parse HEAD)" = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
-          test "$(git -C .lake/packages/LeanMaxwellDerivation rev-parse HEAD)" = "fbf44950579a604367eb020520e65dd03b62cf77"
-          test "$(git -C .lake/packages/LeanGravityDerivation rev-parse HEAD)" = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
           git diff --exit-code -- lake-manifest.json
       - name: Compile only the independent Mathlib statement
         run: lake build PalomarC19ThreeSectorsChallenge
-      - name: Verify existing owner and exact Solution bridge
+      - name: Compile complete accepted proof source closure and theorem adapter
         run: |
           set -euo pipefail
-          lake build C19FieldSectors LeanEinstein LeanEinstein.Corkscrew LeanEinstein.ApprovedLight LeanEinstein.Stage2.CorkscrewMaxwell
-          lake build C19FieldSectors.Action C19FieldSectors.Gravity C19FieldSectors.Maxwell C19FieldSectors.Dirac C19FieldSectors.Unified
           lake build PalomarC19ThreeSectorsSolution
-          lake env lean tools/CanonicalApiAudit.lean
-          lake env lean tools/Stage1Audit.lean
-          lake env lean tools/Stage2Audit.lean
-          lake env lean tools/LegacyCorkscrew.lean
-          lake env lean tools/LegacyApprovedLight.lean
-          lake env lean tools/LegacyCorkscrewMaxwell.lean
+          lake env lean --stdin <<'LEAN'
+          import PalomarC19ThreeSectorsSolution
+          #print axioms PalomarC19ThreeSectors.common_action_three_sectors
+          #print axioms PalomarC19ThreeSectors.distinct_preparations
+          LEAN
   palomar:
     needs: preliminary
     name: Exact official mechanical preflight, no registry intake

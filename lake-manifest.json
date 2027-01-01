@@ -3,54 +3,6 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
-      "type": "git",
-      "url": "https://github.com/gpartin/LeanGravityDerivation.git",
-      "rev": "4fc5cf89c0687e7eacaf38d5c24e7237914336ec",
-      "inputRev": "4fc5cf89c0687e7eacaf38d5c24e7237914336ec",
-      "subDir": null,
-      "scope": "",
-      "inherited": false,
-      "name": "LeanGravityDerivation",
-      "manifestFile": "lake-manifest.json",
-      "configFile": "lakefile.toml"
-    },
-    {
-      "type": "git",
-      "url": "https://github.com/gpartin/LeanMaxwellDerivation.git",
-      "rev": "fbf44950579a604367eb020520e65dd03b62cf77",
-      "inputRev": "fbf44950579a604367eb020520e65dd03b62cf77",
-      "subDir": null,
-      "scope": "",
-      "inherited": false,
-      "name": "LeanMaxwellDerivation",
-      "manifestFile": "lake-manifest.json",
-      "configFile": "lakefile.toml"
-    },
-    {
-      "type": "git",
-      "url": "https://github.com/gpartin/LeanDiracDerivation.git",
-      "rev": "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2",
-      "inputRev": "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2",
-      "subDir": null,
-      "scope": "",
-      "inherited": false,
-      "name": "LeanDiracDerivation",
-      "manifestFile": "lake-manifest.json",
-      "configFile": "lakefile.lean"
-    },
-    {
-      "type": "git",
-      "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "0604380407f4bf6806e378802ae226bcc0826383",
-      "inputRev": "0604380407f4bf6806e378802ae226bcc0826383",
-      "subDir": null,
-      "scope": "",
-      "inherited": false,
-      "name": "C19Core",
-      "manifestFile": "lake-manifest.json",
-      "configFile": "lakefile.toml"
-    },
-    {
       "url": "https://github.com/leanprover-community/mathlib4",
       "type": "git",
       "subDir": null,
@@ -58,8 +10,8 @@
       "rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
       "name": "mathlib",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "v4.37.0",
-      "inherited": true,
+      "inputRev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "inherited": false,
       "configFile": "lakefile.lean"
     },
     {
@@ -161,5 +113,5 @@
   ],
   "name": "C19FieldSectors",
   "lakeDir": ".lake",
-  "fixedToolchain": false
+  "fixedToolchain": true
 }

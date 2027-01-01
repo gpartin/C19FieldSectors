@@ -1,0 +1,897 @@
+{
+  "base": "e17b20495593b6877267a3fdd9856c17959b4e30",
+  "modules": {
+    "LeanPool.C19FieldSectors.Stage2.ThreeSectors": {
+      "path": "LeanPool/C19FieldSectors/Stage2/ThreeSectors.lean",
+      "lines": 65,
+      "bytes": 3321,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.SolidBallClock",
+        "LeanPool.C19FieldSectors.Stage2.CorkscrewMaxwell",
+        "LeanPool.C19FieldSectors.Stage2.FreeDiracSector"
+      ],
+      "blob": "81c0a391804ddd7d07bde6e97db1ce999fb6eac4"
+    },
+    "LeanPool.C19FieldSectors.Stage2.FreeDiracSector": {
+      "path": "LeanPool/C19FieldSectors/Stage2/FreeDiracSector.lean",
+      "lines": 12,
+      "bytes": 370,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.FieldBridge"
+      ],
+      "blob": "3907faece36f7d240eedd385ebb9a1b5efa4a2c9"
+    },
+    "LeanPool.LatticeDiracDerivation.FieldBridge": {
+      "path": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+      "lines": 108,
+      "bytes": 5642,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.Core.V37Substrate",
+        "LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac",
+        "LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge"
+      ],
+      "blob": "45009f02a418a61fc2556eae37d1e1abf37c64d8"
+    },
+    "LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge": {
+      "path": "LeanPool/LatticeDiracDerivation/UniformVacuumCurrentBridge.lean",
+      "lines": 429,
+      "bytes": 19111,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac"
+      ],
+      "blob": "3be9f908acffb721e6ce3342c333044cb6faa311"
+    },
+    "LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac": {
+      "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+      "lines": 633,
+      "bytes": 26971,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.NativeC19CliffordRoot"
+      ],
+      "blob": "cf9c43bf541917b34bddd9689a0fe64b88e8e6aa"
+    },
+    "LeanPool.LatticeDiracDerivation.NativeC19CliffordRoot": {
+      "path": "LeanPool/LatticeDiracDerivation/NativeC19CliffordRoot.lean",
+      "lines": 615,
+      "bytes": 26220,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.FinitePeriodicTangent",
+        "LeanPool.LatticeDiracDerivation.CubicalClifford"
+      ],
+      "blob": "b17b0e8145efbcb31a52f4bb4aee7a03f2dee6d9"
+    },
+    "LeanPool.LatticeDiracDerivation.CubicalClifford": {
+      "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+      "lines": 457,
+      "bytes": 19361,
+      "imports": [
+        "Mathlib.Basic.Complex.Basic",
+        "Mathlib.Tactic"
+      ],
+      "blob": "73440ceb38382886aad4ed7250dceec8af59cc98"
+    },
+    "LeanPool.LatticeDiracDerivation.FinitePeriodicTangent": {
+      "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+      "lines": 1341,
+      "bytes": 56113,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumEulerLagrange",
+        "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar"
+      ],
+      "blob": "7ed6cbe3fd003aef0fcbb0be33deff6955f940a5"
+    },
+    "LeanPool.LatticeDiracDerivation.UniformVacuumEulerLagrange": {
+      "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+      "lines": 425,
+      "bytes": 18037,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumTangent",
+        "LeanPool.LatticeDiracDerivation.C19Fourier"
+      ],
+      "blob": "72b9be7f7ec208d5c7ce4c28a9febf8041c00fa5"
+    },
+    "LeanPool.LatticeDiracDerivation.C19Fourier": {
+      "path": "LeanPool/LatticeDiracDerivation/C19Fourier.lean",
+      "lines": 18,
+      "bytes": 582,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.NativeAction",
+        "LeanPool.LatticeDiracDerivation.Core.C19Fourier"
+      ],
+      "blob": "e027bac6d9ae7aca5399cef38e26b04c4f86674a"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.C19Fourier": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/C19Fourier.lean",
+      "lines": 11,
+      "bytes": 300,
+      "imports": [
+        "LeanPool.C19Core.C19Fourier"
+      ],
+      "blob": "3deb4b71cda8d97be78000b6d0f8f997e8f587ff"
+    },
+    "LeanPool.C19Core.C19Fourier": {
+      "path": "LeanPool/C19Core/C19Fourier.lean",
+      "lines": 376,
+      "bytes": 14948,
+      "imports": [
+        "LeanPool.C19Core.ExteriorArea",
+        "LeanPool.C19Core.C19Geometry"
+      ],
+      "blob": "35a555b63341ae6e26729577b4ee8bc170f7b925"
+    },
+    "LeanPool.C19Core.C19Geometry": {
+      "path": "LeanPool/C19Core/C19Geometry.lean",
+      "lines": 163,
+      "bytes": 6418,
+      "imports": [
+        "LeanPool.C19Core.Foundation"
+      ],
+      "blob": "326be7ad954b33f7e9ffbca101064bd3a62f7b50"
+    },
+    "LeanPool.C19Core.Foundation": {
+      "path": "LeanPool/C19Core/Foundation.lean",
+      "lines": 198,
+      "bytes": 7200,
+      "imports": [
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+        "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Tactic"
+      ],
+      "blob": "8f20d12bcefd280c245492ab5e9b4816cdc7b66c"
+    },
+    "LeanPool.C19Core.ExteriorArea": {
+      "path": "LeanPool/C19Core/ExteriorArea.lean",
+      "lines": 81,
+      "bytes": 2921,
+      "imports": [
+        "LeanPool.C19Core.Foundation"
+      ],
+      "blob": "e1e05550a3260a103bc060e8731ce26b0652a95d"
+    },
+    "LeanPool.LatticeDiracDerivation.NativeAction": {
+      "path": "LeanPool/LatticeDiracDerivation/NativeAction.lean",
+      "lines": 152,
+      "bytes": 6399,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.ExteriorArea",
+        "LeanPool.LatticeDiracDerivation.C19Geometry"
+      ],
+      "blob": "887df1c471159dc8cd40ba7266f0ab3c2c0d8daf"
+    },
+    "LeanPool.LatticeDiracDerivation.C19Geometry": {
+      "path": "LeanPool/LatticeDiracDerivation/C19Geometry.lean",
+      "lines": 17,
+      "bytes": 524,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.Core.C19Geometry"
+      ],
+      "blob": "f8ecf0f5069307ba2c5c88c280959203217b703a"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.C19Geometry": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/C19Geometry.lean",
+      "lines": 11,
+      "bytes": 293,
+      "imports": [
+        "LeanPool.C19Core.C19Geometry"
+      ],
+      "blob": "7171bbfe92f353d01cce24bf3e875d40a39f36e6"
+    },
+    "LeanPool.LatticeDiracDerivation.ExteriorArea": {
+      "path": "LeanPool/LatticeDiracDerivation/ExteriorArea.lean",
+      "lines": 17,
+      "bytes": 525,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.Core.ExteriorArea"
+      ],
+      "blob": "4defb905f13b2bf8d865190bf7935d2aa42814ce"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.ExteriorArea": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/ExteriorArea.lean",
+      "lines": 11,
+      "bytes": 303,
+      "imports": [
+        "LeanPool.C19Core.ExteriorArea"
+      ],
+      "blob": "5076a9c2c8a86b4d361b06d3d30da89136643468"
+    },
+    "LeanPool.LatticeDiracDerivation.UniformVacuumTangent": {
+      "path": "LeanPool/LatticeDiracDerivation/UniformVacuumTangent.lean",
+      "lines": 370,
+      "bytes": 15810,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.NativeVariation",
+        "LeanPool.LatticeDiracDerivation.C19Fourier"
+      ],
+      "blob": "51294a83fff0af8c7b3140ae7e878a044e7875b0"
+    },
+    "LeanPool.LatticeDiracDerivation.NativeVariation": {
+      "path": "LeanPool/LatticeDiracDerivation/NativeVariation.lean",
+      "lines": 105,
+      "bytes": 3745,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.NativeAction",
+        "LeanPool.LatticeDiracDerivation.Core.Differential"
+      ],
+      "blob": "4123605c278225db7798994fb6a8f5563eb2c68a"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.Differential": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/Differential.lean",
+      "lines": 11,
+      "bytes": 301,
+      "imports": [
+        "LeanPool.C19Core.Differential"
+      ],
+      "blob": "32291bf91ce091062244c0f408abd746c70eaa18"
+    },
+    "LeanPool.C19Core.Differential": {
+      "path": "LeanPool/C19Core/Differential.lean",
+      "lines": 195,
+      "bytes": 7681,
+      "imports": [
+        "LeanPool.C19Core.ExteriorArea",
+        "LeanPool.C19Core.C19Geometry"
+      ],
+      "blob": "e42acff28d0f0fae7dba12af859efd73037f9e08"
+    },
+    "LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac": {
+      "path": "LeanPool/LatticeDiracDerivation/SubstrateActionFreeDirac.lean",
+      "lines": 223,
+      "bytes": 9375,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.TransverseActionCompatibility"
+      ],
+      "blob": "c2bdd402c37ab6c53ded865271253ce84f1f6f73"
+    },
+    "LeanPool.LatticeDiracDerivation.TransverseActionCompatibility": {
+      "path": "LeanPool/LatticeDiracDerivation/TransverseActionCompatibility.lean",
+      "lines": 243,
+      "bytes": 10564,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.SubstrateActionVariation",
+        "LeanPool.LatticeDiracDerivation.EqualMetricReferenceDirac"
+      ],
+      "blob": "6daefc84fdfa1621b8e8f12efda6461dd3ff7d91"
+    },
+    "LeanPool.LatticeDiracDerivation.EqualMetricReferenceDirac": {
+      "path": "LeanPool/LatticeDiracDerivation/EqualMetricReferenceDirac.lean",
+      "lines": 175,
+      "bytes": 7225,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry",
+        "LeanPool.LatticeDiracDerivation.CompleteFreeDirac"
+      ],
+      "blob": "f1aaafe62814bb7f9cfbc831a5a52dbff543fb51"
+    },
+    "LeanPool.LatticeDiracDerivation.CompleteFreeDirac": {
+      "path": "LeanPool/LatticeDiracDerivation/CompleteFreeDirac.lean",
+      "lines": 1229,
+      "bytes": 57043,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime",
+        "LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion",
+        "LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge",
+        "LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout",
+        "LeanPool.LatticeDiracDerivation.CanonicalSpectralExactChain",
+        "LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketBridge",
+        "LeanPool.LatticeDiracDerivation.ReadoutCharacterization",
+        "LeanPool.LatticeDiracDerivation.FlavorClassification",
+        "LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis",
+        "LeanPool.LatticeDiracDerivation.FinitePeriodicSector",
+        "LeanPool.LatticeDiracDerivation.NativeCubicalCompression",
+        "LeanPool.LatticeDiracDerivation.PositionSpaceFreeDirac",
+        "LeanPool.LatticeDiracDerivation.CovariantFreeDirac"
+      ],
+      "blob": "841e86771fa0780af85f1e8a3b2d60b42b6aaeaf"
+    },
+    "LeanPool.LatticeDiracDerivation.CovariantFreeDirac": {
+      "path": "LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean",
+      "lines": 198,
+      "bytes": 7991,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge"
+      ],
+      "blob": "0de7251d5dbcf3f949a63c020a271d7d4cb38c07"
+    },
+    "LeanPool.LatticeDiracDerivation.PositionSpaceFreeDirac": {
+      "path": "LeanPool/LatticeDiracDerivation/PositionSpaceFreeDirac.lean",
+      "lines": 278,
+      "bytes": 11777,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge",
+        "LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime"
+      ],
+      "blob": "7aa8c61dc4a142be4ffdd8cd715f04163f390521"
+    },
+    "LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime": {
+      "path": "LeanPool/LatticeDiracDerivation/UniformVacuumDiscreteTime.lean",
+      "lines": 244,
+      "bytes": 10633,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac"
+      ],
+      "blob": "aeb02d2502a8eea577aa1221b4b45a30bf554c98"
+    },
+    "LeanPool.LatticeDiracDerivation.NativeCubicalCompression": {
+      "path": "LeanPool/LatticeDiracDerivation/NativeCubicalCompression.lean",
+      "lines": 239,
+      "bytes": 10141,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac"
+      ],
+      "blob": "7488993da99b6cc09e088cf6d5398b78e12fcc25"
+    },
+    "LeanPool.LatticeDiracDerivation.FinitePeriodicSector": {
+      "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean",
+      "lines": 426,
+      "bytes": 18937,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime"
+      ],
+      "blob": "6c686b372a43b943893cc5d3e755e3f0dce7ef99"
+    },
+    "LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis": {
+      "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicFourierBasis.lean",
+      "lines": 100,
+      "bytes": 3674,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.FinitePeriodicTangent",
+        "Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality"
+      ],
+      "blob": "45f9ef8948f83a79a4f1e226695d62a52d3a7c83"
+    },
+    "LeanPool.LatticeDiracDerivation.FlavorClassification": {
+      "path": "LeanPool/LatticeDiracDerivation/FlavorClassification.lean",
+      "lines": 194,
+      "bytes": 8318,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.CubicalClifford"
+      ],
+      "blob": "d9d2a427c98d13e69fbba4bf40eeff870b259088"
+    },
+    "LeanPool.LatticeDiracDerivation.ReadoutCharacterization": {
+      "path": "LeanPool/LatticeDiracDerivation/ReadoutCharacterization.lean",
+      "lines": 263,
+      "bytes": 11091,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac"
+      ],
+      "blob": "96a0c781ad3cf3e1e3f234f7c58cafd86357c1bf"
+    },
+    "LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketBridge": {
+      "path": "LeanPool/LatticeDiracDerivation/PositiveFrequencyPacketBridge.lean",
+      "lines": 443,
+      "bytes": 20099,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketScope",
+        "LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis",
+        "LeanPool.LatticeDiracDerivation.FiniteFramePairing"
+      ],
+      "blob": "330ae3cf60ce5f32e1d24287fdb7b6038e2b9d97"
+    },
+    "LeanPool.LatticeDiracDerivation.FiniteFramePairing": {
+      "path": "LeanPool/LatticeDiracDerivation/FiniteFramePairing.lean",
+      "lines": 117,
+      "bytes": 5391,
+      "imports": [
+        "Mathlib.Analysis.RCLike.Inner"
+      ],
+      "blob": "86bb552019f69e73ecf8bd5d4bf7a72f736cd9be"
+    },
+    "LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketScope": {
+      "path": "LeanPool/LatticeDiracDerivation/PositiveFrequencyPacketScope.lean",
+      "lines": 115,
+      "bytes": 4609,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout"
+      ],
+      "blob": "bc0ce28b2168fe2b499171a6d0090827540fa5a2"
+    },
+    "LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout": {
+      "path": "LeanPool/LatticeDiracDerivation/CanonicalSpectralReadout.lean",
+      "lines": 549,
+      "bytes": 24266,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge"
+      ],
+      "blob": "94af37bf2e4eb209d13e1bb7c10916bdfcc96261"
+    },
+    "LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge": {
+      "path": "LeanPool/LatticeDiracDerivation/PositiveFrequencyCurrentBridge.lean",
+      "lines": 711,
+      "bytes": 31537,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ],
+      "blob": "a5e08071c8c530827f86bc7d0a2026b0d2c8c33b"
+    },
+    "LeanPool.LatticeDiracDerivation.CanonicalSpectralExactChain": {
+      "path": "LeanPool/LatticeDiracDerivation/CanonicalSpectralExactChain.lean",
+      "lines": 415,
+      "bytes": 18552,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout",
+        "LeanPool.LatticeDiracDerivation.FinitePeriodicSector",
+        "LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime",
+        "LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime",
+        "LeanPool.LatticeDiracDerivation.PositionSpaceFreeDirac"
+      ],
+      "blob": "ac505df40ce65337257afc3a29294b5290f1717d"
+    },
+    "LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime": {
+      "path": "LeanPool/LatticeDiracDerivation/UniformVacuumVerletTime.lean",
+      "lines": 195,
+      "bytes": 7908,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac"
+      ],
+      "blob": "edbb72def08576c3c379b383cbfed2bf75091ea6"
+    },
+    "LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion": {
+      "path": "LeanPool/LatticeDiracDerivation/UniformVacuumVerletDispersion.lean",
+      "lines": 216,
+      "bytes": 9050,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumVerletStability",
+        "Mathlib.Analysis.Calculus.DSlope",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv"
+      ],
+      "blob": "244364908b62859c4b026101175c055be7d43b8e"
+    },
+    "LeanPool.LatticeDiracDerivation.UniformVacuumVerletStability": {
+      "path": "LeanPool/LatticeDiracDerivation/UniformVacuumVerletStability.lean",
+      "lines": 179,
+      "bytes": 7346,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime"
+      ],
+      "blob": "56d61003056027f9ec84177c16d8ccb9c1994dad"
+    },
+    "LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry": {
+      "path": "LeanPool/LatticeDiracDerivation/CubicalVectorBivectorIsometry.lean",
+      "lines": 92,
+      "bytes": 3382,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.NativeAction"
+      ],
+      "blob": "916a687135d5008985efab15755349c02659c635"
+    },
+    "LeanPool.LatticeDiracDerivation.SubstrateActionVariation": {
+      "path": "LeanPool/LatticeDiracDerivation/SubstrateActionVariation.lean",
+      "lines": 19,
+      "bytes": 661,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.SubstrateAction",
+        "LeanPool.LatticeDiracDerivation.NativeVariation",
+        "LeanPool.LatticeDiracDerivation.Core.SubstrateActionVariation"
+      ],
+      "blob": "b6448e147c6a776fb99de06af73f660abebf4a9c"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.SubstrateActionVariation": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/SubstrateActionVariation.lean",
+      "lines": 11,
+      "bytes": 311,
+      "imports": [
+        "LeanPool.C19Core.SubstrateActionVariation"
+      ],
+      "blob": "f958e03833fcb49fae385e258a80e449bf90739b"
+    },
+    "LeanPool.C19Core.SubstrateActionVariation": {
+      "path": "LeanPool/C19Core/SubstrateActionVariation.lean",
+      "lines": 225,
+      "bytes": 9001,
+      "imports": [
+        "LeanPool.C19Core.SubstrateAction",
+        "LeanPool.C19Core.Differential"
+      ],
+      "blob": "7440c4a73b14f94851f7fbdb2cc16b79f0c19f3c"
+    },
+    "LeanPool.C19Core.SubstrateAction": {
+      "path": "LeanPool/C19Core/SubstrateAction.lean",
+      "lines": 215,
+      "bytes": 8972,
+      "imports": [
+        "LeanPool.C19Core.ExteriorArea",
+        "LeanPool.C19Core.C19Geometry",
+        "LeanPool.C19Core.BackgroundContract"
+      ],
+      "blob": "49f518aafb5496975979083b2fe256a90a58969b"
+    },
+    "LeanPool.C19Core.BackgroundContract": {
+      "path": "LeanPool/C19Core/BackgroundContract.lean",
+      "lines": 44,
+      "bytes": 1247,
+      "imports": [
+        "LeanPool.C19Core.Foundation"
+      ],
+      "blob": "4874c13c2e1554d88ce304c07f6fd0737320f42a"
+    },
+    "LeanPool.LatticeDiracDerivation.SubstrateAction": {
+      "path": "LeanPool/LatticeDiracDerivation/SubstrateAction.lean",
+      "lines": 18,
+      "bytes": 587,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.NativeAction",
+        "LeanPool.LatticeDiracDerivation.Core.SubstrateAction"
+      ],
+      "blob": "fd2b5bab18ccfe2e096a5e156a4cc5d31c6f5399"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.SubstrateAction": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/SubstrateAction.lean",
+      "lines": 11,
+      "bytes": 301,
+      "imports": [
+        "LeanPool.C19Core.SubstrateAction"
+      ],
+      "blob": "ad040394dd94d5bca65369548b0135e00cc16f17"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.V37Substrate": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/V37Substrate.lean",
+      "lines": 11,
+      "bytes": 308,
+      "imports": [
+        "LeanPool.C19Core.V37Substrate"
+      ],
+      "blob": "5c4d4c26dfe591b3e875f283048ac4d21eb03c14"
+    },
+    "LeanPool.C19Core.V37Substrate": {
+      "path": "LeanPool/C19Core/V37Substrate.lean",
+      "lines": 137,
+      "bytes": 5337,
+      "imports": [
+        "Mathlib.Basic.Complex.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "LeanPool.C19Core.C19Geometry"
+      ],
+      "blob": "58b07d79e3328f200d99653b3633e6a5eff34fea"
+    },
+    "LeanPool.C19FieldSectors.Stage2.CorkscrewMaxwell": {
+      "path": "LeanPool/C19FieldSectors/Stage2/CorkscrewMaxwell.lean",
+      "lines": 13,
+      "bytes": 416,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.PopulatedFamily",
+        "LeanPool.C19Maxwell.Maxwell"
+      ],
+      "blob": "aa76eddf39d9346885bfbd52bf0ec5c08ea85e73"
+    },
+    "LeanPool.C19Maxwell.Maxwell": {
+      "path": "LeanPool/C19Maxwell/Maxwell.lean",
+      "lines": 269,
+      "bytes": 13841,
+      "imports": [
+        "LeanPool.C19Maxwell.ApprovedLight",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv"
+      ],
+      "blob": "c0842d01b8bb2cc2dd5b94c8d2a4f183933d8735"
+    },
+    "LeanPool.C19Maxwell.ApprovedLight": {
+      "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+      "lines": 55,
+      "bytes": 2144,
+      "imports": [
+        "LeanPool.C19Maxwell.Corkscrew",
+        "LeanPool.C19Maxwell.FaceDifferences"
+      ],
+      "blob": "e143ebe2d05768e847b1ccb8419a83a61e66e71a"
+    },
+    "LeanPool.C19Maxwell.FaceDifferences": {
+      "path": "LeanPool/C19Maxwell/FaceDifferences.lean",
+      "lines": 46,
+      "bytes": 1702,
+      "imports": [
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Topology.Algebra.Group.Defs",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "blob": "24165c6e106def61238361fc560332afece26787"
+    },
+    "LeanPool.C19Maxwell.Corkscrew": {
+      "path": "LeanPool/C19Maxwell/Corkscrew.lean",
+      "lines": 147,
+      "bytes": 7001,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.Core.Incident"
+      ],
+      "blob": "3702b1a020a753cf65b1e179af12badc4534a2c2"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.Incident": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/Incident.lean",
+      "lines": 11,
+      "bytes": 292,
+      "imports": [
+        "LeanPool.C19Core.Incident"
+      ],
+      "blob": "8e93eacee490f4857ddb3c887a159300719d7c64"
+    },
+    "LeanPool.C19Core.Incident": {
+      "path": "LeanPool/C19Core/Incident.lean",
+      "lines": 97,
+      "bytes": 4265,
+      "imports": [
+        "LeanPool.C19Core.Stationarity",
+        "LeanPool.C19Core.OrbitTools"
+      ],
+      "blob": "e72732d7a92063b89b06cdb52a2e08fa6d16ce46"
+    },
+    "LeanPool.C19Core.OrbitTools": {
+      "path": "LeanPool/C19Core/OrbitTools.lean",
+      "lines": 744,
+      "bytes": 29893,
+      "imports": [
+        "LeanPool.C19Core.VariationalTools"
+      ],
+      "blob": "c1109a2c95ec214746564737228f5cb1065cee51"
+    },
+    "LeanPool.C19Core.VariationalTools": {
+      "path": "LeanPool/C19Core/VariationalTools.lean",
+      "lines": 849,
+      "bytes": 35457,
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Order.FixedPoints",
+        "Mathlib.Order.CompleteLatticeIntervals",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv",
+        "LeanPool.C19Core.Differential",
+        "LeanPool.C19Core.V37Substrate"
+      ],
+      "blob": "a37490137f97cf8796aae4bec71dfa9eedd792fe"
+    },
+    "LeanPool.C19Core.Stationarity": {
+      "path": "LeanPool/C19Core/Stationarity.lean",
+      "lines": 98,
+      "bytes": 4239,
+      "imports": [
+        "LeanPool.C19Core.VariationalTools"
+      ],
+      "blob": "2a5e3a2827b6fbea47d7271b2ef8c4dbae2ecd67"
+    },
+    "LeanPool.C19FieldSectors.Stage2.PopulatedFamily": {
+      "path": "LeanPool/C19FieldSectors/Stage2/PopulatedFamily.lean",
+      "lines": 87,
+      "bytes": 3923,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2"
+      ],
+      "blob": "6e19ac016f9551b2925abf88de929615a6392fbc"
+    },
+    "LeanPool.C19FieldSectors.Stage2": {
+      "path": "LeanPool/C19FieldSectors/Stage2.lean",
+      "lines": 228,
+      "bytes": 11634,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage1"
+      ],
+      "blob": "e8d7d8d14f96b9ae26b159a8707e790f06c6a331"
+    },
+    "LeanPool.C19FieldSectors.Stage1": {
+      "path": "LeanPool/C19FieldSectors/Stage1.lean",
+      "lines": 70,
+      "bytes": 2881,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.Core.Incident",
+        "LeanPool.C19FieldSectors.Stage1.Equations",
+        "LeanPool.C19FieldSectors.Stage1.Histories"
+      ],
+      "blob": "7dcff2a5c03a0132b10c624dc120b50631e3d176"
+    },
+    "LeanPool.C19FieldSectors.Stage1.Histories": {
+      "path": "LeanPool/C19FieldSectors/Stage1/Histories.lean",
+      "lines": 121,
+      "bytes": 5604,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage1.RadialProfile"
+      ],
+      "blob": "4c21d442b9b49b7cc7111f620e8142a0b6d984ce"
+    },
+    "LeanPool.C19FieldSectors.Stage1.RadialProfile": {
+      "path": "LeanPool/C19FieldSectors/Stage1/RadialProfile.lean",
+      "lines": 280,
+      "bytes": 14053,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage1.OrbitTools",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue"
+      ],
+      "blob": "a04867a0ec3932fdd96a0ad421b7b405dcef8c75"
+    },
+    "LeanPool.C19FieldSectors.Stage1.OrbitTools": {
+      "path": "LeanPool/C19FieldSectors/Stage1/OrbitTools.lean",
+      "lines": 12,
+      "bytes": 374,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.Core.OrbitTools"
+      ],
+      "blob": "e5b6cfe786b79af1a46118480800efa824683243"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.OrbitTools": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/OrbitTools.lean",
+      "lines": 11,
+      "bytes": 296,
+      "imports": [
+        "LeanPool.C19Core.OrbitTools"
+      ],
+      "blob": "34aca3ed2c375a8fb7dc3efb0fb77169465a98e5"
+    },
+    "LeanPool.C19FieldSectors.Stage1.Equations": {
+      "path": "LeanPool/C19FieldSectors/Stage1/Equations.lean",
+      "lines": 12,
+      "bytes": 376,
+      "imports": [
+        "LeanPool.LatticeDiracDerivation.Core.Stationarity"
+      ],
+      "blob": "89a66451120b36e423d4fac6998ca9a62cfab962"
+    },
+    "LeanPool.LatticeDiracDerivation.Core.Stationarity": {
+      "path": "LeanPool/LatticeDiracDerivation/Core/Stationarity.lean",
+      "lines": 11,
+      "bytes": 300,
+      "imports": [
+        "LeanPool.C19Core.Stationarity"
+      ],
+      "blob": "2d17c214edd8b9934df468b73014125ac825c6fa"
+    },
+    "LeanPool.C19FieldSectors.Stage2.SolidBallClock": {
+      "path": "LeanPool/C19FieldSectors/Stage2/SolidBallClock.lean",
+      "lines": 56,
+      "bytes": 2478,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.SolidBody"
+      ],
+      "blob": "e7eb18ac20d7ecea42f05b3c68327a7d64fba008"
+    },
+    "LeanPool.C19FieldSectors.Stage2.SolidBody": {
+      "path": "LeanPool/C19FieldSectors/Stage2/SolidBody.lean",
+      "lines": 126,
+      "bytes": 6111,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.BodyContinuum",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Integral"
+      ],
+      "blob": "7f337ce4c6ac02bee1232e860226016fe1eecbc1"
+    },
+    "LeanPool.C19FieldSectors.Stage2.BodyContinuum": {
+      "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+      "lines": 332,
+      "bytes": 17706,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.Extended",
+        "Mathlib.Data.Pi.Interval",
+        "Mathlib.MeasureTheory.Function.Floor",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ],
+      "blob": "1fe64b89979f830892e08b1c8c4fac8c89441038"
+    },
+    "LeanPool.C19FieldSectors.Stage2.Extended": {
+      "path": "LeanPool/C19FieldSectors/Stage2/Extended.lean",
+      "lines": 128,
+      "bytes": 5838,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.PointSource"
+      ],
+      "blob": "da0df32ebdb57d2776eb7621fd8d7b4a50eb229a"
+    },
+    "LeanPool.C19FieldSectors.Stage2.PointSource": {
+      "path": "LeanPool/C19FieldSectors/Stage2/PointSource.lean",
+      "lines": 113,
+      "bytes": 5534,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.PopulatedFamily",
+        "LeanPool.C19FieldSectors.Stage2.C19GreenAsymptotic"
+      ],
+      "blob": "d96d38f6e925fc479299ae3253b7e78dc839674f"
+    },
+    "LeanPool.C19FieldSectors.Stage2.C19GreenAsymptotic": {
+      "path": "LeanPool/C19FieldSectors/Stage2/C19GreenAsymptotic.lean",
+      "lines": 169,
+      "bytes": 7736,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.C19GreenLimit",
+        "LeanPool.C19FieldSectors.Stage2.C19GreenSymmetry"
+      ],
+      "blob": "ced0c9f0d619fc8310a730df4875d226070690a7"
+    },
+    "LeanPool.C19FieldSectors.Stage2.C19GreenSymmetry": {
+      "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSymmetry.lean",
+      "lines": 215,
+      "bytes": 10593,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.C19GreenSlices",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ],
+      "blob": "00ef1dc51be7b0831a5e80d29ff155ffeeb31a49"
+    },
+    "LeanPool.C19FieldSectors.Stage2.C19GreenSlices": {
+      "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+      "lines": 461,
+      "bytes": 21854,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.C19Green",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ],
+      "blob": "89ccaed65f9714f0f2fff0f08e4e60b9c0f85899"
+    },
+    "LeanPool.C19FieldSectors.Stage2.C19Green": {
+      "path": "LeanPool/C19FieldSectors/Stage2/C19Green.lean",
+      "lines": 221,
+      "bytes": 10021,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage1",
+        "LeanPool.LatticeDiracDerivation.C19Fourier",
+        "Mathlib.Analysis.Normed.Group.Tannery",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ],
+      "blob": "96ce06b2b306d20caec85fb7bf353c0784f82a88"
+    },
+    "LeanPool.C19FieldSectors.Stage2.C19GreenLimit": {
+      "path": "LeanPool/C19FieldSectors/Stage2/C19GreenLimit.lean",
+      "lines": 421,
+      "bytes": 21185,
+      "imports": [
+        "LeanPool.C19FieldSectors.Stage2.C19GreenSlices",
+        "LeanPool.C19FieldSectors.Stage2.C19PoissonIntegral",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ],
+      "blob": "7da1aeb806f2927abc706f0dff8ffebd7e19458e"
+    },
+    "LeanPool.C19FieldSectors.Stage2.C19PoissonIntegral": {
+      "path": "LeanPool/C19FieldSectors/Stage2/C19PoissonIntegral.lean",
+      "lines": 250,
+      "bytes": 11221,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic"
+      ],
+      "blob": "c721ceb617733b44b35f1ba357524cb5d17acd94"
+    }
+  },
+  "external": [
+    "Mathlib.Analysis.Calculus.DSlope",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+    "Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.Normed.Group.Tannery",
+    "Mathlib.Analysis.RCLike.Inner",
+    "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv",
+    "Mathlib.Basic.Complex.Basic",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Data.Pi.Interval",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.MeasureTheory.Function.Floor",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+    "Mathlib.Order.CompleteLatticeIntervals",
+    "Mathlib.Order.FixedPoints",
+    "Mathlib.Tactic",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Topology.Algebra.Group.Defs"
+  ],
+  "missing": []
+}
