@@ -1,6 +1,11 @@
-import LeanGravityDerivation.Stage2.SolidBallClock
-import LeanEinstein.Stage2.CorkscrewMaxwell
-import LeanEinstein.Stage2.FreeDiracSector
+module
+
+public import LeanGravityDerivation.Stage2.SolidBallClock
+public import LeanEinstein.Stage2.CorkscrewMaxwell
+public import LeanEinstein.Stage2.FreeDiracSector
+
+
+@[expose] public section
 
 namespace LeanEinstein.Stage2
 noncomputable section

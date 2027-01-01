@@ -1,5 +1,10 @@
-import C19FieldSectors
-import Lean.Util.CollectAxioms
+module
+
+public import C19FieldSectors
+public import Lean.Util.CollectAxioms
+
+
+@[expose] public section
 
 -- Each thematic alias resolves to the original declaration.
 #check C19FieldSectors.Action.action

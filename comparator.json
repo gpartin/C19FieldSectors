@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PalomarC19ThreeSectorsChallenge",
+  "solution_module": "PalomarC19ThreeSectorsSolution",
+  "theorem_names": [
+    "PalomarC19ThreeSectors.common_action_three_sectors",
+    "PalomarC19ThreeSectors.distinct_preparations"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

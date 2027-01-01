@@ -1,8 +1,13 @@
 /- Copyright (c) 2026 G. D. Partin. MIT license. -/
-import LeanEinstein.Stage2.SolidBody
-import LeanEinstein.Stage2.Stencil
-import LeanEinstein.Stage2.SourceAudit
-import LeanGravityDerivation.Stage2.SolidBallClock
+module
+
+public import LeanEinstein.Stage2.SolidBody
+public import LeanEinstein.Stage2.Stencil
+public import LeanEinstein.Stage2.SourceAudit
+public import LeanGravityDerivation.Stage2.SolidBallClock
+
+
+@[expose] public section
 
 /-! # Weak-source inverse-distance clock law
 The prepared populated family, measured energy and declared magnitude-clock

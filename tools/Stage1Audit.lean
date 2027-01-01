@@ -1,5 +1,10 @@
-import LeanEinstein
-import Lean.Util.CollectAxioms
+module
+
+public import LeanEinstein
+public import Lean.Util.CollectAxioms
+
+
+@[expose] public section
 
 open Lean in
 run_cmd do

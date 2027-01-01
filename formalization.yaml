@@ -1,0 +1,123 @@
+version: "v0.4"
+project:
+  name: "Three prepared field sectors from one explicit reciprocal C19 lattice action"
+  description: >-
+    A scoped formal comparison of light, free Dirac and inverse-distance
+    clock-response readouts from one reciprocal two-field lattice action.
+    The finite action has equal kinetic weights, native vacuum scale 19,
+    the sixth-power substrate well, a cross-area interaction, and the
+    direct substrate spring. Both infinite-lattice preparations obey
+    its local onsite and directed incident-bond stationarity rows.
+    A periodic transverse Fourier preparation gives the punctured
+    action Hessian, native tangent intertwining, a controlled spatial
+    remainder and free Dirac residual. The prepared vacuum light
+    gives staggered and continuum Maxwell laws and a common native
+    long-wave propagation speed. A prepared populated rotating
+    solid ball has positive native energy, mesh-convergent energy and
+    clock-dent readouts, and an inverse-distance far-field coefficient.
+    These are distinct preparations; they do not establish simultaneous
+    nonlinear interacting solutions or empirical physical validation.
+  authors:
+    - "Greg D. Partin"
+  license: "MIT"
+  responsible_maintainers:
+    - "Greg D. Partin"
+classification:
+  arxiv: ["math-ph", "math.NA"]
+  msc2020: ["81Q05", "65M06", "35Q60", "35Q41"]
+sources:
+  - title: "Three-sector comparator review snapshot and formal derivation"
+    authors: ["Greg D. Partin"]
+    id: "https://github.com/gpartin/C19FieldSectors/tree/c15ed7a80d70ed0f77b8a5db448ce9c48f746630"
+    type: "other"
+    relationship: "adapts"
+    note: "Previously proved combined owner result, with scoped comparator receipt. The new statement surface exposes exact mathematical definitions without importing project-specific source."
+  - title: "Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action, V1.0"
+    authors: ["Greg D. Partin"]
+    id: "10.5281/zenodo.24899715"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Bibliographic source for the gravity sector only; not a publication of the entire three-sector comparator."
+  - title: "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata"
+    authors: ["Iwo Białynicki-Birula"]
+    id: "10.1103/PhysRevD.49.6920"
+    type: "paper"
+    relationship: "background"
+    note: "Prior lattice recovery of standard relativistic field equations; the equations themselves are not new."
+  - title: "Free quantum field theory from quantum cellular automata: derivation of Weyl, Dirac and Maxwell quantum cellular automata"
+    authors: ["Alessandro Bisio", "Giacomo Mauro D'Ariano", "Paolo Perinotti", "Alessandro Tosini"]
+    id: "https://arxiv.org/abs/1601.04832"
+    type: "paper"
+    relationship: "background"
+    note: "Common automata framework recovering free relativistic field dynamics. Different native assumptions, not the same proposed nonlinear two-field action."
+  - title: "Green's functions for random walks on Z^N"
+    authors: ["Kôhei Uchiyama"]
+    id: "10.1112/S0024611598000458"
+    type: "paper"
+    relationship: "background"
+    note: "Prior general asymptotics of discrete Green functions, including Newtonian distance dependence."
+related_formalizations:
+  - id: "https://github.com/gpartin/C19FieldSectors/tree/9ce60bf34ba70cedf385eb24b9fa91f74fc22159"
+    relationship: "adapts"
+    note: "Exact current substantive owner proof before module-system migration and statement adapter."
+  - id: "https://github.com/gpartin/C19FieldSectors/actions/runs/52645838457"
+    relationship: "other"
+    note: "Historical comparator proof receipt; its Challenge imported owner definitions and is not a current Palomar-ready submission."
+  - id: "https://github.com/LeanPool/lean-pool/blob/c82bdde246492673c0b210845445110d781c01f0/LeanPool/projects/klein-gordon-derivation.yaml"
+    relationship: "other"
+    note: "Accepted supporting scalar tangent and finite-mode KG/Schr derivation, not a compared declaration in this submission."
+  - id: "https://github.com/LeanPool/lean-pool/blob/c82bdde246492673c0b210845445110d781c01f0/LeanPool/projects/c19-exclusion.yaml"
+    relationship: "other"
+    note: "Accepted supporting cubical exterior algebra and native ordered record, not physical fermion occupation or a compared declaration."
+  - id: "https://github.com/LeanPool/lean-pool/blob/c82bdde246492673c0b210845445110d781c01f0/LeanPool/projects/c19-heisenberg.yaml"
+    relationship: "other"
+    note: "Accepted supporting native-current-calibrated long-wave uncertainty, not a compared declaration."
+  - id: "https://github.com/LeanPool/lean-pool/blob/c82bdde246492673c0b210845445110d781c01f0/LeanPool/projects/c19-pauli.yaml"
+    relationship: "other"
+    note: "Accepted supporting action-normalized spin uncertainty, not physical exclusion or a compared declaration."
+  - id: "https://github.com/LeanPool/lean-pool/blob/c82bdde246492673c0b210845445110d781c01f0/LeanPool/projects/c19-ehrenfest.yaml"
+    relationship: "other"
+    note: "Accepted supporting conditional free packet centered evolution, not a compared declaration."
+status:
+  scope: >-
+    Comparison of the two explicit statements under their stated hypotheses.
+    The gravity preparation chooses a fixed rotating reference radius
+    7565233/500000, distinct from the action vacuum scale 19; the
+    coefficient is a native readout, not an independently calibrated
+    gravitational constant. Light and gravity use the infinite integer lattice;
+    Dirac uses a reciprocal finite periodic lattice and low-momentum
+    transverse Fourier modes with 0 <= r and 2*r <= 1. The native
+    finite spatial difference is quantified, not hidden. No exact
+    all-scales Lorentz covariance, empirical measurement, interacting
+    localized electron, physical quantum statistics, or uniqueness of
+    the microscopic action is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - "PalomarC19ThreeSectors.common_action_three_sectors"
+    - "PalomarC19ThreeSectors.distinct_preparations"
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "ChatGPT and Codex-assisted Lean development and source adapter"
+      tool_setup: "Pinned Lean 4.37.0, Mathlib and owner proofs; hosted Lean, Comparator and axiom audit."
+      prompting_notes: "Human-directed research, source-based proof adaptation, exact definitions, distinct preparations and claim limits. Earlier exact model identifiers were not recorded."
+  notes: >-
+    Greg D. Partin directed the mathematical investigation. AI assistants
+    contributed to formal proofs, refactoring, verification, and this
+    statement adapter. No independent human peer review or experimental
+    validation is claimed.
+fidelity:
+  divergences: >-
+    This compared theorem is an explicit conjunction projection of the
+    full current owner three-sectors theorem: it retains the complete
+    core light/Dirac/solid-ball mathematical results, including the
+    native Dirac action Hessian and actual infinite-lattice Euler rows.
+    It omits the separately reported full-action equality clause for
+    all owner Dirac states and ancillary rest-mode density/current
+    results. These omissions do not imply equivalence to the entire
+    historical comparator. The underlying owner proof remains intact.
+review:
+  status: "self-assessed"
+  reviewers: []

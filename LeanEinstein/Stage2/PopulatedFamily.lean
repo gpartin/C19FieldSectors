@@ -1,1 +1,5 @@
-import LeanGravityDerivation.Stage2.PopulatedFamily
+module
+
+public import LeanGravityDerivation.Stage2.PopulatedFamily
+
+@[expose] public section

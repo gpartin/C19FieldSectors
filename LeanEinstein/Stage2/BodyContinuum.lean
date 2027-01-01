@@ -1,1 +1,5 @@
-import LeanGravityDerivation.Stage2.BodyContinuum
+module
+
+public import LeanGravityDerivation.Stage2.BodyContinuum
+
+@[expose] public section

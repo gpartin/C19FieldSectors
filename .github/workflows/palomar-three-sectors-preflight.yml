@@ -1,0 +1,60 @@
+name: Palomar three-sector mechanical preflight
+on:
+  push:
+    branches: [verification/palomar-three-sectors]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: palomar-three-sectors-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preliminary:
+    name: Owner module migration and independent statement compile
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+      - name: Confirm immutable dependencies and preserved manifest
+        run: |
+          set -euo pipefail
+          test "$(tr -d '\r' < lean-toolchain)" = "leanprover/lean4:v4.37.0"
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+          test "$(git -C .lake/packages/C19Core rev-parse HEAD)" = "0604380407f4bf6806e378802ae226bcc0826383"
+          test "$(git -C .lake/packages/LeanDiracDerivation rev-parse HEAD)" = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
+          test "$(git -C .lake/packages/LeanMaxwellDerivation rev-parse HEAD)" = "fbf44950579a604367eb020520e65dd03b62cf77"
+          test "$(git -C .lake/packages/LeanGravityDerivation rev-parse HEAD)" = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
+          git diff --exit-code -- lake-manifest.json
+      - name: Compile only the independent Mathlib statement
+        run: lake build PalomarC19ThreeSectorsChallenge
+      - name: Verify existing owner and exact Solution bridge
+        run: |
+          set -euo pipefail
+          lake build C19FieldSectors LeanEinstein LeanEinstein.Corkscrew LeanEinstein.ApprovedLight LeanEinstein.Stage2.CorkscrewMaxwell
+          lake build C19FieldSectors.Action C19FieldSectors.Gravity C19FieldSectors.Maxwell C19FieldSectors.Dirac C19FieldSectors.Unified
+          lake build PalomarC19ThreeSectorsSolution
+          lake env lean tools/CanonicalApiAudit.lean
+          lake env lean tools/Stage1Audit.lean
+          lake env lean tools/Stage2Audit.lean
+          lake env lean tools/LegacyCorkscrew.lean
+          lake env lean tools/LegacyApprovedLight.lean
+          lake env lean tools/LegacyCorkscrewMaxwell.lean
+  palomar:
+    needs: preliminary
+    name: Exact official mechanical preflight, no registry intake
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: c19three0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

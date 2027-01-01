@@ -1,1 +1,5 @@
-import LeanGravityDerivation.Stage1
+module
+
+public import LeanGravityDerivation.Stage1
+
+@[expose] public section

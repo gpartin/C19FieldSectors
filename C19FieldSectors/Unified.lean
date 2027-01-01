@@ -1,9 +1,14 @@
 /- Copyright (c) 2026 G. D. Partin. MIT license. -/
-import C19FieldSectors.Action
-import C19FieldSectors.Gravity
-import C19FieldSectors.Maxwell
-import C19FieldSectors.Dirac
-import LeanEinstein.Stage2.ThreeSectors
+module
+
+public import C19FieldSectors.Action
+public import C19FieldSectors.Gravity
+public import C19FieldSectors.Maxwell
+public import C19FieldSectors.Dirac
+public import LeanEinstein.Stage2.ThreeSectors
+
+
+@[expose] public section
 
 /-! # Three sectors from one action
 New canonical theorem entry points, with the exact original statements and

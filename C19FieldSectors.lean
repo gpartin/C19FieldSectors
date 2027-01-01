@@ -1,9 +1,14 @@
-import LeanEinstein
-import C19FieldSectors.Action
-import C19FieldSectors.Gravity
-import C19FieldSectors.Maxwell
-import C19FieldSectors.Dirac
-import C19FieldSectors.Unified
+module
+
+public import LeanEinstein
+public import C19FieldSectors.Action
+public import C19FieldSectors.Gravity
+public import C19FieldSectors.Maxwell
+public import C19FieldSectors.Dirac
+public import C19FieldSectors.Unified
+
+
+@[expose] public section
 
 /-! # C19FieldSectors
 Canonical thematic API for the reciprocal cubic lattice action and the

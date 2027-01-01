@@ -1,8 +1,13 @@
-import LeanEinstein.Stage2.SolidBody
-import LeanEinstein.Stage2.Stencil
-import LeanEinstein.Stage2.SourceAudit
-import LeanEinstein.Stage2.ThreeSectors
-import Lean.Util.CollectAxioms
+module
+
+public import LeanEinstein.Stage2.SolidBody
+public import LeanEinstein.Stage2.Stencil
+public import LeanEinstein.Stage2.SourceAudit
+public import LeanEinstein.Stage2.ThreeSectors
+public import Lean.Util.CollectAxioms
+
+
+@[expose] public section
 
 open Lean in
 run_cmd do

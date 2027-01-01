@@ -1,5 +1,10 @@
 /- Copyright (c) 2026 G. D. Partin. MIT license. -/
-import LeanEinstein.Stage2.FreeDiracSector
+module
+
+public import LeanEinstein.Stage2.FreeDiracSector
+
+
+@[expose] public section
 
 /-! # Free Dirac sector
 The action bridge, prepared transverse tangent, continuum Dirac comparison,

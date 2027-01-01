@@ -1,5 +1,10 @@
 /- Copyright (c) 2026 G. D. Partin. MIT license. -/
-import LeanEinstein.Stage2.CorkscrewMaxwell
+module
+
+public import LeanEinstein.Stage2.CorkscrewMaxwell
+
+
+@[expose] public section
 
 /-! # Source-free Maxwell wave
 Exact staggered lattice identities, prepared axial circular vacuum wave,

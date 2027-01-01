@@ -1,7 +1,12 @@
 /- Copyright (c) 2026 G. D. Partin. MIT license. -/
-import LeanEinstein.V37Substrate
-import LeanEinstein.Stage1.Equations
-import LeanEinstein.Stage1
+module
+
+public import LeanEinstein.V37Substrate
+public import LeanEinstein.Stage1.Equations
+public import LeanEinstein.Stage1
+
+
+@[expose] public section
 
 /-! # Native action and variational equations
 Canonical import for the original reciprocal V3.7 lattice action. These
