@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19Maxwell.ApprovedLight
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
@@ -18,44 +20,15 @@ namespace LeanEinstein.Stage2.CorkscrewMaxwell
 noncomputable section
 open Stage1Native Stage1Native.SharedAction Corkscrew Filter Topology
 
-/-- Reference timestep for the Maxwell face differences. -/
-abbrev h := ApprovedLight.step
-/-- Complex triplet field indexed by discrete time and cubic site. -/
-abbrev F := ℕ → CubicSite → C3
 
-/-- E is minus the temporal difference of the native face amplitudes.
-B is their spatial curl. Both are observations of the approved launch. -/
-def E (p : ApprovedLight.Probe) : F := fun n i j =>
-  -electric (ApprovedLight.face p j) h n (i 2)
 
-/-- Magnetic readout from the signed axial differences of the two transverse face amplitudes. -/
-def B (p : ApprovedLight.Probe) : F := fun n i =>
-  ![-circulation (ApprovedLight.face p 1) n (i 2),
-    circulation (ApprovedLight.face p 0) n (i 2),0]
 
-/-- Forward or backward lattice difference along a selected axis and component. -/
-def diff (forward : Bool) (v : CubicSite → C3) (i : CubicSite) (a j : Fin 3) :=
-  if forward then v (shift i a 1) j-v i j else v i j-v (shift i a (-1)) j
 
-/-- Curl formed from the selected forward or backward lattice differences. -/
-def curl (s : Bool) (v : CubicSite → C3) (i : CubicSite) : C3 :=
-  antisymmetricComponents (diff s v i)
-/-- Sum of the three diagonal directional differences. -/
-def divg (s : Bool) (v : CubicSite → C3) (i : CubicSite) :=
-  diff s v i 0 0+diff s v i 1 1+diff s v i 2 2
 
 private theorem ez (p : ApprovedLight.Probe) (n : ℕ) (z : ℤ) :
     electric (ApprovedLight.face p 2) h n z=0 := by
   simp [electric,ApprovedLight.face,face,field]
 
-/-- Both curls and both Gauss laws on the three-dimensional lattice for the
-freely evolving axial circular wave, in the staggered difference convention. -/
-def LatticeMaxwell (p : ApprovedLight.Probe) : Prop :=
-    Stage1.FreelyEvolves h (ApprovedLight.launch p) ∧
-    (B p 0 (fun _ => 0) 1= -1) ∧ ∀ n i,
-    divg false (E p n) i=0 ∧ divg true (B p n) i=0 ∧
-    (∀ j,B p (n+1) i j-B p n i j= -(h:ℂ)*curl true (E p n) i j) ∧
-    (∀ j,E p (n+1) i j-E p n i j=12*(h:ℂ)*curl false (B p (n+1)) i j)
 
 theorem vacuum_maxwell (p : ApprovedLight.Probe) : LatticeMaxwell p := by
   refine ⟨ApprovedLight.launch_native p,(quarter_turn_face 1 p.hand (Real.sqrt 360)
@@ -96,8 +69,6 @@ theorem vacuum_maxwell (p : ApprovedLight.Probe) : LatticeMaxwell p := by
         Fin.reduceEq, add_zero, Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg,
         sub_eq_add_neg, neg_add_rev, neg_neg, zero_add, mul_zero]
 
-/-- Positive-frequency continuation for positive wavenumber near zero. -/
-def phaseAdvance (k : ℝ) := 2*Real.arcsin (Real.sqrt 12*h*Real.sin (k/2))
 
 private theorem band (k : ℝ) : |Real.sqrt 12*h*Real.sin (k/2)| ≤ 1 := by
   have pos : 0≤Real.sqrt 12*h := mul_nonneg (Real.sqrt_nonneg _) (by norm_num [h,
@@ -151,15 +122,7 @@ theorem approved_pitch : phaseAdvance ApprovedLight.pitch₀=ApprovedLight.angle
   change phaseAdvance k=Real.arccos (1-12*h^2*(1-Real.cos k))
   rw [show 1-12*h^2*(1-Real.cos k)=Real.cos (phaseAdvance k) by linarith,Real.arccos_cos lo hi]
 
-/-- The two actual native face differences at a given wave phase, divided by
-physical mesh size, converge to the continuum electric and curl amplitudes.
-The time step shrinks with the spatial mesh; the pitch is not held at π/2. -/
-def profile (p : ApprovedLight.Probe) (j : Fin 3) (θ : ℝ) :=
-  (Corkscrew.field 1 p.hand (Real.sqrt 360) θ j).re
 
-/-- Derivative of the transverse circular profile with respect to phase. -/
-def tangent (p : ApprovedLight.Probe) (j : Fin 3) (θ : ℝ) : ℝ :=
-  ![-Real.sin θ,p.hand*Real.cos θ,0] j
 
 private theorem profile_deriv (p : ApprovedLight.Probe) (j : Fin 3) (θ : ℝ) :
     HasDerivAt (profile p j) (tangent p j θ) θ := by
@@ -196,25 +159,7 @@ theorem continuum_face_limits (p : ApprovedLight.Probe) (j : Fin 3) (θ k : ℝ)
     · funext ε; simp [div_eq_mul_inv]; ring
     · simp [mul_comm]
 
-/-- The continuum observations obtained from the native differences above.
-The wave is uniform in x and y, so curl is the axial derivative followed by
-the cross product with the unit z vector. -/
-def electricField (p : ApprovedLight.Probe) (k t z : ℝ) (j : Fin 3) :=
-  Real.sqrt 12*k*tangent p j (k*z-Real.sqrt 12*k*t)
-/-- Continuum magnetic field read from the two transverse profile derivatives. -/
-def magneticField (p : ApprovedLight.Probe) (k t z : ℝ) : Fin 3 → ℝ :=
-  let θ := k*z-Real.sqrt 12*k*t
-  ![-k*tangent p 1 θ,k*tangent p 0 θ,0]
 
-/-- At a fixed macroscopic phase, the native difference readings converge to
-the electric and magnetic fields used in the continuum curl equations. -/
-def MeasuredFields (p : ApprovedLight.Probe) (k t z : ℝ) (j : Fin 3) : Prop :=
-    let θ := k*z-Real.sqrt 12*k*t
-    let spatial (a : Fin 3) (ε : ℝ) := (profile p a (θ+k*ε)-profile p a θ)/ε
-    Tendsto (fun ε => -(profile p j (θ-phaseAdvance (k*ε))-profile p j θ)/(ε*h))
-      (𝓝[≠] 0) (𝓝 (electricField p k t z j)) ∧
-    Tendsto (fun ε => (![-spatial 1 ε,spatial 0 ε,0] : Fin 3 → ℝ) j)
-      (𝓝[≠] 0) (𝓝 (magneticField p k t z j))
 
 theorem measured_fields (p : ApprovedLight.Probe) (k t z : ℝ) (j : Fin 3) :
     MeasuredFields p k t z j := by
@@ -225,9 +170,6 @@ theorem measured_fields (p : ApprovedLight.Probe) (k t z : ℝ) (j : Fin 3) :
   · simpa [magneticField,θ,spatial] using (continuum_face_limits p 1 θ k).2.neg
   · exact (continuum_face_limits p 0 θ k).2
   · exact tendsto_const_nhds
-/-- Curl of a three-component field depending on the axial coordinate alone. -/
-def axialCurl (f : ℝ → Fin 3 → ℝ) (z : ℝ) : Fin 3 → ℝ :=
-  ![-deriv (fun s => f s 1) z,deriv (fun s => f s 0) z,0]
 
 private def second (p : ApprovedLight.Probe) (j : Fin 3) (θ : ℝ) : ℝ :=
   ![-Real.cos θ,-p.hand*Real.sin θ,0] j
@@ -240,12 +182,6 @@ private theorem tangent_deriv (p : ApprovedLight.Probe) (j : Fin 3) (θ : ℝ) :
   · simpa [second] using (Real.hasDerivAt_cos θ).const_mul p.hand
   · simpa [second] using hasDerivAt_const θ (0:ℝ)
 
-/-- Source-free divergence and curl equations for the axial continuum fields. -/
-def ContinuumMaxwell (p : ApprovedLight.Probe) (k t z : ℝ) : Prop :=
-    deriv (fun s => electricField p k t s 2) z=0 ∧
-    deriv (fun s => magneticField p k t s 2) z=0 ∧
-    (∀ j,deriv (fun s => magneticField p k s z j) t= -axialCurl (electricField p k t) z j) ∧
-    ∀ j,deriv (fun s => electricField p k s z j) t=12*axialCurl (magneticField p k t) z j
 
 theorem continuum_maxwell (p : ApprovedLight.Probe) (k t z : ℝ) : ContinuumMaxwell p k t z := by
   unfold ContinuumMaxwell

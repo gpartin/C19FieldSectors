@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19Core.VariationalTools
 
 /-! # Equations -/
@@ -45,21 +47,8 @@ theorem equations_of_motion [Fintype S] (g : C19Lattice S) (h : ℝ) (hh : h ≠
   by simpa only [twoStep_eq] using
        FlatClock.centered_equations_iff g h hh p q r
 
-/-- Single-site potential from the radial well and the two field densities. -/
-def onsite (p c : C3) :=
-  radialWell (density c) + density c * density p / 2 + density p ^ 2 / 4
 
-/-- Directed C19 bond energy from the wedge difference and the χ difference. -/
-def bond (n : C19Neighbor) (p c p' c' : C3) :=
-  c19Weight n / (2 * chi0 ^ 2) * density (difference (wedge c p) (wedge c' p')) +
-    c19Weight n / 2 * density (difference c c')
 
-theorem potential_split [Fintype S] (g : C19Lattice S) (q : State S) :
-    potential g q = (∑ i, onsite (q.psi i) (q.chi i)) +
-      ∑ e : C19Edge S, bond e.2 (q.psi e.1) (q.chi e.1)
-        (q.psi (g.neighbor e.1 e.2)) (q.chi (g.neighbor e.1 e.2)) := by
-  simp only [potential, onsite, bond, Finset.sum_add_distrib]
-  ring
 
 private theorem exchange (x y : C3) : density (difference x y) = density (difference y x) := by
   unfold density difference
@@ -73,11 +62,6 @@ theorem bond_reciprocal (n : C19Neighbor) (p c p' c' : C3) :
   simp only [bond, hw]
   rw [exchange (wedge c' p') (wedge c p), exchange c' c]
 
-/-- All terms containing the varied site, with its neighbors held at their current values.
-The two summands are the outgoing and incoming directed bonds of the same potential. -/
-def incidentPotential (g : C19Lattice S) (q : State S) (i : S) (p c : C3) :=
-  onsite p c + ∑ n, (bond n p c (q.psi (g.neighbor i n)) (q.chi (g.neighbor i n)) +
-    bond (c19Reverse n) (q.psi (g.neighbor i n)) (q.chi (g.neighbor i n)) p c)
 
 theorem incident_expansion (g : C19Lattice S) (q : State S) (i : S) (p c : C3) :
     incidentPotential g q i p c = onsite p c +

@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.C19Fourier
 
@@ -76,23 +78,7 @@ theorem zero_psi_vacuum_texture_potential_zero
   simp [potential, zero_psi_vacuum_texture_site_zero r chiField hnorm,
     zero_psi_vacuum_texture_bond_zero]
 
-/-- Two independent complex transverse wave amplitudes, embedded into the
-native three-component `Psi` field with `chi` left on its vacuum value. -/
-def uniformTransverseState (r eps : ℝ) (f g : Site → ℂ) : State Site where
-  psi := fun site component =>
-    if component = 0 then (eps : ℂ) * f site
-    else if component = 1 then (eps : ℂ) * g site
-    else 0
-  chi := fun _ component => if component = 2 then (r : ℂ) else 0
 
-/-- The native velocity with only the two transverse components varying. -/
-def uniformTransverseVelocity (eps : ℝ) (fDot gDot : Site → ℂ) :
-    Velocity Site where
-  psiDot := fun site component =>
-    if component = 0 then (eps : ℂ) * fDot site
-    else if component = 1 then (eps : ℂ) * gDot site
-    else 0
-  chiDot := fun _ _ => 0
 
 /-- Add the native Psi component parallel to the chosen vacuum axis. -/
 def uniformTransverseLongitudinalState

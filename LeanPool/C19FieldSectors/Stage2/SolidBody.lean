@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19FieldSectors.Stage2.BodyContinuum
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 
@@ -18,13 +20,6 @@ namespace LeanEinstein.Stage2
 noncomputable section
 open BigOperators Filter Topology Set MeasureTheory
 
-/-- A compact ball filled uniformly in physical volume. Outside the ball the
-position map may be extended by zero because the source measure vanishes there. -/
-def ballSource (R : ℝ) : Measure PhysicalSpace := volume.restrict (Metric.closedBall 0 R)
-/-- Physical position within the closed ball, extended by zero outside it. -/
-def ballPosition (R : ℝ) (x : PhysicalSpace) : PhysicalSpace := by
-  classical
-  exact if x ∈ Metric.closedBall (0:PhysicalSpace) R then x else 0
 
 private theorem ball_positions_ae (R : ℝ) :
     ∀ᵐ x ∂(ballSource R), ballPosition R x=x := by

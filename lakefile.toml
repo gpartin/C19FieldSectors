@@ -16,3 +16,6 @@ name = "PalomarC19ThreeSectorsChallenge"
 
 [[lean_lib]]
 name = "PalomarC19ThreeSectorsSolution"
+
+[[lean_lib]]
+name = "PalomarC19ThreeSectorsNativeDefinitions"

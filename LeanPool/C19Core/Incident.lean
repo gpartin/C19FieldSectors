@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19Core.Stationarity
 public import LeanPool.C19Core.OrbitTools
 
@@ -27,10 +29,6 @@ theorem incident_is_native (q : State CubicSite) (i : CubicSite) (p c : C3) :
     chiSpatialIncidentEnergy FlatClock.well onsite radialWell chi0
   ring
 
-/-- The site Euler equation holds on every consecutive triple of layers. -/
-def FreelyEvolves (h : ℝ) (q : ℕ → State CubicSite) :=
-  ∀ n, EulerStepForSitePotential (incidentPotential infiniteGeometry) 1 h
-    (q n) (q (n+1)) (q (n+2))
 
 open Stage1Native Stage1Native.SharedAction in
 /-- For a history with zero Ψ field, a middle χ layer of density 361 and the χ
@@ -91,7 +89,5 @@ end LeanEinstein.Stage1
 
 namespace LeanEinstein.Stage2
 
-/-- Site of the infinite cubic lattice. -/
-abbrev Site := FlatClock.Site
 
 end LeanEinstein.Stage2

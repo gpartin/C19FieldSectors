@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
 
 /-!
@@ -158,11 +160,6 @@ theorem cubical_dirac_local_continuity
     Fin.sum_univ_succ]
   ring
 
-/-- The spatial derivative of a plane wave at the specified physical momentum. -/
-def uniformPlaneWaveSpatialDerivative
-    (momentum : LatticeMomentum) (z : CubicalCell4) :
-    Fin 3 → CubicalCell4 :=
-  fun axis component => I * (momentum axis : ℂ) * z component
 
 theorem uniform_readout_tangent_is_position_dirac
     (r : ℝ) (hr : r ≠ 0) (momentum : LatticeMomentum)

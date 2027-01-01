@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19Core.ExteriorArea
 public import LeanPool.C19Core.C19Geometry
 
@@ -32,8 +34,6 @@ variable {Site : Type} {Edge : Type*}
 noncomputable section
 open BigOperators Complex
 
-/-- The three real Fourier coordinates of a mode of the cubic lattice. -/
-abbrev LatticeMomentum := Fin 3 → ℝ
 /-- A site in the infinite simple cubic lattice, indexed by three integers. -/
 abbrev InfiniteCubicSite := Fin 3 → ℤ
 
@@ -54,15 +54,7 @@ def latticePhase (momentum : LatticeMomentum)
     (site : InfiniteCubicSite) : ℝ :=
   ∑ axis, momentum axis * (site axis : ℝ)
 
-/-- The phase increment between the source and target of an oriented C19 bond. -/
-def c19PhaseAngle (momentum : LatticeMomentum)
-    (direction : C19Neighbor) : ℝ :=
-  ∑ axis, momentum axis * (c19Coord axis direction : ℝ)
 
-/-- The unit complex multiplier for translation by one C19 offset. -/
-def c19Character (momentum : LatticeMomentum)
-    (direction : C19Neighbor) : ℂ :=
-  Complex.exp (I * (c19PhaseAngle momentum direction : ℂ))
 
 /-- The plane wave with the given real lattice momentum. -/
 def cubicLatticeCharacter (momentum : LatticeMomentum)
@@ -122,11 +114,6 @@ theorem c19_second_moment_isotropic (axis other : Fin 3) :
     c19SecondMoment axis other = if axis = other then 12 else 0 := by
   fin_cases axis <;> fin_cases other <;> decide
 
-/-- The exact Fourier symbol of the weighted C19 difference operator. -/
-def c19TransportSymbol (momentum : LatticeMomentum) : ℝ :=
-  ∑ direction,
-    c19Weight direction *
-      Complex.normSq (1 - c19Character momentum direction)
 
 theorem c19_transport_symbol_nonnegative (momentum : LatticeMomentum) :
     0 ≤ c19TransportSymbol momentum := by
@@ -143,8 +130,6 @@ theorem c19_transport_symbol_zero :
     c19TransportSymbol (fun _ => 0) = 0 := by
   simp [c19TransportSymbol, c19_character_zero]
 
-/-- The propagation scale obtained from the isotropic second moment of the stencil. -/
-def c19ContinuumSpeed : ℝ := Real.sqrt 12
 
 theorem c19_continuum_speed_square : c19ContinuumSpeed ^ 2 = 12 := by
   norm_num [c19ContinuumSpeed]
@@ -158,9 +143,6 @@ theorem normSq_one_sub_exp_I (angle : ℝ) :
   simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   nlinarith [Real.sin_sq_add_cos_sq angle]
 
-/-- The quadratic approximation of the C19 transport symbol at zero momentum. -/
-def c19QuadraticSymbol (momentum : LatticeMomentum) : ℝ :=
-  12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2)
 
 /-! The positive native-mass tangent branch used by the Dirac spectral readout. -/
 /-- The square-root dispersion energy for a C19 tangent mode. -/
@@ -248,9 +230,6 @@ theorem c19_quadratic_symbol_is_phase_square_sum
       simp only [Fin.sum_univ_three, c19QuadraticSymbol]
       ring
 
-/-- The exact difference between the lattice symbol and its quadratic approximation. -/
-def c19SpatialRemainder (momentum : LatticeMomentum) : ℝ :=
-  c19TransportSymbol momentum - c19QuadraticSymbol momentum
 
 theorem c19_spatial_remainder_is_bond_error_sum
     (momentum : LatticeMomentum) :

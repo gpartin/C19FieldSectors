@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.UniformVacuumEulerLagrange
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
@@ -35,17 +37,6 @@ variable {Mode : Type}
 open Complex BigOperators Filter Topology
 noncomputable section
 
-/-- A quantized Fourier character on the actual finite periodic C19 lattice.
-The neighbor law is precisely the definition of compatibility between the
-real momentum chart and the finite torus. -/
-structure PeriodicC19FourierMode (L : ℕ) [NeZero L]
-    (momentum : LatticeMomentum) where
-  /-- The complex value of the mode at each site of the finite periodic lattice. -/
-  character : PeriodicCubicSite L → ℂ
-  normSq_one : ∀ site, Complex.normSq (character site) = 1
-  neighbor_character : ∀ site direction,
-    character (periodicC19Neighbor L site direction) =
-      character site * c19Character momentum direction
 
 /-- The constant character is the explicit zero-momentum member of the
 finite periodic Fourier family. -/
@@ -137,34 +128,9 @@ def periodicC19QuantizedMode (L : ℕ) [NeZero L]
   normSq_one := periodic_quantized_character_normSq_one L mode
   neighbor_character := periodic_quantized_character_neighbor L mode
 
-/-- Multiply a periodic Fourier character by its scalar amplitude. -/
-def periodicModeField {L : ℕ} [NeZero L]
-    {momentum : LatticeMomentum}
-    (mode : PeriodicC19FourierMode L momentum) (amplitude : ℂ) :
-    PeriodicCubicSite L → ℂ :=
-  fun site => mode.character site * amplitude
 
-/-- The native state with two transverse Fourier amplitudes about the axial vacuum. -/
-def periodicModeState {L : ℕ} [NeZero L]
-    {momentum : LatticeMomentum}
-    (r eps : ℝ) (mode : PeriodicC19FourierMode L momentum)
-    (position : UniformCell2) : State (PeriodicCubicSite L) :=
-  uniformTransverseState r eps
-    (periodicModeField mode (position 0))
-    (periodicModeField mode (position 1))
 
-/-- The native velocity with two transverse Fourier amplitudes and a stationary second field. -/
-def periodicModeVelocity {L : ℕ} [NeZero L]
-    {momentum : LatticeMomentum}
-    (eps : ℝ) (mode : PeriodicC19FourierMode L momentum)
-    (velocity : UniformCell2) : Velocity (PeriodicCubicSite L) :=
-  uniformTransverseVelocity eps
-    (periodicModeField mode (velocity 0))
-    (periodicModeField mode (velocity 1))
 
-/-- The number of lattice sites used to normalize periodic averages. -/
-def periodicSiteCount (L : ℕ) [NeZero L] : ℝ :=
-  Fintype.card (PeriodicCubicSite L)
 
 theorem c19_phase_angle_reverse
     (momentum : LatticeMomentum) (direction : C19Neighbor) :
@@ -458,15 +424,6 @@ theorem periodic_c19_lagrangian_tangent_tends_to_modal
     fun_prop
   simpa [ContinuousAt] using hcontinuous
 
-/-- The massive linearized force for a scalar profile on the periodic C19 lattice. -/
-def periodicC19LinearizedAcceleration
-    {L : ℕ}
-    (r : ℝ) (field : PeriodicCubicSite L → ℂ)
-    (site : PeriodicCubicSite L) : ℂ :=
-  -(r ^ 2 : ℂ) * field site -
-    2 * ∑ direction : C19Neighbor,
-      (c19Weight direction : ℂ) *
-        (field site - field (periodicC19Neighbor L site direction))
 
 /-- A variation of the first native transverse `Psi` component.  It is an
 ordinary native-field direction, not a modal or Dirac coordinate. -/

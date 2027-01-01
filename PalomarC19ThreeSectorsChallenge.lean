@@ -604,6 +604,7 @@ def basis (selected : Fin 3) : C3 :=
 end
 end Stage1Native
 namespace Stage1Native
+variable {Site Edge : Type}
 noncomputable section
 open BigOperators
 def sitePotential (chi0 : ℝ) (state : State Site) (site : Site) : ℝ :=

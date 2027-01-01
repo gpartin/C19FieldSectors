@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19FieldSectors.Stage2.Extended
 public import Mathlib.Data.Pi.Interval
 public import Mathlib.MeasureTheory.Function.Floor
@@ -23,11 +25,7 @@ open BigOperators Filter Topology Set
 
 variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
 
-/-- Three-dimensional Euclidean space used for the fixed-point refinement limit. -/
-abbrev PhysicalSpace := EuclideanSpace ℝ (Fin 3)
 
-/-- Cell containing a physical point, obtained by flooring each coordinate in mesh units. -/
-def cellOf (a : ℝ) (x : PhysicalSpace) : Site := fun j => ⌊x j/a⌋
 
 /-- Integer site coordinates embedded as a real Euclidean vector. -/
 def vectorOf (i : Site) : PhysicalSpace := WithLp.toLp 2 (fun j => (i j : ℝ))
@@ -63,9 +61,6 @@ theorem cubic_rounding {a : ℝ} (ha : 0 < a) (x y : PhysicalSpace) :
        _ ≤ ‖u-x‖+‖v-y‖ := norm_sub_le _ _
        _ ≤ _ := by linarith [floor_error ha x,floor_error ha y]
 
-/-- The source is discretized by assigning each portion of its mass to
-its containing cell. No clock data enter this allocation. -/
-def cellMass (cell : Ω → Site) (i : Site) := μ.real (cell ⁻¹' {i})
 
 theorem cell_quadrature (cell : Ω → Site) (meas : Measurable cell) (cut : Finset Site)
     (inside : ∀ x, cell x ∈ cut) (f : Site → ℝ) :
@@ -169,9 +164,6 @@ theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cel
   simp only [potential,Finset.sum_div]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
-/-- Cells covering a bounded body. Coordinates can straddle the boundary of any cell. -/
-def cover (R a : ℝ) : Finset Site :=
-  Finset.Icc (fun _ => ⌊-R/a⌋) (fun _ => ⌊R/a⌋)
 
 theorem in_cover {R a : ℝ} (ha : 0 < a) (x : PhysicalSpace) (hx : ‖x‖ ≤ R) :
     cellOf a x ∈ cover R a := by
@@ -181,10 +173,6 @@ theorem in_cover {R a : ℝ} (ha : 0 < a) (x : PhysicalSpace) (hx : ‖x‖ ≤ 
   exact ⟨fun j => Int.floor_le_floor (div_le_div_of_nonneg_right (abs_le.mp (coord j)).1 ha.le),
     fun j => Int.floor_le_floor (div_le_div_of_nonneg_right (abs_le.mp (coord j)).2 ha.le)⟩
 
-/-- Source mass assigned to each mesh cell by the physical position map. -/
-def loadAt (X : Ω → PhysicalSpace) (a : ℝ) := cellMass μ (fun x => cellOf a (X x))
-/-- Green potential of the cell masses in the finite cover. -/
-def bodyProfile (X : Ω → PhysicalSpace) (R a : ℝ) := potential (cover R a) (loadAt μ X a)
 
 private theorem cell_meas (X : Ω → PhysicalSpace) (hX : Measurable X) (a : ℝ) :
     Measurable (fun x => cellOf a (X x)) := by

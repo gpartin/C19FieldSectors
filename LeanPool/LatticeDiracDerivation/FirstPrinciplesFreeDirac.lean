@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.NativeC19CliffordRoot
 
 /-!
@@ -41,17 +43,8 @@ def uniformTwoChannelKleinGordonVector
   (phase.2, fun component =>
     -(mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) * phase.1 component)
 
-/-- The first physical momentum coordinate, scaled by the C19 propagation speed. -/
-def uniformContinuumPx (momentum : LatticeMomentum) : ℂ :=
-  (c19ContinuumSpeed * momentum 0 : ℝ)
 
-/-- The second physical momentum coordinate, scaled by the C19 propagation speed. -/
-def uniformContinuumPy (momentum : LatticeMomentum) : ℂ :=
-  (c19ContinuumSpeed * momentum 1 : ℝ)
 
-/-- The third physical momentum coordinate, scaled by the C19 propagation speed. -/
-def uniformContinuumPz (momentum : LatticeMomentum) : ℂ :=
-  (c19ContinuumSpeed * momentum 2 : ℝ)
 
 theorem uniform_continuum_generator_is_kg
     (r : ℝ) (momentum : LatticeMomentum)
@@ -85,28 +78,8 @@ theorem uniform_continuum_generator_is_kg
       uniformTwoChannelKleinGordonVector]
     rw [hcoefficient]
 
-/-- Embed the two native transverse positions into the positive beta half of
-the four-coordinate cubical representation. -/
-def cubicalUpperEmbedding (position : UniformCell2) : CubicalCell4
-  | 0 => position 0
-  | 1 => position 1
-  | _ => 0
 
-/-- Off-diagonal spatial response derived from the pure cubical incidence
-Hamiltonian, restricted from the positive beta half to the negative half. -/
-def cubicalSpatialLower
-    (px py pz : ℂ) (position : UniformCell2) : UniformCell2
-  | 0 => orientedCubicalSpatialCoordinates px py pz
-      (cubicalUpperEmbedding position) 2
-  | _ => orientedCubicalSpatialCoordinates px py pz
-      (cubicalUpperEmbedding position) 3
 
-/-- The velocity-dependent two-component coordinate in the native-to-spinor map. -/
-def cubicalPhaseLower
-    (mass px py pz : ℂ) (phase : UniformTwoChannelPhase) : UniformCell2 :=
-  fun component =>
-    (I * phase.2 component +
-      cubicalSpatialLower px py pz phase.1 component) / mass
 
 /-- For nonzero mass, the lower two coordinates are uniquely forced by the
 incidence balance.  They are solved from the native phase variables rather
@@ -124,24 +97,7 @@ theorem cubical_phase_lower_unique
   field_simp [hmass]
   simpa [mul_comm] using hbalance component
 
-/-- Four-component readout written only with the action-derived phase space
-and the pure cubical incidence response.  No Pauli operator occurs in this
-definition. -/
-def cubicalPhaseReadout
-    (mass px py pz : ℂ) (phase : UniformTwoChannelPhase) : CubicalCell4
-  | 0 => phase.1 0 + cubicalPhaseLower mass px py pz phase 0
-  | 1 => phase.1 1 + cubicalPhaseLower mass px py pz phase 1
-  | 2 => -phase.1 0 + cubicalPhaseLower mass px py pz phase 0
-  | _ => -phase.1 1 + cubicalPhaseLower mass px py pz phase 1
 
-/-- The four-component readout with the continuum momentum determined by the action. -/
-def uniformActionToStandardDirac
-    (r : ℝ) (momentum : LatticeMomentum)
-    (phase : UniformTwoChannelPhase) : CubicalCell4 :=
-  cubicalPhaseReadout (r : ℂ)
-    (uniformContinuumPx momentum)
-    (uniformContinuumPy momentum)
-    (uniformContinuumPz momentum) phase
 
 /-- Native positive-rest-frequency data.  The sign convention is
 `q(t) = exp (-i r t) q(0)`. -/

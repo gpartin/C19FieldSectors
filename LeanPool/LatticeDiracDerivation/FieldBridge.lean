@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.Core.V37Substrate
 public import LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac
 public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
@@ -19,13 +21,6 @@ namespace LeanEinstein.Stage2.FreeDiracSector
 noncomputable section
 open LeanDirac Filter Topology
 
-/-- Copy both triplet fields from the maintained Dirac state into the V3.7 representation. -/
-def state {S : Type} (q : LeanDirac.State S) : V37Substrate.State S := ⟨q.psi,q.chi⟩
-/-- Copy both field velocities into the V3.7 representation. -/
-def velocity {S : Type} (v : LeanDirac.Velocity S) : V37Substrate.Velocity S := ⟨v.psiDot,v.chiDot⟩
-/-- Transport the reciprocal neighbor map into the V3.7 lattice structure. -/
-def lattice {S : Type} (g : LeanDirac.C19Lattice S) : V37Substrate.C19Lattice S :=
-  ⟨g.neighbor,g.neighbor_reverse⟩
 
 /-- Equality before linearization, for every state, velocity and reciprocal
 C19 geometry, including both directed energy sums and the radial well. -/
@@ -39,12 +34,6 @@ theorem action_agrees {S : Type} [Fintype S] (q : LeanDirac.State S)
 theorem periodic_geometry (L : ℕ) :
     lattice (periodicC19Geometry L)=V37Substrate.periodicC19Geometry L := rfl
 
-/-- V3.7 action on a periodic Dirac Fourier mode with a specified phase and amplitude. -/
-def modeAction {L : ℕ} [NeZero L] {k : LatticeMomentum}
-    (mode : PeriodicC19FourierMode L k) (phase : UniformTwoChannelPhase) (a : ℝ) :=
-  V37Substrate.action (V37Substrate.periodicC19Geometry L)
-    (state (periodicModeState chi0 a mode phase.1))
-    (velocity (periodicModeVelocity a mode phase.2))
 
 private theorem mode_action_agrees {L : ℕ} [NeZero L] {k : LatticeMomentum}
     (mode : PeriodicC19FourierMode L k) (s : UniformTwoChannelPhase) (t : ℝ) :
@@ -54,20 +43,6 @@ private theorem mode_action_agrees {L : ℕ} [NeZero L] {k : LatticeMomentum}
   unfold modeAction
   rw [←periodic_geometry,action_agrees]
 
-/-- The punctured quadratic response of this repository's V3.7 action.
-No value of the target Hessian is assigned at zero amplitude. -/
-def ModeCertificate {L : ℕ} [NeZero L] (k : LatticeMomentum)
-    (mode : PeriodicC19FourierMode L k) (s : UniformTwoChannelPhase)
-    (radius : ℝ) : Prop :=
-    Tendsto (fun a : ℝ => (modeAction mode s a+modeAction mode s (-a)-2*modeAction mode s 0)/a^2)
-      (𝓝[≠] 0) (𝓝 (2*periodicSiteCount L*uniformVacuumModalLagrangian chi0 k s.1 s.2)) ∧
-    Function.Injective (periodicFullNativeTangentEmbed mode) ∧
-    periodicNativeTransverseTangentGenerator chi0 (periodicFullNativeTangentEmbed mode s)=
-      periodicFullNativeTangentEmbed mode (uniformVacuumNativeGenerator chi0 k s) ∧
-    |c19SpatialRemainder k|≤40*radius^4 ∧
-    cubicalCovariantDiracResidual chi0 (uniformActionToStandardDirac chi0 k s)
-      (uniformActionToStandardDirac chi0 k (uniformVacuumContinuumGenerator chi0 k s))
-      (uniformPlaneWaveSpatialDerivative k (uniformActionToStandardDirac chi0 k s))=fun _ => 0
 
 theorem action_to_dirac {L : ℕ} [NeZero L] (k : LatticeMomentum)
     (mode : PeriodicC19FourierMode L k) (s : UniformTwoChannelPhase)

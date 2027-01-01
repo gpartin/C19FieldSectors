@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19Core.ExteriorArea
 public import LeanPool.C19Core.C19Geometry
 
@@ -33,16 +35,8 @@ abbrev AnalyticHasDerivAt (f : ℝ → ℝ) (f' x : ℝ) : Prop :=
     RCLike.toInnerProductSpaceReal.toModule
     inferInstance inferInstance f f' x
 
-/-- The real bilinear pairing underlying the Hermitian product on the native fields. -/
-def c3RealPair (u v : C3) : ℝ :=
-  ∑ component, (u component * star (v component)).re
 
-/-- Componentwise addition of native complex three-vectors. -/
-def c3Add (u v : C3) : C3 := fun component => u component + v component
 
-/-- Multiply a complex three-vector by a real variation parameter. -/
-def c3ScaleReal (a : ℝ) (u : C3) : C3 :=
-  fun component => (a : ℂ) * u component
 
 /-- A second-order test curve with specified constant, linear, and quadratic coefficients. -/
 def c3QuadraticLine (u v q : C3) (eps : ℝ) : C3 :=
@@ -84,8 +78,6 @@ theorem density_quadratic_line_hasDerivAt (u v q : C3) :
     simp only [Pi.add_apply, id_eq]
   · norm_num
 
-/-- The zero complex three-vector used outside the chosen native field direction. -/
-def c3Zero : C3 := fun _ => 0
 
 @[simp] theorem c3_scale_zero (a : ℝ) : c3ScaleReal a c3Zero = c3Zero := by
   funext component
@@ -99,9 +91,6 @@ def c3Zero : C3 := fun _ => 0
   funext component
   simp [c3Add, c3Zero]
 
-/-- The affine line through a native three-vector in a given direction. -/
-def c3Line (u v : C3) (eps : ℝ) : C3 :=
-  c3Add u (c3ScaleReal eps v)
 
 /-- The componentwise affine perturbation of both native configuration fields. -/
 def stateLine (state direction : State Site) (eps : ℝ) : State Site where

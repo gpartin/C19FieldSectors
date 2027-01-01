@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19Core.Foundation
 
 /-! Cubic exterior-area transport derived from the two endpoint fields. -/
@@ -25,21 +27,7 @@ variable {Site : Type} {Edge : Type*}
 noncomputable section
 open Complex
 
-/-- The exterior product of two vectors in `C3`, written in the basis `e₀ ∧ e₁`, `e₀ ∧ e₂`,
-`e₁ ∧ e₂` of the second exterior power. -/
-def wedge (u v : C3) : C3
-  | 0 => u 0 * v 1 - u 1 * v 0
-  | 1 => u 0 * v 2 - u 2 * v 0
-  | _ => u 1 * v 2 - u 2 * v 1
 
-/-- The exterior-area energy of a bond: its weight divided by `2 * chi0 ^ 2`, times the squared
-norm of the difference of `wedge (state.chi x) (state.psi x)` between the target and source. -/
-def exteriorAreaBond (chi0 : ℝ) (state : State Site)
-    (edge : Bond Site) : ℝ :=
-  edge.weight / (2 * chi0 ^ 2) * density
-    (difference
-      (wedge (state.chi edge.source) (state.psi edge.source))
-      (wedge (state.chi edge.target) (state.psi edge.target)))
 
 theorem exterior_area_bond_nonnegative
     (chi0 : ℝ) (state : State Site) (edge : Bond Site)
@@ -49,9 +37,6 @@ theorem exterior_area_bond_nonnegative
   exact mul_nonneg (div_nonneg hweight (by positivity))
     (density_nonnegative _)
 
-/-- The standard basis vector of `C3` with entry `1` in position `selected` and `0` elsewhere. -/
-def basis (selected : Fin 3) : C3 :=
-  fun component => if component = selected then 1 else 0
 
 /-- A rescaled exterior product on `C3` whose three components are those of `wedge u v`
 multiplied by `a`, `b` and `c` respectively. -/

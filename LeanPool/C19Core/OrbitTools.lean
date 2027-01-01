@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19Core.VariationalTools
 
 /-! # Orbit Tools -/
@@ -22,9 +24,6 @@ namespace Stage1Native
 noncomputable section
 open BigOperators Complex
 
-/-- Multiply each component of a complex triplet by a complex scalar. -/
-def c3ScaleComplex (a : ℂ) (u : C3) : C3 :=
-  fun component => a * u component
 
 /-- Hermitian inner product, conjugate-linear in its first argument. -/
 def c3Inner (u v : C3) : ℂ :=
@@ -85,8 +84,6 @@ theorem scalarC19Laplacian_equivariant (geometry : C19Lattice Site) (siteMap : S
   intro direction
   simp only [weight, neighbor]
 
-/-- Third coordinate vector in the internal triplet. -/
-def haloDirection : C3 := basis 2
 
 @[simp] theorem c3_real_pair_zero_left (u : C3) :
     c3RealPair c3Zero u = 0 := by
@@ -100,13 +97,7 @@ end Stage1Native
 namespace Stage1Native.V2
 noncomputable section
 
-/-- The squared sine quadrature per unit time for a stable centered
-harmonic recurrence of squared frequency k. -/
-def centeredPhaseRateSq (dt k : ℝ) : ℝ := k * (1 - dt^2 * k / 4)
 
-/-- One unit phase step for a homogeneous centered harmonic recurrence. -/
-def harmonicPhaseStep (dt k : ℝ) : ℂ :=
-  ⟨1 - dt^2 * k / 2, dt * Real.sqrt (centeredPhaseRateSq dt k)⟩
 
 theorem harmonic_phase_step_laws (dt k : ℝ) (h : 0 ≤ centeredPhaseRateSq dt k) :
     let q := harmonicPhaseStep dt k
@@ -134,9 +125,6 @@ namespace Stage1Native.V2
 open Complex
 noncomputable section
 
-/-- One exact scalar clock, including the current amplitude and time layer. -/
-def clockAmplitude (x dt k : ℝ) (n : ℕ) : ℂ :=
-  harmonicPhaseStep dt k ^ n * (Real.sqrt x : ℝ)
 
 theorem clock_norm (x dt k : ℝ) (n : ℕ) (h : 0 ≤ centeredPhaseRateSq dt k) :
     normSq (clockAmplitude x dt k n) = normSq ((Real.sqrt x : ℝ) : ℂ) := by
@@ -161,22 +149,9 @@ namespace Stage1Native.SharedAction
 noncomputable section
 open BigOperators
 
-/-- Native C19 bond weight divided by six. -/
-def normalizedWeight (d : C19Neighbor) : ℝ := c19Weight d / 6
 
-/-- Positive-sign lattice Laplacian using the normalized C19 weights. -/
-def radialLaplacian (g : C19Lattice Site) (q : Site → ℝ) (i : Site) : ℝ :=
-  ∑ d, normalizedWeight d * (q i - q (g.neighbor i d))
 
-/-- Triple of integer lattice coordinates. -/
-abbrev CubicSite := Fin 3 → ℤ
 
-/-- Reciprocal C19 neighbor map on the infinite cubic lattice. -/
-def infiniteGeometry : C19Lattice CubicSite where
-  neighbor i d a := i a + c19Coord a d
-  neighbor_reverse i d := by
-    ext a
-    simp [c19_reverse_coord]
 
 end
 end Stage1Native.SharedAction
@@ -306,15 +281,6 @@ noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction Complex
 open Stage1Native.V2 (clockAmplitude centeredPhaseRateSq)
 
-/-- Sitewise variational equation on three layers for a given incident potential. -/
-def EulerStepForSitePotential
-    (sitePotential : State CubicSite → CubicSite → C3 → C3 → ℝ)
-    (B dt : ℝ) (prev q next : State CubicSite) : Prop :=
-  ∀ (i : CubicSite) (p c : C3), ∃ grad : ℝ,
-    HasDerivAt (fun t => sitePotential q i
-      (c3Line (q.psi i) p t) (c3Line (q.chi i) c t)) grad 0 ∧
-    c3RealPair (fun j => next.psi i j - 2*q.psi i j + prev.psi i j) p +
-      B*c3RealPair (fun j => next.chi i j - 2*q.chi i j + prev.chi i j) c + dt^2*grad = 0
 
 end
 end LeanEinstein
@@ -528,10 +494,6 @@ namespace LeanEinstein.V37WeakSourceBalance
 noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction
 
-/-- Common χ rotation with arbitrary localized Ψ phase advances. -/
-def rotatingLayers (h K : ℝ) (f ρ : CubicSite → ℝ) (n : ℕ) : State CubicSite :=
-  ⟨fun i => c3ScaleComplex (V2.clockAmplitude (ρ i) h (f i ^ 2 + ρ i) n) haloDirection,
-   fun i => c3ScaleComplex (V2.clockAmplitude 1 h K n) (c3ScaleReal (f i) haloDirection)⟩
 
 end
 end LeanEinstein.V37WeakSourceBalance
@@ -542,11 +504,7 @@ noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction
 open V37WeakSourceBalance
 
-/-- Squared magnitude of the local χ triplet. -/
-def y (q : State CubicSite) (i : CubicSite) := density (q.chi i)
 
-/-- Local magnitude-clock reading normalized by the reference χ magnitude. -/
-def clock (q : State CubicSite) (i : CubicSite) := Real.sqrt (y q i)/chi0
 
 end
 end LeanEinstein.V37CycleClockLoad
@@ -571,10 +529,6 @@ namespace LeanEinstein.FlatClock
 noncomputable section
 open BigOperators Filter Topology Set Stage1Native Stage1Native.SharedAction
 open scoped ENNReal
-/-- Site of the infinite cubic lattice. -/
-abbrev Site := CubicSite
-/-- Normalized radial Laplacian of the infinite cubic lattice. -/
-abbrev L := radialLaplacian infiniteGeometry
 /-- Radial energy as a function of the reference magnitude and the squared field magnitude. -/
 def well (R y : ℝ) := (y-R^2)^6/(4*R^8)
 /-- Radial equation combining the lattice Laplacian, local population and restoring term. -/

@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.Core.Incident
 
 /-! # Corkscrew -/
@@ -19,14 +21,7 @@ open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology
 open scoped Stage2
 open Stage2 (Site)
 
-/-- Components perpendicular to z turn through the four lateral face normals as
-the phase advances. The third component keeps the full χ magnitude at 19. -/
-def field (a s b θ : ℝ) : C3 :=
-  ![((a*Real.cos θ : ℝ):ℂ), ((s*a*Real.sin θ : ℝ):ℂ), (b:ℂ)]
 
-/-- Native circular-wave history with vanishing Ψ and axial phase varying in space and time. -/
-def history (a s b k ω : ℝ) (n : ℕ) : State Site :=
-  ⟨fun _ => c3Zero, fun i => field a s b (k*(i 2:ℝ)-n*ω)⟩
 
 theorem fixed_density (a s b θ : ℝ) (hand : s ^ 2 = 1) (radius : a ^ 2 + b ^ 2 = 361) :
     density (field a s b θ)=361 := by
@@ -89,16 +84,7 @@ theorem source_step_dispersion (k : ℝ) :
   rw [Real.cos_arccos (by linarith [Real.neg_one_le_cos k]) (by linarith [Real.cos_le_one k])]
   ring
 
-/-- Assign the two real transverse χ components to the corresponding outgoing
-x and y faces. This readout tests an aligned internal/spatial frame.
-It supplies no force. All faces within a z layer have the same amplitudes. -/
-def face (a s b k ω : ℝ) (j : Fin 3) (n : ℕ) (z : ℤ) :=
-  field a s b (k*(z:ℝ)-n*ω) j
 
-/-- Forward time difference of a face amplitude divided by the timestep. -/
-def electric (A : ℕ → ℤ → ℂ) (h : ℝ) (n : ℕ) (z : ℤ) := (A (n+1) z-A n z)/(h:ℂ)
-/-- Forward axial difference of a face amplitude at fixed time. -/
-def circulation (A : ℕ → ℤ → ℂ) (n : ℕ) (z : ℤ) := A n (z+1)-A n z
 
 /-- Signed differences for an axial transverse Fourier mode. Up to the common
 choice of electric sign and face orientation, these are the two staggered

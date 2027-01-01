@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19FieldSectors.Stage1
 
 /-! # Stage2 -/
@@ -20,16 +22,6 @@ open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37Weak
 /-- Radius of the rotating reference, fixed before measuring the source response. -/
 scoped notation "χref" => (7565233 / 500000 : ℝ)
 
-/-- Radial force per unit amplitude, directly from the released sixth-power well. -/
-def w (y : ℝ) := 3*(y-19^2)^5/19^8
-/-- Derivative of the radial load polynomial at the squared reference magnitude. -/
-def slope : ℝ := 15*(χref^2-19^2 : ℝ)^4/19^8
-/-- Uniform population used for the rotating Stage 2 reference. -/
-def bath : ℝ := (slope*χref^2-w (χref^2))/(3/2*(1-slope))
-/-- Sum of the reference population and the radial load at the reference magnitude. -/
-def K := bath + w (χref^2)
-/-- Reference squared magnitude plus three halves of the reference population. -/
-def D := (χref:ℝ)^2 + 3*bath/2
 
 theorem cancellation : slope*D = K+bath/2 := by norm_num [slope,D,K,bath,w]
 theorem background_interior : 0 < bath ∧ 0 < D ∧
@@ -37,10 +29,6 @@ theorem background_interior : 0 < bath ∧ 0 < D ∧
     0 < V2.centeredPhaseRateSq (1/19) (χref^2+bath) := by
   norm_num [bath,D,K,slope,w,V2.centeredPhaseRateSq]
 
-/-- Local χ magnitude obtained by subtracting the scaled profile from its reference value. -/
-def radius (s x : ℝ) := χref-s*x
-/-- Population that balances the radial load for the specified profile and Laplacian. -/
-def population (s x lap : ℝ) := K-w ((radius s x)^2)+12*s*lap/radius s x
 /-- Local energy of the rotating family as a function of squared χ magnitude and population. -/
 def bulk (y p : ℝ) := (y-19^2)^6/(4*19^8) + y*p + 3*p^2/4 + K*y/2
 
@@ -102,12 +90,6 @@ theorem bulk_first_variation (x lap : ℝ) :
   · norm_num [K,D,bath,slope,w]
     ring
 
-/-- Two-layer energy at one site including its kinetic, onsite and bond contributions. -/
-def nativeEnergy (q next : State FlatClock.Site) (i : FlatClock.Site) :=
-  (density (difference (q.psi i) (next.psi i)) + density (difference (q.chi i) (next.chi i))) /
-    (2*(1/19:ℝ)^2) + Stage1.onsite (q.psi i) (q.chi i) +
-    ∑ d : C19Neighbor, Stage1.bond d (q.psi i) (q.chi i)
-      (q.psi (infiniteGeometry.neighbor i d)) (q.chi (infiniteGeometry.neighbor i d))
 
 private theorem ray_norm : density haloDirection = 1 := by simp [density,haloDirection,basis]
 

@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19FieldSectors.Stage2.SolidBody
 
 /-! # Solid sphere clock response -/
@@ -18,20 +20,6 @@ noncomputable section
 open Filter Topology MeasureTheory Set
 open scoped Stage2
 
-/-- A positive, independently read energy and the coefficient of its clock
-dent. Time is an arbitrary epoch of the free history on each mesh. -/
-def SolidBallClock (R : ℝ) (mesh : ℕ → ℝ) (t : ℕ) : Prop :=
-  let μ := ballSource R
-  let u n := bodyProfile μ (ballPosition R) R (mesh n)
-  let M := (12*D/χref)*μ.real univ
-  0<M ∧
-  (∀ n,∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory (u n) (s/mesh n))) ∧
-  Tendsto (fun n => ∑ i ∈ cover R (mesh n),cellEnergy (u n) (mesh n) t i) atTop (𝓝 M) ∧
-  (∀ y : PhysicalSpace, Tendsto (fun n => cellDent (u n) (mesh n) t (cellOf (mesh n) y)) atTop
-    (𝓝 (∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y-x‖) ∂μ))) ∧
-  ∀ y : ℕ → PhysicalSpace, Tendsto (fun n => ‖y n‖) atTop atTop →
-    Tendsto (fun n => ‖y n‖ * ∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y n-x‖) ∂μ) atTop
-      (𝓝 (M/(4*Real.pi*(12*D))))
 
 theorem massive_ball_clock (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ha : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (t : ℕ) : SolidBallClock R a t := by

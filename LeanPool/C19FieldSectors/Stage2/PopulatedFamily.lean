@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19FieldSectors.Stage2
 
 /-! # Populated Family -/
@@ -21,10 +23,6 @@ open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37Weak
 def BoundedProfile (u : Site → ℝ) := ∃ M : ℝ, 0 < M ∧
   (∀ i, |u i| ≤ M) ∧ (∀ i, |FlatClock.L u i| ≤ M)
 
-/-- Rotating two-field history determined by a spatial profile and its strength. -/
-def bodyHistory (u : Site → ℝ) (s : ℝ) := rotatingLayers (1/19) K
-  (fun i => radius s (u i))
-  (fun i => population s (u i) (FlatClock.L u i))
 
 private theorem body_admissible (u : Site → ℝ) (bound : BoundedProfile u) :
     ∀ᶠ s : ℝ in 𝓝 0, ∀ i, 0 < radius s (u i) ∧
@@ -54,9 +52,6 @@ theorem body_histories (u : Site → ℝ) (bound : BoundedProfile u) (decay : Te
       simpa [radius] using ((tendsto_const_nhds (x:=(χref:ℝ))).sub (decay.const_mul s)).div_const 19
     exact target.congr' (Eventually.of_forall fun i => (read i).symm)
 
-/-- Fractional decrease of the magnitude clock relative to the ambient reading. -/
-def bodyDent (u : Site → ℝ) (s : ℝ) (n : ℕ) (i : Site) :=
-  1 - V37CycleClockLoad.clock (bodyHistory u s n) i / (χref/19)
 
 /-- Both observables are taken on the same two native layers. -/
 theorem measured_body (u : Site → ℝ) (bound : BoundedProfile u)

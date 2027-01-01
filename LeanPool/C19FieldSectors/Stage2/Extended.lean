@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19FieldSectors.Stage2.PointSource
 
 /-! # Extended -/
@@ -17,9 +19,6 @@ namespace LeanEinstein.Stage2
 noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37WeakSourceBalance
 
-/-- Finite superposition of translated C19 Green kernels weighted by source strength. -/
-def potential (cut : Finset Site) (p : Site → ℝ) (i : Site) :=
-  ∑ j ∈ cut, c19SliceKernel (i-j)*p j
 
 theorem potential_facts (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i = 0) :
     (∀ i, FlatClock.L (potential cut p) i=p i) ∧ BoundedProfile (potential cut p) ∧
@@ -69,14 +68,7 @@ theorem potential_facts (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ 
   · change Tendsto (fun i => ∑ j ∈ cut, c19SliceKernel (i-j)*p j) cofinite (𝓝 0)
     simpa using tendsto_finsetSum cut (fun j _ => dec j)
 
-/-- A mesh of spacing a carries fixed physical source strength when the lattice
-amplitude is s/a. Multiplication by a converts the site energy into a cell mass. -/
-def cellEnergy (u : Site → ℝ) (a : ℝ) (t : ℕ) (i : Site) :=
-  deriv (fun s => a*nativeEnergy (bodyHistory u (s/a) t) (bodyHistory u (s/a) (t+1)) i) 0
 
-/-- First variation of the local clock deficit with source strength scaled by mesh spacing. -/
-def cellDent (u : Site → ℝ) (a : ℝ) (t : ℕ) (i : Site) :=
-  deriv (fun s => bodyDent u (s/a) t i) 0
 
 theorem measured_cells (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i = 0)
     (a : ℝ) (ha : 0 < a) (t : ℕ) :

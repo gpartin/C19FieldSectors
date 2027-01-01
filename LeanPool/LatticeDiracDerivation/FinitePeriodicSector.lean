@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
 
 /-!
@@ -77,64 +79,9 @@ def periodicModePhaseEmbed
   velocity := fun component =>
     periodicModeField mode (phase.2 component)
 
-/-- The position part of the same mode written as an honest tangent vector
-in the complete native two-field state space.  It perturbs the first two
-`Psi` channels and has zero `chi` tangent; the uniform vacuum itself is kept
-separate from its tangent vector. -/
-def periodicNativeTangentState
-    {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
-    (mode : PeriodicC19FourierMode L momentum)
-    (position : UniformCell2) : State (PeriodicCubicSite L) where
-  psi := fun site component =>
-    if component = 0 then periodicModeField mode (position 0) site
-    else if component = 1 then periodicModeField mode (position 1) site
-    else 0
-  chi := fun _ _ => 0
 
-/-- The velocity part of the complete native tangent vector. -/
-def periodicNativeTangentVelocity
-    {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
-    (mode : PeriodicC19FourierMode L momentum)
-    (velocity : UniformCell2) : Velocity (PeriodicCubicSite L) where
-  psiDot := fun site component =>
-    if component = 0 then periodicModeField mode (velocity 0) site
-    else if component = 1 then periodicModeField mode (velocity 1) site
-    else 0
-  chiDot := fun _ _ => 0
 
-/-- Explicit embedding into the complete native tangent phase space.  No
-spinor coordinates or auxiliary fields occur in this map. -/
-def periodicFullNativeTangentEmbed
-    {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
-    (mode : PeriodicC19FourierMode L momentum)
-    (phase : UniformTwoChannelPhase) :
-    State (PeriodicCubicSite L) × Velocity (PeriodicCubicSite L) :=
-  (periodicNativeTangentState mode phase.1,
-    periodicNativeTangentVelocity mode phase.2)
 
-/-- The native first-order tangent generator, written on the complete
-`State × Velocity` phase-space representation and restricted only by the
-uniform-vacuum transverse Hessian itself.  Its position derivative is the
-native velocity.  Its two nonzero acceleration channels are the C19 Riesz
-forces obtained from the native action Hessian; the complementary channels
-are zero on this tangent sector.  In particular, this definition contains
-no modal eigenvalue and no Dirac operator. -/
-def periodicNativeTransverseTangentGenerator
-    {L : ℕ} (r : ℝ)
-    (native : State (PeriodicCubicSite L) ×
-      Velocity (PeriodicCubicSite L)) :
-    State (PeriodicCubicSite L) × Velocity (PeriodicCubicSite L) :=
-  ({ psi := native.2.psiDot
-     chi := native.2.chiDot },
-   { psiDot := fun site component =>
-       if component = 0 then
-         periodicC19LinearizedAcceleration r
-           (fun neighbor => native.1.psi neighbor 0) site
-       else if component = 1 then
-         periodicC19LinearizedAcceleration r
-           (fun neighbor => native.1.psi neighbor 1) site
-       else 0
-     chiDot := fun _ _ => 0 })
 
 /-- The affine finite-amplitude state used only to evaluate the full native
 action around its uniform vacuum.  This is deliberately distinct from the

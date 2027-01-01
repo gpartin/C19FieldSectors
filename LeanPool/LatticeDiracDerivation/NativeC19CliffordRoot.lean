@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
 public import LeanPool.LatticeDiracDerivation.CubicalClifford
 
@@ -470,13 +472,6 @@ theorem native_c19_root_square_is_exact_hessian_minus_remainder
 
 /-! ## Four-component coordinates are downstream -/
 
-/-- Read the four independent coordinates of the negative flavor fiber.
-This is a coordinate chart, not an additional field. -/
-def negativeFlavorCoordinateRead (amplitude : CubicalCell8) : CubicalCell4
-  | 0 => amplitude 0
-  | 1 => amplitude 5
-  | 2 => amplitude 4
-  | _ => -amplitude 1
 
 theorem negative_flavor_coordinate_read_embed (z : CubicalCell4) :
     negativeFlavorCoordinateRead (cubicalDiracEmbedMinus z) = z := by
@@ -485,13 +480,6 @@ theorem negative_flavor_coordinate_read_embed (z : CubicalCell4) :
     simp [negativeFlavorCoordinateRead, cubicalDiracEmbedMinus,
       cubicalEmbedMinus, standardToCubicalMinus]
 
-/-- The four-coordinate spatial operator is obtained by applying the
-eight-corner incidence root and then reading one derived flavor fiber.  No
-four-by-four matrix occurs in this definition. -/
-def orientedCubicalSpatialCoordinates
-    (px py pz : ℂ) (z : CubicalCell4) : CubicalCell4 :=
-  negativeFlavorCoordinateRead
-    (cubicalNativeSpatial px py pz (cubicalDiracEmbedMinus z))
 
 /-- In the conventional coordinate chart, the incidence-derived operator has
 the familiar standard spatial entries. -/

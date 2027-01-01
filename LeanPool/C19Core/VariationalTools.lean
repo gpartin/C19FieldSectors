@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import Mathlib.Tactic
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Complex.Trigonometric
@@ -35,19 +37,7 @@ namespace Stage1Native
 noncomputable section
 open BigOperators Complex
 
-/-- A directed pair of sites carrying a real weight. -/
-structure Bond (Site : Type) where
-  /-- Starting site of a directed bond. -/
-  source : Site
-  /-- Ending site of a directed bond. -/
-  target : Site
-  /-- Coefficient assigned to the directed bond. -/
-  weight : ℝ
 
-/-- Sum of the quadratic kinetic energies of the two triplet fields. -/
-def kinetic [Fintype Site] (B : ℝ) (velocity : Velocity Site) : ℝ :=
-  (∑ site, density (velocity.psiDot site)) / 2 +
-    B * (∑ site, density (velocity.chiDot site)) / 2
 
 end
 end Stage1Native
@@ -60,11 +50,6 @@ theorem c19_weight_positive (neighbor : C19Neighbor) :
     0 < c19Weight neighbor :=
   LeanDirac.c19_weight_positive neighbor
 
-/-- Weighted directed bond determined by a C19 site and direction. -/
-def c19Bond (geometry : C19Lattice Site) (edge : C19Edge Site) : Bond Site where
-  source := edge.1
-  target := geometry.neighbor edge.1 edge.2
-  weight := c19Weight edge.2
 
 end Stage1Native
 
@@ -74,17 +59,7 @@ namespace Stage1Native
 noncomputable section
 open Complex
 
-/-- Bond energy from the difference of the endpoint exterior products. -/
-def exteriorAreaBond (chi0 : ℝ) (state : State Site)
-    (edge : Bond Site) : ℝ :=
-  edge.weight / (2 * chi0^2) * density
-    (difference
-      (wedge (state.chi edge.source) (state.psi edge.source))
-      (wedge (state.chi edge.target) (state.psi edge.target)))
 
-/-- Coordinate unit triplet for an internal component. -/
-def basis (selected : Fin 3) : C3 :=
-  fun component => if component = selected then 1 else 0
 
 end
 end Stage1Native
@@ -96,17 +71,7 @@ namespace Stage1Native
 noncomputable section
 open BigOperators
 
-/-- Single-site contribution to the potential used in the variation. -/
-def sitePotential (chi0 : ℝ) (state : State Site) (site : Site) : ℝ :=
-  let rhoPsi := density (state.psi site)
-  let rhoChi := density (state.chi site)
-  (rhoChi - chi0^2)^2 / 4 + rhoChi * rhoPsi / 2 + rhoPsi^2 / 4
 
-/-- Sum of site potentials and exterior-area bond energies. -/
-def potential [Fintype Site] [Fintype Edge]
-    (chi0 : ℝ) (state : State Site) (bond : Edge → Bond Site) : ℝ :=
-  (∑ site, sitePotential chi0 state site) +
-    ∑ edge, exteriorAreaBond chi0 state (bond edge)
 
 /-- Specialization of the potential to the bonds of a C19 lattice. -/
 def c19Potential [Fintype Site]
@@ -127,14 +92,8 @@ open BigOperators
 abbrev AnalyticHasDerivAt (f : ℝ → ℝ) (f' x : ℝ) : Prop :=
   LeanDirac.AnalyticHasDerivAt f f' x
 
-/-- Real bilinear pairing underlying variations of the complex triplets. -/
-abbrev c3RealPair (u v : C3) : ℝ := LeanDirac.c3RealPair u v
 
-/-- Componentwise addition of triplets. -/
-abbrev c3Add (u v : C3) : C3 := LeanDirac.c3Add u v
 
-/-- Multiply each complex component by a real scalar. -/
-abbrev c3ScaleReal (a : ℝ) (u : C3) : C3 := LeanDirac.c3ScaleReal a u
 
 /-- Triplet polynomial with specified constant, linear and quadratic coefficients. -/
 abbrev c3QuadraticLine (u v q : C3) (eps : ℝ) : C3 := LeanDirac.c3QuadraticLine u v q eps
@@ -151,8 +110,6 @@ theorem density_quadratic_line_hasDerivAt (u v q : C3) :
       (2 * c3RealPair u v) 0 :=
   LeanDirac.density_quadratic_line_hasDerivAt u v q
 
-/-- Triplet with all three complex components zero. -/
-abbrev c3Zero : C3 := LeanDirac.c3Zero
 
 theorem c3_scale_zero (a : ℝ) : c3ScaleReal a c3Zero = c3Zero :=
   LeanDirac.c3_scale_zero a
@@ -163,8 +120,6 @@ theorem c3_zero_scale (u : C3) : c3ScaleReal 0 u = c3Zero :=
 theorem c3_add_zero_right (u : C3) : c3Add u c3Zero = u :=
   LeanDirac.c3_add_zero_right u
 
-/-- Affine line in triplet space through a base point in a given direction. -/
-abbrev c3Line (u v : C3) (eps : ℝ) : C3 := LeanDirac.c3Line u v eps
 
 /-- Regard a V3.7 configuration as the pair of fields used by the shared differentials. -/
 private def diracState (state : State Site) : LeanDirac.State Site :=

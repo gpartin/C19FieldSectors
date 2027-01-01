@@ -1,0 +1,4234 @@
+{
+  "source_adaptation": {
+    "selected_source_declarations": 222,
+    "moved": 222,
+    "changed_modules": 31,
+    "issues": [],
+    "requires_attribute_or_deriving_review": [
+      {
+        "name": "LeanEinstein.ApprovedLight.Probe",
+        "attributes": [],
+        "derives": [
+          "deriving DecidableEq"
+        ],
+        "file": "LeanPool/C19Maxwell/ApprovedLight.lean"
+      }
+    ],
+    "changed": [
+      {
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "removed": 7,
+        "original_sha256": "525833279caf212a9e151af5e8a75c08dc3181d64244ea7de2b202da342cfc4c",
+        "candidate_sha256": "73b4ffe396a354996eebf666430c08af9445989d5a072ac8ffd32376253e9381",
+        "removed_spans": [
+          [
+            35,
+            36,
+            "LeanDirac.LatticeMomentum"
+          ],
+          [
+            57,
+            60,
+            "LeanDirac.c19PhaseAngle"
+          ],
+          [
+            62,
+            65,
+            "LeanDirac.c19Character"
+          ],
+          [
+            125,
+            129,
+            "LeanDirac.c19TransportSymbol"
+          ],
+          [
+            146,
+            147,
+            "LeanDirac.c19ContinuumSpeed"
+          ],
+          [
+            161,
+            163,
+            "LeanDirac.c19QuadraticSymbol"
+          ],
+          [
+            251,
+            253,
+            "LeanDirac.c19SpatialRemainder"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "removed": 12,
+        "original_sha256": "ed260a92415ac3daa75dee6cf03eddc24b8bbdb947f13f94d34b95da7eea94b4",
+        "candidate_sha256": "1db9306cdd44da7d444571ec0957635adc87c47088185be93e720be48e7792bf",
+        "removed_spans": [
+          [
+            29,
+            31,
+            "LeanDirac.C19Neighbor"
+          ],
+          [
+            33,
+            51,
+            "LeanDirac.c19Coord"
+          ],
+          [
+            53,
+            56,
+            "LeanDirac.c19Weight"
+          ],
+          [
+            58,
+            68,
+            "LeanDirac.c19Reverse"
+          ],
+          [
+            70,
+            72,
+            "LeanDirac.c19_reverse_coord"
+          ],
+          [
+            87,
+            93,
+            "LeanDirac.C19Lattice"
+          ],
+          [
+            95,
+            96,
+            "LeanDirac.C19Edge"
+          ],
+          [
+            98,
+            103,
+            "LeanDirac.c19Bond"
+          ],
+          [
+            141,
+            142,
+            "LeanDirac.PeriodicCubicSite"
+          ],
+          [
+            144,
+            148,
+            "LeanDirac.periodicC19Neighbor"
+          ],
+          [
+            150,
+            155,
+            "LeanDirac.periodic_c19_neighbor_reverse"
+          ],
+          [
+            157,
+            161,
+            "LeanDirac.periodicC19Geometry"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/Differential.lean",
+        "removed": 5,
+        "original_sha256": "e1503ec149b58c5e68e3107d7ac20187c38d20d9bb9f52a570dffeac80a333cf",
+        "candidate_sha256": "f92f0afeeaf99e2f28338caa9c149e78db7d755f645c014f81983b0f6c62874d",
+        "removed_spans": [
+          [
+            36,
+            38,
+            "LeanDirac.c3RealPair"
+          ],
+          [
+            40,
+            41,
+            "LeanDirac.c3Add"
+          ],
+          [
+            43,
+            45,
+            "LeanDirac.c3ScaleReal"
+          ],
+          [
+            102,
+            104,
+            "LeanDirac.c3Line"
+          ],
+          [
+            87,
+            88,
+            "LeanDirac.c3Zero"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/ExteriorArea.lean",
+        "removed": 3,
+        "original_sha256": "08e449474878bfb459493464d10e082dcb04883ff99753f804f168107284b26b",
+        "candidate_sha256": "63694dcce1118f0c3fcd4a0a226c764dd2e913147717c283a98e2de52e13f1af",
+        "removed_spans": [
+          [
+            28,
+            33,
+            "LeanDirac.wedge"
+          ],
+          [
+            35,
+            42,
+            "LeanDirac.exteriorAreaBond"
+          ],
+          [
+            52,
+            54,
+            "LeanDirac.basis"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "removed": 12,
+        "original_sha256": "293ba93b6fcedfa437fc527675f1ef9d69f596c4c5383213dd96e682fc5885fc",
+        "candidate_sha256": "7c70154b617b27f0c163db197eb6ba25cb0162e845721229819949639ea37606",
+        "removed_spans": [
+          [
+            33,
+            34,
+            "LeanDirac.C3"
+          ],
+          [
+            36,
+            37,
+            "LeanDirac.chi0"
+          ],
+          [
+            39,
+            44,
+            "LeanDirac.State"
+          ],
+          [
+            46,
+            51,
+            "LeanDirac.Velocity"
+          ],
+          [
+            53,
+            60,
+            "LeanDirac.Bond"
+          ],
+          [
+            62,
+            64,
+            "LeanDirac.density"
+          ],
+          [
+            76,
+            80,
+            "LeanDirac.cubicalVectorToBivector"
+          ],
+          [
+            122,
+            126,
+            "LeanDirac.cubicalReferenceUnitVector"
+          ],
+          [
+            128,
+            133,
+            "LeanDirac.chiKineticNormalization"
+          ],
+          [
+            135,
+            136,
+            "LeanDirac.kappa"
+          ],
+          [
+            153,
+            155,
+            "LeanDirac.difference"
+          ],
+          [
+            157,
+            161,
+            "LeanDirac.kinetic"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/Incident.lean",
+        "removed": 2,
+        "original_sha256": "6b0eaa7154bf51ad6c39590b2aeec3811092104054c201b3fe3562803ba81c1c",
+        "candidate_sha256": "002551cd5daeac0816ef43a1ede703ce13a68f733bafeec05369ae7f2c7d4f78",
+        "removed_spans": [
+          [
+            30,
+            33,
+            "LeanEinstein.Stage1.FreelyEvolves"
+          ],
+          [
+            94,
+            95,
+            "LeanEinstein.Stage2.Site"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "removed": 15,
+        "original_sha256": "12ae163c9c87a8118a9ffa6080fd4dea18b5f9c9128b5bcbbe9698e80d251827",
+        "candidate_sha256": "4b88e86b8bf6799a4a837dd218111dc56637b565c7164bf3108c88e2f239bbaf",
+        "removed_spans": [
+          [
+            25,
+            27,
+            "Stage1Native.c3ScaleComplex"
+          ],
+          [
+            103,
+            105,
+            "Stage1Native.V2.centeredPhaseRateSq"
+          ],
+          [
+            107,
+            109,
+            "Stage1Native.V2.harmonicPhaseStep"
+          ],
+          [
+            137,
+            139,
+            "Stage1Native.V2.clockAmplitude"
+          ],
+          [
+            164,
+            165,
+            "Stage1Native.SharedAction.normalizedWeight"
+          ],
+          [
+            167,
+            169,
+            "Stage1Native.SharedAction.radialLaplacian"
+          ],
+          [
+            171,
+            172,
+            "Stage1Native.SharedAction.CubicSite"
+          ],
+          [
+            174,
+            179,
+            "Stage1Native.SharedAction.infiniteGeometry"
+          ],
+          [
+            309,
+            317,
+            "LeanEinstein.EulerStepForSitePotential"
+          ],
+          [
+            531,
+            534,
+            "LeanEinstein.V37WeakSourceBalance.rotatingLayers"
+          ],
+          [
+            545,
+            546,
+            "LeanEinstein.V37CycleClockLoad.y"
+          ],
+          [
+            548,
+            549,
+            "LeanEinstein.V37CycleClockLoad.clock"
+          ],
+          [
+            574,
+            575,
+            "LeanEinstein.FlatClock.Site"
+          ],
+          [
+            576,
+            577,
+            "LeanEinstein.FlatClock.L"
+          ],
+          [
+            88,
+            89,
+            "Stage1Native.haloDirection"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/Stationarity.lean",
+        "removed": 4,
+        "original_sha256": "6c2e19f5d890a5402c9d8dd59492c146475385adeb5dd8d731c8417e730ce7fc",
+        "candidate_sha256": "93d7ec7d2c594f129bbbdc6cb6078c76cc2c37f087d019d4f475fc2120fc3397",
+        "removed_spans": [
+          [
+            48,
+            50,
+            "LeanEinstein.Stage1.onsite"
+          ],
+          [
+            52,
+            55,
+            "LeanEinstein.Stage1.bond"
+          ],
+          [
+            57,
+            62,
+            "LeanEinstein.Stage1.potential_split"
+          ],
+          [
+            76,
+            80,
+            "LeanEinstein.Stage1.incidentPotential"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "removed": 23,
+        "original_sha256": "13e4c4d26ddfeed1b3ea9858a8881d670b6046cd23d8e94dfd8baed1317c54ab",
+        "candidate_sha256": "fbc2823e0f2b0db70c1cb13212a6d1f42d6eb480c3ae46e3fd7115071280ab44",
+        "removed_spans": [
+          [
+            31,
+            32,
+            "LeanEinstein.V37Substrate.C3"
+          ],
+          [
+            34,
+            35,
+            "LeanEinstein.V37Substrate.chi0"
+          ],
+          [
+            36,
+            37,
+            "LeanEinstein.V37Substrate.kappa"
+          ],
+          [
+            39,
+            44,
+            "LeanEinstein.V37Substrate.State"
+          ],
+          [
+            46,
+            51,
+            "LeanEinstein.V37Substrate.Velocity"
+          ],
+          [
+            53,
+            55,
+            "LeanEinstein.V37Substrate.density"
+          ],
+          [
+            57,
+            59,
+            "LeanEinstein.V37Substrate.difference"
+          ],
+          [
+            61,
+            65,
+            "LeanEinstein.V37Substrate.wedge"
+          ],
+          [
+            67,
+            68,
+            "LeanEinstein.V37Substrate.C19Neighbor"
+          ],
+          [
+            70,
+            72,
+            "LeanEinstein.V37Substrate.c19Coord"
+          ],
+          [
+            74,
+            76,
+            "LeanEinstein.V37Substrate.c19Weight"
+          ],
+          [
+            78,
+            80,
+            "LeanEinstein.V37Substrate.c19Reverse"
+          ],
+          [
+            82,
+            84,
+            "LeanEinstein.V37Substrate.c19_reverse_coord"
+          ],
+          [
+            86,
+            91,
+            "LeanEinstein.V37Substrate.C19Lattice"
+          ],
+          [
+            93,
+            94,
+            "LeanEinstein.V37Substrate.C19Edge"
+          ],
+          [
+            96,
+            97,
+            "LeanEinstein.V37Substrate.PeriodicCubicSite"
+          ],
+          [
+            99,
+            102,
+            "LeanEinstein.V37Substrate.periodicC19Neighbor"
+          ],
+          [
+            104,
+            108,
+            "LeanEinstein.V37Substrate.periodic_c19_neighbor_reverse"
+          ],
+          [
+            110,
+            113,
+            "LeanEinstein.V37Substrate.periodicC19Geometry"
+          ],
+          [
+            115,
+            117,
+            "LeanEinstein.V37Substrate.kinetic"
+          ],
+          [
+            119,
+            120,
+            "LeanEinstein.V37Substrate.radialWell"
+          ],
+          [
+            122,
+            130,
+            "LeanEinstein.V37Substrate.potential"
+          ],
+          [
+            132,
+            134,
+            "LeanEinstein.V37Substrate.action"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "removed": 12,
+        "original_sha256": "1ae4ae4da77c827b1c9f8bcc13ee26f89c1dbefd68b3ff994bf79b07a18eed5b",
+        "candidate_sha256": "835faf55017c0210cd881bdc0e1c682d226bb29cdd341fcbb48f61dcab1abfea",
+        "removed_spans": [
+          [
+            38,
+            45,
+            "Stage1Native.Bond"
+          ],
+          [
+            47,
+            50,
+            "Stage1Native.kinetic"
+          ],
+          [
+            63,
+            67,
+            "Stage1Native.c19Bond"
+          ],
+          [
+            77,
+            83,
+            "Stage1Native.exteriorAreaBond"
+          ],
+          [
+            85,
+            87,
+            "Stage1Native.basis"
+          ],
+          [
+            99,
+            103,
+            "Stage1Native.sitePotential"
+          ],
+          [
+            105,
+            109,
+            "Stage1Native.potential"
+          ],
+          [
+            130,
+            131,
+            "Stage1Native.c3RealPair"
+          ],
+          [
+            133,
+            134,
+            "Stage1Native.c3Add"
+          ],
+          [
+            136,
+            137,
+            "Stage1Native.c3ScaleReal"
+          ],
+          [
+            154,
+            155,
+            "Stage1Native.c3Zero"
+          ],
+          [
+            166,
+            167,
+            "Stage1Native.c3Line"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "removed": 8,
+        "original_sha256": "b09bc6b3cc4297988c1488d5efb63eb9f8dff7b8377406f2ce7c222ff3e1c559",
+        "candidate_sha256": "f02082a25a11c37d0d827c47d47e3282399fd8c85cadb4e26d6a15264d085c60",
+        "removed_spans": [
+          [
+            23,
+            24,
+            "LeanEinstein.Stage2.w"
+          ],
+          [
+            25,
+            26,
+            "LeanEinstein.Stage2.slope"
+          ],
+          [
+            27,
+            28,
+            "LeanEinstein.Stage2.bath"
+          ],
+          [
+            29,
+            30,
+            "LeanEinstein.Stage2.K"
+          ],
+          [
+            31,
+            32,
+            "LeanEinstein.Stage2.D"
+          ],
+          [
+            40,
+            41,
+            "LeanEinstein.Stage2.radius"
+          ],
+          [
+            42,
+            43,
+            "LeanEinstein.Stage2.population"
+          ],
+          [
+            105,
+            110,
+            "LeanEinstein.Stage2.nativeEnergy"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+        "removed": 6,
+        "original_sha256": "bf242efae93248d1464a2c6e57cd64d25ca2ee5f137595e11552eff549b01521",
+        "candidate_sha256": "162c701e559840ba425e55c9a0e3e2bf8d748e71332257f9d7b20eb36b5e9ac3",
+        "removed_spans": [
+          [
+            26,
+            27,
+            "LeanEinstein.Stage2.PhysicalSpace"
+          ],
+          [
+            29,
+            30,
+            "LeanEinstein.Stage2.cellOf"
+          ],
+          [
+            66,
+            68,
+            "LeanEinstein.Stage2.cellMass"
+          ],
+          [
+            172,
+            174,
+            "LeanEinstein.Stage2.cover"
+          ],
+          [
+            184,
+            185,
+            "LeanEinstein.Stage2.loadAt"
+          ],
+          [
+            186,
+            187,
+            "LeanEinstein.Stage2.bodyProfile"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "removed": 11,
+        "original_sha256": "c0e09a31cffa9fd49b888e8010708d32c549c9194f5632fe7d85516ba84a3d6a",
+        "candidate_sha256": "c72f4ddedcf09244aa9910ca0d5104411dd823fc1dd77e1952cd7b8d777fc190",
+        "removed_spans": [
+          [
+            25,
+            27,
+            "LeanEinstein.c19SliceDiagonal"
+          ],
+          [
+            29,
+            31,
+            "LeanEinstein.c19SliceAdjacent"
+          ],
+          [
+            79,
+            81,
+            "LeanEinstein.latticeSliceDiscriminant"
+          ],
+          [
+            83,
+            84,
+            "LeanEinstein.latticeSliceRoot"
+          ],
+          [
+            86,
+            88,
+            "LeanEinstein.latticeSliceGreen"
+          ],
+          [
+            244,
+            245,
+            "LeanEinstein.c19FrequencyInterval"
+          ],
+          [
+            247,
+            248,
+            "LeanEinstein.c19FrequencySquare"
+          ],
+          [
+            250,
+            252,
+            "LeanEinstein.c19ShiftedFrequencySlice"
+          ],
+          [
+            257,
+            259,
+            "LeanEinstein.c19ShiftedSliceWave"
+          ],
+          [
+            346,
+            348,
+            "LeanEinstein.c19ShiftedSliceKernel"
+          ],
+          [
+            350,
+            351,
+            "LeanEinstein.c19SliceKernel"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/Extended.lean",
+        "removed": 3,
+        "original_sha256": "bf03ed22c8108b332c2f151283caa6883eb3f96a96d46c5ac109b15700c28287",
+        "candidate_sha256": "1595f3d705be4816dfd11b782750332ccddbd8e6370aeff7b877325978062a0d",
+        "removed_spans": [
+          [
+            20,
+            22,
+            "LeanEinstein.Stage2.potential"
+          ],
+          [
+            72,
+            75,
+            "LeanEinstein.Stage2.cellEnergy"
+          ],
+          [
+            77,
+            79,
+            "LeanEinstein.Stage2.cellDent"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/PopulatedFamily.lean",
+        "removed": 2,
+        "original_sha256": "94380fb4a27b0bf07f8dbf65b1aaad023d1dd32c0f7eb1b39429ed92e983392a",
+        "candidate_sha256": "448f4d706161715ff4c7222a4d6499194203a36334f3a37286f2b2c26a17850f",
+        "removed_spans": [
+          [
+            24,
+            27,
+            "LeanEinstein.Stage2.bodyHistory"
+          ],
+          [
+            57,
+            59,
+            "LeanEinstein.Stage2.bodyDent"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/SolidBallClock.lean",
+        "removed": 1,
+        "original_sha256": "6cf6fea5ae46fabf8eae05c41cad82fae780ddd24615538fc12819c549cbfe2e",
+        "candidate_sha256": "fac372673b6bfb48afb7f2b4af1947362c6e691c26d4147397ab47425178434a",
+        "removed_spans": [
+          [
+            21,
+            34,
+            "LeanEinstein.Stage2.SolidBallClock"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/SolidBody.lean",
+        "removed": 2,
+        "original_sha256": "bf347ca39ca16f653c5e1df0bbb9653ee7bc9d139c20ae9951a4a53d6826820b",
+        "candidate_sha256": "f02691688a06a520882e48b309a65c11c325f2f30b3db179a38c1cabc920b7ed",
+        "removed_spans": [
+          [
+            21,
+            23,
+            "LeanEinstein.Stage2.ballSource"
+          ],
+          [
+            24,
+            27,
+            "LeanEinstein.Stage2.ballPosition"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "removed": 7,
+        "original_sha256": "1f3337ba57cf455d1446e8777ed3e0182d649018f052db36d2a895c9f93a84b6",
+        "candidate_sha256": "47783d6065b4c30616abc88f6b59ccf674a932ca2c7e039165aee2deaf29c157",
+        "removed_spans": [
+          [
+            22,
+            24,
+            "LeanEinstein.ApprovedLight.Probe"
+          ],
+          [
+            26,
+            29,
+            "LeanEinstein.ApprovedLight.Probe.rightHand"
+          ],
+          [
+            31,
+            32,
+            "LeanEinstein.ApprovedLight.Probe.hand"
+          ],
+          [
+            33,
+            34,
+            "LeanEinstein.ApprovedLight.pitch₀"
+          ],
+          [
+            35,
+            36,
+            "LeanEinstein.ApprovedLight.angle₀"
+          ],
+          [
+            37,
+            38,
+            "LeanEinstein.ApprovedLight.launch"
+          ],
+          [
+            39,
+            40,
+            "LeanEinstein.ApprovedLight.face"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Maxwell/Corkscrew.lean",
+        "removed": 5,
+        "original_sha256": "0cdf1e633ac1d74b3fe2e5ad3c5e30889b6ed34232f1e05f6e22e084773fbbfb",
+        "candidate_sha256": "cad691713895f6c76182e51b756d6ca5008cae2c93c59d754b7270928119d5dc",
+        "removed_spans": [
+          [
+            22,
+            25,
+            "LeanEinstein.Corkscrew.field"
+          ],
+          [
+            27,
+            29,
+            "LeanEinstein.Corkscrew.history"
+          ],
+          [
+            92,
+            96,
+            "LeanEinstein.Corkscrew.face"
+          ],
+          [
+            98,
+            99,
+            "LeanEinstein.Corkscrew.electric"
+          ],
+          [
+            100,
+            101,
+            "LeanEinstein.Corkscrew.circulation"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Maxwell/FaceDifferences.lean",
+        "removed": 3,
+        "original_sha256": "b2b17bd9f9b332ecd0483eb47878810cdb4befe90ec4ebdc6429769734d4169e",
+        "candidate_sha256": "e701e5eb927d5ae01958bd5be4ffae75e87a9732bce3aba1d440dd6f9be117d2",
+        "removed_spans": [
+          [
+            31,
+            35,
+            "LeanEinstein.antisymmetricComponents"
+          ],
+          [
+            24,
+            25,
+            "LeanEinstein.ApprovedLight.step"
+          ],
+          [
+            27,
+            29,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.shift"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "removed": 16,
+        "original_sha256": "32800b4fd0821c5837ef3b9aa428d100f02104089a94f6da64e852041c67ec50",
+        "candidate_sha256": "5d66cf75d4d8c04f93aa60edba209abda2ab4c6744b1f77a1424269501f71ece",
+        "removed_spans": [
+          [
+            21,
+            22,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.h"
+          ],
+          [
+            23,
+            24,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.F"
+          ],
+          [
+            26,
+            29,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.E"
+          ],
+          [
+            31,
+            34,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.B"
+          ],
+          [
+            36,
+            38,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.diff"
+          ],
+          [
+            40,
+            42,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.curl"
+          ],
+          [
+            43,
+            45,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.divg"
+          ],
+          [
+            51,
+            58,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.LatticeMaxwell"
+          ],
+          [
+            99,
+            100,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.phaseAdvance"
+          ],
+          [
+            154,
+            158,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.profile"
+          ],
+          [
+            160,
+            162,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.tangent"
+          ],
+          [
+            199,
+            203,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.electricField"
+          ],
+          [
+            204,
+            207,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.magneticField"
+          ],
+          [
+            209,
+            217,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.MeasuredFields"
+          ],
+          [
+            228,
+            230,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.axialCurl"
+          ],
+          [
+            243,
+            248,
+            "LeanEinstein.Stage2.CorkscrewMaxwell.ContinuumMaxwell"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean",
+        "removed": 4,
+        "original_sha256": "8def7f820c31f74ab64c9f7fef99d6eeda94396b0bdae65fc9cd25166e7f1c4e",
+        "candidate_sha256": "c6a089d4a7b36689d85a92bde0111267edc8acd0a1785e1f36e2cbad890b1000",
+        "removed_spans": [
+          [
+            34,
+            36,
+            "LeanDirac.cubicalGammaTime"
+          ],
+          [
+            38,
+            43,
+            "LeanDirac.cubicalAlpha"
+          ],
+          [
+            45,
+            47,
+            "LeanDirac.cubicalGammaSpace"
+          ],
+          [
+            89,
+            99,
+            "LeanDirac.cubicalCovariantDiracResidual"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "removed": 20,
+        "original_sha256": "4126ac1a665bba69909d441ab92e239b4d4c89ef439a0307618cff72a31d2b76",
+        "candidate_sha256": "7bd7832237c9a2de6113b545126fe631228bd05c65fe100d72987c2a3e229aa0",
+        "removed_spans": [
+          [
+            36,
+            37,
+            "LeanDirac.CubicalCorner"
+          ],
+          [
+            38,
+            39,
+            "LeanDirac.CubicalCell8"
+          ],
+          [
+            40,
+            41,
+            "LeanDirac.CubicalCell4"
+          ],
+          [
+            45,
+            48,
+            "LeanDirac.cubicalFlip0"
+          ],
+          [
+            50,
+            53,
+            "LeanDirac.cubicalFlip1"
+          ],
+          [
+            55,
+            58,
+            "LeanDirac.cubicalFlip2"
+          ],
+          [
+            60,
+            63,
+            "LeanDirac.cubicalBit0"
+          ],
+          [
+            65,
+            68,
+            "LeanDirac.cubicalBit1"
+          ],
+          [
+            75,
+            80,
+            "LeanDirac.cubicalFlip"
+          ],
+          [
+            82,
+            87,
+            "LeanDirac.cubicalIncidenceSign"
+          ],
+          [
+            89,
+            92,
+            "LeanDirac.cubicalGamma"
+          ],
+          [
+            137,
+            142,
+            "LeanDirac.cubicalIncidenceLinear"
+          ],
+          [
+            191,
+            194,
+            "LeanDirac.cubicalEmbedMinus"
+          ],
+          [
+            238,
+            240,
+            "LeanDirac.cubicalStandardBeta"
+          ],
+          [
+            242,
+            244,
+            "LeanDirac.cubicalStandardAlphaX"
+          ],
+          [
+            246,
+            248,
+            "LeanDirac.cubicalStandardAlphaY"
+          ],
+          [
+            250,
+            252,
+            "LeanDirac.cubicalStandardAlphaZ"
+          ],
+          [
+            267,
+            269,
+            "LeanDirac.standardToCubicalMinus"
+          ],
+          [
+            275,
+            277,
+            "LeanDirac.cubicalDiracEmbedMinus"
+          ],
+          [
+            307,
+            310,
+            "LeanDirac.cubicalNativeSpatial"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+        "removed": 5,
+        "original_sha256": "2e05cdb2f58c07b75a33eb52c82c0686f7c1373a13a7488c032db34b40bb9ae2",
+        "candidate_sha256": "fc799b888bfcb1df43a5e263113dd1fb69cd862ba705064ee1f0493765166de7",
+        "removed_spans": [
+          [
+            22,
+            23,
+            "LeanEinstein.Stage2.FreeDiracSector.state"
+          ],
+          [
+            24,
+            25,
+            "LeanEinstein.Stage2.FreeDiracSector.velocity"
+          ],
+          [
+            26,
+            28,
+            "LeanEinstein.Stage2.FreeDiracSector.lattice"
+          ],
+          [
+            42,
+            47,
+            "LeanEinstein.Stage2.FreeDiracSector.modeAction"
+          ],
+          [
+            57,
+            70,
+            "LeanEinstein.Stage2.FreeDiracSector.ModeCertificate"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean",
+        "removed": 4,
+        "original_sha256": "edd412db5555608fab23738ec9026f71627d6b00603c9b08536716e917078d89",
+        "candidate_sha256": "c6d3ee37f53660c5ec1ae185092ed0dd225dc9068836d9f14aaf58c94a54f154",
+        "removed_spans": [
+          [
+            80,
+            92,
+            "LeanDirac.periodicNativeTangentState"
+          ],
+          [
+            94,
+            103,
+            "LeanDirac.periodicNativeTangentVelocity"
+          ],
+          [
+            105,
+            113,
+            "LeanDirac.periodicFullNativeTangentEmbed"
+          ],
+          [
+            115,
+            137,
+            "LeanDirac.periodicNativeTransverseTangentGenerator"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+        "removed": 6,
+        "original_sha256": "3fac7a1595590262a2e238da3e3f310d8dd9905cbbc0439b7d892f21e627a4ac",
+        "candidate_sha256": "be6d040e4b32a599f222d736183e9ebf2156589df7d12a1253ab304bb0e0a114",
+        "removed_spans": [
+          [
+            38,
+            48,
+            "LeanDirac.PeriodicC19FourierMode"
+          ],
+          [
+            140,
+            145,
+            "LeanDirac.periodicModeField"
+          ],
+          [
+            147,
+            154,
+            "LeanDirac.periodicModeState"
+          ],
+          [
+            156,
+            163,
+            "LeanDirac.periodicModeVelocity"
+          ],
+          [
+            165,
+            167,
+            "LeanDirac.periodicSiteCount"
+          ],
+          [
+            461,
+            469,
+            "LeanDirac.periodicC19LinearizedAcceleration"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "removed": 8,
+        "original_sha256": "9bf7293a1c47ed0bb7aad00cbb3b251c3bd3cf24e42d056137910d70a9f53f95",
+        "candidate_sha256": "4d351c8d665f0d408c96fe3689280f9284eb55ae27d4926c7e7f680831b11249",
+        "removed_spans": [
+          [
+            44,
+            46,
+            "LeanDirac.uniformContinuumPx"
+          ],
+          [
+            48,
+            50,
+            "LeanDirac.uniformContinuumPy"
+          ],
+          [
+            52,
+            54,
+            "LeanDirac.uniformContinuumPz"
+          ],
+          [
+            88,
+            93,
+            "LeanDirac.cubicalUpperEmbedding"
+          ],
+          [
+            95,
+            102,
+            "LeanDirac.cubicalSpatialLower"
+          ],
+          [
+            104,
+            109,
+            "LeanDirac.cubicalPhaseLower"
+          ],
+          [
+            127,
+            135,
+            "LeanDirac.cubicalPhaseReadout"
+          ],
+          [
+            137,
+            144,
+            "LeanDirac.uniformActionToStandardDirac"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/NativeC19CliffordRoot.lean",
+        "removed": 2,
+        "original_sha256": "5bc4f0de5b7d28cd9cf183900be12aeca69d7f3c7d5b9b1057266eab33e97c00",
+        "candidate_sha256": "55c0611157367ad4acec12f2a3bf8b4fe0fa66928bdcd3664b917023de5e354b",
+        "removed_spans": [
+          [
+            473,
+            479,
+            "LeanDirac.negativeFlavorCoordinateRead"
+          ],
+          [
+            488,
+            494,
+            "LeanDirac.orientedCubicalSpatialCoordinates"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumCurrentBridge.lean",
+        "removed": 1,
+        "original_sha256": "411b844525615ad96f4d6de112b33518d949439feaee6d9dae0ac0330142f245",
+        "candidate_sha256": "15ffaa666075b5c250735ec4456f31325ff7320a032e4f322e97934402e19313",
+        "removed_spans": [
+          [
+            161,
+            165,
+            "LeanDirac.uniformPlaneWaveSpatialDerivative"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "removed": 11,
+        "original_sha256": "85207761431d10b725f1e2bad373b0595b627013f64ac6ff5e253d309390d88c",
+        "candidate_sha256": "180883d14372b34b312461feba776d2fd3d014df79f033dafc5c32890e8fde94",
+        "removed_spans": [
+          [
+            36,
+            37,
+            "LeanDirac.UniformCell2"
+          ],
+          [
+            38,
+            39,
+            "LeanDirac.UniformTwoChannelPhase"
+          ],
+          [
+            158,
+            160,
+            "LeanDirac.uniformCell2Density"
+          ],
+          [
+            166,
+            168,
+            "LeanDirac.uniformVacuumModalSquare"
+          ],
+          [
+            170,
+            172,
+            "LeanDirac.uniformVacuumModalKinetic"
+          ],
+          [
+            174,
+            178,
+            "LeanDirac.uniformVacuumModalPotential"
+          ],
+          [
+            180,
+            185,
+            "LeanDirac.uniformVacuumModalLagrangian"
+          ],
+          [
+            355,
+            360,
+            "LeanDirac.uniformVacuumModalAcceleration"
+          ],
+          [
+            377,
+            381,
+            "LeanDirac.uniformVacuumNativeGenerator"
+          ],
+          [
+            383,
+            388,
+            "LeanDirac.uniformVacuumContinuumAcceleration"
+          ],
+          [
+            390,
+            394,
+            "LeanDirac.uniformVacuumContinuumGenerator"
+          ]
+        ]
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumTangent.lean",
+        "removed": 2,
+        "original_sha256": "2cd87e3c3c41f9e0b01d38fa8cfb98e64f184340b00f3d1df69239e961dd2a4f",
+        "candidate_sha256": "f3f2cea3875163809be4445a992722c80c421f37ec9a89bf16216d1aae12ce46",
+        "removed_spans": [
+          [
+            79,
+            86,
+            "LeanDirac.uniformTransverseState"
+          ],
+          [
+            88,
+            95,
+            "LeanDirac.uniformTransverseVelocity"
+          ]
+        ]
+      }
+    ],
+    "moved_declarations": [
+      {
+        "name": "LeanDirac.LatticeMomentum",
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "lines": [
+          35,
+          36
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7794aa6a37b15fdecb12fb728fed00e46a5c97f5a9c2e88e48210b92c18cb105"
+      },
+      {
+        "name": "LeanDirac.c19PhaseAngle",
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "lines": [
+          57,
+          60
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7c915a1904c061e3451d9b3c1cfa6881bc573628aaf7f44ccff96dac5d47bde8"
+      },
+      {
+        "name": "LeanDirac.c19Character",
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "lines": [
+          62,
+          65
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "414321b21a420758e5d7c05c5bd75a659ef8487d2fee388adbc750c3be03c328"
+      },
+      {
+        "name": "LeanDirac.c19TransportSymbol",
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "lines": [
+          125,
+          129
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "37dabde4fdc6f4520b6f2cfa67c128ba2725b79d559f0663495695f63b0226f9"
+      },
+      {
+        "name": "LeanDirac.c19ContinuumSpeed",
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "lines": [
+          146,
+          147
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "774a3788dd19e30b6742edbb288c85d81d47e7d9924877c9ea7dc23441f83c29"
+      },
+      {
+        "name": "LeanDirac.c19QuadraticSymbol",
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "lines": [
+          161,
+          163
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9689513e68b43632d7df0893dccf9b0abb0c092165114281f7155691b1cc836c"
+      },
+      {
+        "name": "LeanDirac.c19SpatialRemainder",
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "lines": [
+          251,
+          253
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8a07c9948afb5d16a406524a542a26630d63f76b711a2f0fd37fb26d68126a71"
+      },
+      {
+        "name": "LeanDirac.C19Neighbor",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          29,
+          31
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b2e8fc04f7a49d7e3c0a89b47c677b0f78051692dc30a16cca9e1d054c85be89"
+      },
+      {
+        "name": "LeanDirac.c19Coord",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          33,
+          51
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2dc28c3753937737627e12ea3f0d4b2001eb09ded4533c93366cc08747c08054"
+      },
+      {
+        "name": "LeanDirac.c19Weight",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          53,
+          56
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8a7d34f7c230cf250afb1c749c734b0150364ce3cc928165953a057f74a3d028"
+      },
+      {
+        "name": "LeanDirac.c19Reverse",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          58,
+          68
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2f05bccac3c69629ed5e453f609b88244f28744c7fedde9e3fae70ac33576665"
+      },
+      {
+        "name": "LeanDirac.c19_reverse_coord",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          70,
+          72
+        ],
+        "kind": "theorem",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "ce6769d639c71424183a6bf2f1a5da826114b9fad385b85d1a2456b7e976ad92"
+      },
+      {
+        "name": "LeanDirac.C19Lattice",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          87,
+          93
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "16c963cf8e6b194cd7a353fd3d9281a638421600643b7cfabe95c3320d5e135d"
+      },
+      {
+        "name": "LeanDirac.C19Edge",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          95,
+          96
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "df237941af38b229d3ba9e5be1a8e4fb286e63f52fe1743b786235de0804d373"
+      },
+      {
+        "name": "LeanDirac.c19Bond",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          98,
+          103
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f12cdb58b6602250270778b617bc73ce1d6d54fe87ce8b2302cb7284d186994f"
+      },
+      {
+        "name": "LeanDirac.PeriodicCubicSite",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          141,
+          142
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "5f9683b5fc0cb03bc341c37b2af441705ae4de6ed7bcb3304beeb429bfe60cc1"
+      },
+      {
+        "name": "LeanDirac.periodicC19Neighbor",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          144,
+          148
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "ef951bf687c02d0196923ff3cf51e0dc7236ebdb7f1738296301b1a13ff125bf"
+      },
+      {
+        "name": "LeanDirac.periodic_c19_neighbor_reverse",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          150,
+          155
+        ],
+        "kind": "theorem",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2e8209b6a8977fcb4820568baefd5ab79b01cc588ad0fec6030e5a963a9a9a7f"
+      },
+      {
+        "name": "LeanDirac.periodicC19Geometry",
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "lines": [
+          157,
+          161
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b1da58fb3b8931077c18d3bef0568cf311fa259e35591ee82013ca553a40d242"
+      },
+      {
+        "name": "LeanDirac.c3RealPair",
+        "path": "LeanPool/C19Core/Differential.lean",
+        "lines": [
+          36,
+          38
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cb7c298f99995cc95d0afbd20306afc26443cbd9537942712ae7e687f2ca823e"
+      },
+      {
+        "name": "LeanDirac.c3Add",
+        "path": "LeanPool/C19Core/Differential.lean",
+        "lines": [
+          40,
+          41
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c7a11cf6c327728624b7a0708fcd8d0304c62ba168c051325b639ac1af8db845"
+      },
+      {
+        "name": "LeanDirac.c3ScaleReal",
+        "path": "LeanPool/C19Core/Differential.lean",
+        "lines": [
+          43,
+          45
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "83073ca8d4d3c959fba63e9f867f3d96a4720d9ffb59159f658bf121294c59db"
+      },
+      {
+        "name": "LeanDirac.c3Line",
+        "path": "LeanPool/C19Core/Differential.lean",
+        "lines": [
+          102,
+          104
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "07be436af9bcbea1b376090053f0643030b67c05654d6b473684d49737912d6c"
+      },
+      {
+        "name": "LeanDirac.c3Zero",
+        "path": "LeanPool/C19Core/Differential.lean",
+        "lines": [
+          87,
+          88
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "82022db7b8b218341b1295dc2219bc7aa5fe540edcc061582448eb29d7a09255"
+      },
+      {
+        "name": "LeanDirac.wedge",
+        "path": "LeanPool/C19Core/ExteriorArea.lean",
+        "lines": [
+          28,
+          33
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "5cd98d9c94ee8ea447d6aa1758ed02453c99464a073aabc44058da271f06dedc"
+      },
+      {
+        "name": "LeanDirac.exteriorAreaBond",
+        "path": "LeanPool/C19Core/ExteriorArea.lean",
+        "lines": [
+          35,
+          42
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d899eec76e2026d1c9ce521317694d307b50a9a7ce412b3a0b1808741a63deaf"
+      },
+      {
+        "name": "LeanDirac.basis",
+        "path": "LeanPool/C19Core/ExteriorArea.lean",
+        "lines": [
+          52,
+          54
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "af9bbe1d69c38451e4054ab370c7d8d17a1a86f02d1c1564fa940858ef1ca348"
+      },
+      {
+        "name": "LeanDirac.C3",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          33,
+          34
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d6a581423c20d595357def617e2d2f8f688b4c87435bd2a282b7800a7986e5e6"
+      },
+      {
+        "name": "LeanDirac.chi0",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          36,
+          37
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "1b18da671baee2bd58dc371ec42cb7cb6db6974b2340490088c108ab5a5fd20e"
+      },
+      {
+        "name": "LeanDirac.State",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          39,
+          44
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "4b177fafe7f7952c949fc15d8c3a427ce861175049ac7a6e61fcd3c8282eaace"
+      },
+      {
+        "name": "LeanDirac.Velocity",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          46,
+          51
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2662ffd796aa6a1e7f8bb69ad9ad19b9839ca5b5e17611a4758425c7742d1e5f"
+      },
+      {
+        "name": "LeanDirac.Bond",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          53,
+          60
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "6ae2858baccd843993bfa82557c54948e4fe686c1385059c5033a20398fd3aa4"
+      },
+      {
+        "name": "LeanDirac.density",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          62,
+          64
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "257c059986b7457d5d2b390217ae6935ba34b2de930a76fdc62fa49be7669b7e"
+      },
+      {
+        "name": "LeanDirac.cubicalVectorToBivector",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          76,
+          80
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "39202a31a5ae6030d5672e6533bc282682ca1b3c9ceb2b14c7a3aed3714c25f1"
+      },
+      {
+        "name": "LeanDirac.cubicalReferenceUnitVector",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          122,
+          126
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c2000048696797ab6c6ef9054b77c36191ed03a6f1f2db3706707db7ca160928"
+      },
+      {
+        "name": "LeanDirac.chiKineticNormalization",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          128,
+          133
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "880ec30569d6df73e19f25e7afc6be92be6742eb5e271cd67f6fbd8b93924878"
+      },
+      {
+        "name": "LeanDirac.kappa",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          135,
+          136
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b4fd51058f9ebd4920f0acf679e803f7845f0760e606b5550117e24ad658c080"
+      },
+      {
+        "name": "LeanDirac.difference",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          153,
+          155
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f36b917aff4cc17576de1ab05089f6ee2f35e7e3c03826ddb3bbe88952606b04"
+      },
+      {
+        "name": "LeanDirac.kinetic",
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "lines": [
+          157,
+          161
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "5efc3eaf3aee8b7fc7ee5005bad1d8099229539ce970b54a0793f6145128315d"
+      },
+      {
+        "name": "LeanEinstein.Stage1.FreelyEvolves",
+        "path": "LeanPool/C19Core/Incident.lean",
+        "lines": [
+          30,
+          33
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "85a814b34a421eddcab83036aa518bfa6c84897f46289d9e0ee27da4b7f015af"
+      },
+      {
+        "name": "LeanEinstein.Stage2.Site",
+        "path": "LeanPool/C19Core/Incident.lean",
+        "lines": [
+          94,
+          95
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d58159c752a574fa2dad4bb0a8d853decce8a304800eb0fba916ed1d089b766f"
+      },
+      {
+        "name": "Stage1Native.c3ScaleComplex",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          25,
+          27
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f1e906369841d04aea98c4a9bca8ecb708ef29a985e8e56b5216379c2a5fee80"
+      },
+      {
+        "name": "Stage1Native.V2.centeredPhaseRateSq",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          103,
+          105
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d440f783ee40abf4ad0cafcb818a69ef3138539400d47400c6757975b67cef35"
+      },
+      {
+        "name": "Stage1Native.V2.harmonicPhaseStep",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          107,
+          109
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "aae5972a8614ba33ae68b87f9a727a1d86eabee30cd7e6ee69bf1ba36bb04c01"
+      },
+      {
+        "name": "Stage1Native.V2.clockAmplitude",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          137,
+          139
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "bc2f9dfbbb1c58efbe649c4d1c030b6e0072f818ed864643f170d6a659b43b43"
+      },
+      {
+        "name": "Stage1Native.SharedAction.normalizedWeight",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          164,
+          165
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "96f711ee3fe03caf9c7dc62eeef3abd8c714013593eee19ec80755d6301dfb4d"
+      },
+      {
+        "name": "Stage1Native.SharedAction.radialLaplacian",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          167,
+          169
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "252e78f32b24524e8fe49f575cc3451444fbcaaf32a87724db0a445d152925d8"
+      },
+      {
+        "name": "Stage1Native.SharedAction.CubicSite",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          171,
+          172
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8ba3dc2272bdf7876d107cf727fa44f3be63f0f458e9d15b4a8d4c25ba2bd450"
+      },
+      {
+        "name": "Stage1Native.SharedAction.infiniteGeometry",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          174,
+          179
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "a2a3f5e7dfade0abdc37894892541ead301e15301bc406bcc37aea5dddbac410"
+      },
+      {
+        "name": "LeanEinstein.EulerStepForSitePotential",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          309,
+          317
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "1339f5febe5dfd8ff3295a1f56717943185400bccd6a499da1e06f773f61590a"
+      },
+      {
+        "name": "LeanEinstein.V37WeakSourceBalance.rotatingLayers",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          531,
+          534
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "4a04bbf89898fae7c7afb2bd439b33482c0cdaa1333ba8a8fd2075b667e3850a"
+      },
+      {
+        "name": "LeanEinstein.V37CycleClockLoad.y",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          545,
+          546
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "fd3ca9ef5cec0336310457f10436bcb3cb47d735da02e38e30e4ffa9f76a9e9c"
+      },
+      {
+        "name": "LeanEinstein.V37CycleClockLoad.clock",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          548,
+          549
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "40659e544fdddf03f70d0a868a119440adb2bb78bb118326005818cfcdf42549"
+      },
+      {
+        "name": "LeanEinstein.FlatClock.Site",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          574,
+          575
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "ac4bf8a8adb136c34bfba0676f1e4679803a5940c8553d8a98d7ce1761e8a7dc"
+      },
+      {
+        "name": "LeanEinstein.FlatClock.L",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          576,
+          577
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "495dcdf11de21871b410103b013ff4f98d9e684fcb45885762d560fc0c048c07"
+      },
+      {
+        "name": "Stage1Native.haloDirection",
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "lines": [
+          88,
+          89
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "375048b73abeceeb871aacf6b7168405b75608666fc64ca4e3019f979349e388"
+      },
+      {
+        "name": "LeanEinstein.Stage1.onsite",
+        "path": "LeanPool/C19Core/Stationarity.lean",
+        "lines": [
+          48,
+          50
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "e87f87d3bb7cfa9532f4d99822dba52b284c1ecab7f0c2d6ec7816abdba3ba76"
+      },
+      {
+        "name": "LeanEinstein.Stage1.bond",
+        "path": "LeanPool/C19Core/Stationarity.lean",
+        "lines": [
+          52,
+          55
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cfc332c2729ea3c8ca3616d98388ec142be77070853f1bdf2f9df680d3ca9fcd"
+      },
+      {
+        "name": "LeanEinstein.Stage1.potential_split",
+        "path": "LeanPool/C19Core/Stationarity.lean",
+        "lines": [
+          57,
+          62
+        ],
+        "kind": "theorem",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "029c03f30a67701de3158f07b8f91784c60e9f3205da0f800b2a98098fa892aa"
+      },
+      {
+        "name": "LeanEinstein.Stage1.incidentPotential",
+        "path": "LeanPool/C19Core/Stationarity.lean",
+        "lines": [
+          76,
+          80
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "28cd902b96fe664b43e0bd0b4acf36c66ad8bb919c50321a0e8f3037879f35b5"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.C3",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          31,
+          32
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "15fe2a08b2bfc91ff778b4feea08b178efbd0e486dc71ad1b6642e644257512f"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.chi0",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          34,
+          35
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "517dbfd1801cdfeeaa6ae9eb08e3883b6dbad8661da5fbd24ddcda357c226a72"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.kappa",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          36,
+          37
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cd685b831ae4bd5dab88080a1d022914888e244fc5dd0b9de9000ccafc9d4265"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.State",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          39,
+          44
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7b85c4b7ee22ee43925088ab60aca69ca64708a46b32e56f723c37cabef4e22f"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.Velocity",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          46,
+          51
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9240e5b68cd103fd28d3bfe0dc95525759a2c570739b062aad59e06d1e979caa"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.density",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          53,
+          55
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "1b4bbe17a9ab9194affff043a4f8604ac5e8d6ece46b739fd24f1f4dae44d58c"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.difference",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          57,
+          59
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3186b1377851f2439dd90827a18cf0ff531d18a6eb82db473ee6481cb79a4b4e"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.wedge",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          61,
+          65
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "fa5680a3e6f9d2b8581f7819725475e1aae9f4dd9a8de8330f4c4d2735ada63b"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.C19Neighbor",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          67,
+          68
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "980422a41c6476efd277269800c0a197ab1016105adf7f74449a5afce6f2c84c"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.c19Coord",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          70,
+          72
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d233c5fc182009e960d50966e62391bd3e5d856a2f5959e2b592e96900857de0"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.c19Weight",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          74,
+          76
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9cb6a61ee5a917c87af6bc58fa1517b81f45fafe6913bb55b5bae421df33018d"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.c19Reverse",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          78,
+          80
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "ff7203357792a9943517fbc3485e5f4d306dcffe5eda4502569226adc9c59e09"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.c19_reverse_coord",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          82,
+          84
+        ],
+        "kind": "theorem",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8ea96b8b44abd7d89b9604d639fd962c824a32f6bf73457f3a528898ce907546"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.C19Lattice",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          86,
+          91
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cf52974e8f70c18838726e6da8e198eaff7ee6521d436d2507f4ed65dd6f3998"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.C19Edge",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          93,
+          94
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7ecdf73a211f663d24f061f09cbbc49283624c75e9ca09590a6d567f8adacea4"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.PeriodicCubicSite",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          96,
+          97
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "38c142affd14ea0a487dd13544da42cec124b65c5ae91a61fe04098b101ffe99"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.periodicC19Neighbor",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          99,
+          102
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d770a218aa660cc85d53cfb1a5574eba390f80eecac0e220d061d8acf238229b"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.periodic_c19_neighbor_reverse",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          104,
+          108
+        ],
+        "kind": "theorem",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f316f04eb4f586592075c3a1db07b27f36bb815161d6825dca57b218dd60371a"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.periodicC19Geometry",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          110,
+          113
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7773be5ddd785329555abefacee4d66a6f9815b5e92fed09d4ae867fcd6cd896"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.kinetic",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          115,
+          117
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b746822be360932e35197708a07ccd9440e040b5a19f6a20cd05b1f12627bd1c"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.radialWell",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          119,
+          120
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c20b956c84d02455b62684edf037151fffcee3e999b8ba840a8e48b46488c75d"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.potential",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          122,
+          130
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "462e98057389b44a203ef6126603201f98ccffe7c9a64378c07fd94b5213593f"
+      },
+      {
+        "name": "LeanEinstein.V37Substrate.action",
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "lines": [
+          132,
+          134
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "adf2ece26d92d6e1d667c866ff3606d4eef69971c12a25199e9cd17a07285615"
+      },
+      {
+        "name": "Stage1Native.Bond",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          38,
+          45
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "00d426762eed9e85738c0fbf90fd9642b52a8e2a84dc829a7cd5d73c44c576c8"
+      },
+      {
+        "name": "Stage1Native.kinetic",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          47,
+          50
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cb2f6d1272b6de46feb3c63cdc154ea26388d8077050ae12353a944d930cec98"
+      },
+      {
+        "name": "Stage1Native.c19Bond",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          63,
+          67
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "e67cc31242425707cd395cfd301452f9ca43133e168cde8da935c2a909b2360c"
+      },
+      {
+        "name": "Stage1Native.exteriorAreaBond",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          77,
+          83
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "39076ac99ef00368ba205dd0208824b63b365d795a7477f120e1b4c84dd83ee8"
+      },
+      {
+        "name": "Stage1Native.basis",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          85,
+          87
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3016f129d414c46eadcdf2ffb35a0b528863e47c23f8823aa26eb2d9ab477509"
+      },
+      {
+        "name": "Stage1Native.sitePotential",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          99,
+          103
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "be7b7ccd9f175d1625d3ae604a98ba7672a2c9307d9106cc7fe97961f62fd980"
+      },
+      {
+        "name": "Stage1Native.potential",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          105,
+          109
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "533ac2b00aaf7cd9ea8a06f4dc5824e692c462dc775691212d13a9de4976f8fe"
+      },
+      {
+        "name": "Stage1Native.c3RealPair",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          130,
+          131
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d93a1cd961b94ac26f1f2fdc12018b09c7ba82f02da367e00b6137d52772552c"
+      },
+      {
+        "name": "Stage1Native.c3Add",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          133,
+          134
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f454fd4f5f91cba99e3e3a03d303ad07c548ca930568f1c5d421880ff64edb2a"
+      },
+      {
+        "name": "Stage1Native.c3ScaleReal",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          136,
+          137
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "bde15ee77fa490bd827ae45733233d9de324190a0360f3f98ba18ee10a897779"
+      },
+      {
+        "name": "Stage1Native.c3Zero",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          154,
+          155
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f2ab5eb018cbcb8a6817295d914b7f65fc13ed9a3973f03bdf53e3b2b571ce83"
+      },
+      {
+        "name": "Stage1Native.c3Line",
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "lines": [
+          166,
+          167
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8e933dea0ebaf1c5a6f53cc6399e8ffd0b0e6c6d463681bd0c4517198f69c995"
+      },
+      {
+        "name": "LeanEinstein.Stage2.w",
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "lines": [
+          23,
+          24
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "118a2ebd0835ecc918096c7a612cca6c53653557c3a6a64a827ac3297407f592"
+      },
+      {
+        "name": "LeanEinstein.Stage2.slope",
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "lines": [
+          25,
+          26
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3c0a323768f628529e49580519d2c251c3af9e3ec6803b953d60e1b4ff520578"
+      },
+      {
+        "name": "LeanEinstein.Stage2.bath",
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "lines": [
+          27,
+          28
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f83df8b2e62044be7e0c464c2f82e318be6800b4a573e233ed315dd11ff21f95"
+      },
+      {
+        "name": "LeanEinstein.Stage2.K",
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "lines": [
+          29,
+          30
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7f08092800c0f0b401194c1b2f231c1ba721afbd13a224439bf4151efbbe2e1a"
+      },
+      {
+        "name": "LeanEinstein.Stage2.D",
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "lines": [
+          31,
+          32
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2862febdf697a39c3ef9da9635c3699c9cd0439500511b7ebbb8342d44fad5d7"
+      },
+      {
+        "name": "LeanEinstein.Stage2.radius",
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "lines": [
+          40,
+          41
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "64b094e21dcc3356fead9f22f3edd3a28b4bbf96eee770c2739d4aa6531bd753"
+      },
+      {
+        "name": "LeanEinstein.Stage2.population",
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "lines": [
+          42,
+          43
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2961ad2de647062cab0475e3fd9ebe7b60ab7e34e1ac6e9d3ffa8b71439e09dc"
+      },
+      {
+        "name": "LeanEinstein.Stage2.nativeEnergy",
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "lines": [
+          105,
+          110
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "32f97d5878eb361e0e007061dba7cf5de1f3f468d6bf0c702082cdcbdd74be6e"
+      },
+      {
+        "name": "LeanEinstein.Stage2.PhysicalSpace",
+        "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+        "lines": [
+          26,
+          27
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "455403e8e93d9ddce2ad85fe124a54e5a928cf6c3fae9aa4342106c2cb3752e1"
+      },
+      {
+        "name": "LeanEinstein.Stage2.cellOf",
+        "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+        "lines": [
+          29,
+          30
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c6a7d29dc332aa0f6a675ab19bfc62dc68887fe74de710e1620e513e53931ef6"
+      },
+      {
+        "name": "LeanEinstein.Stage2.cellMass",
+        "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+        "lines": [
+          66,
+          68
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "226e00260b9145c7b20f20abeedf4eaa18e48181a0b779795eee65816dbd0409"
+      },
+      {
+        "name": "LeanEinstein.Stage2.cover",
+        "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+        "lines": [
+          172,
+          174
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "4e90e86c068a2dd13cfb30252b9e6cfb037a62c44ba37576fa4a99be041444e1"
+      },
+      {
+        "name": "LeanEinstein.Stage2.loadAt",
+        "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+        "lines": [
+          184,
+          185
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "ddb863c193e4e4962978148aa9da8ebb6e8327194629e34179b7bfba848160ce"
+      },
+      {
+        "name": "LeanEinstein.Stage2.bodyProfile",
+        "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+        "lines": [
+          186,
+          187
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cb86655b6976179ce55c9e95793779c0d1e83102a73cb9c92eb6daf51f57a6dc"
+      },
+      {
+        "name": "LeanEinstein.c19SliceDiagonal",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          25,
+          27
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2d857ae543190e653f89f847707765db2fbb12c080d8ac938abb84be4a231706"
+      },
+      {
+        "name": "LeanEinstein.c19SliceAdjacent",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          29,
+          31
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7687e3ffe64bab937466b20edbbbf1266eefdab8855c9e59caadb75cf45555b1"
+      },
+      {
+        "name": "LeanEinstein.latticeSliceDiscriminant",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          79,
+          81
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "e76e9c6c1facb299acac24704b08d31311ab3dfc2ff2bae971376926398c75c3"
+      },
+      {
+        "name": "LeanEinstein.latticeSliceRoot",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          83,
+          84
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d425d7a77c9ad043f4fd8addef7d48828d39a1db260c008ed39bbc633c09acc1"
+      },
+      {
+        "name": "LeanEinstein.latticeSliceGreen",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          86,
+          88
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "36e6cba5b6a5ab39f2e755608355f3f716d2bd32b9fa4d8a20b80d200d05622a"
+      },
+      {
+        "name": "LeanEinstein.c19FrequencyInterval",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          244,
+          245
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c9686bafdbe9a3d5f5ae6b8a341fe6cea26e2fd51c6fc2ee56f00f21b4e699ec"
+      },
+      {
+        "name": "LeanEinstein.c19FrequencySquare",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          247,
+          248
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9a12f4771f2585604053bd1c9caa4d7044ba67770134f05372e226ff759f3c28"
+      },
+      {
+        "name": "LeanEinstein.c19ShiftedFrequencySlice",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          250,
+          252
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "aeca7fc608cc7624e1d38c91717b57e994a3002e4f5a7a686424fb095a20979b"
+      },
+      {
+        "name": "LeanEinstein.c19ShiftedSliceWave",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          257,
+          259
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9a7a8704fecac18ab2fac6def06a63aaf2cbedc2a54aba74f116b75228a89692"
+      },
+      {
+        "name": "LeanEinstein.c19ShiftedSliceKernel",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          346,
+          348
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b11d5c831d7a3c711a4d26c18c232637b2aef6d69ab3bc450daf1272ce0fd1e2"
+      },
+      {
+        "name": "LeanEinstein.c19SliceKernel",
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "lines": [
+          350,
+          351
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "ae5d062fdac949492d3ab0246bb0c2e3ba5460173d7ae6fb0f0dcdb881c9fb76"
+      },
+      {
+        "name": "LeanEinstein.Stage2.potential",
+        "path": "LeanPool/C19FieldSectors/Stage2/Extended.lean",
+        "lines": [
+          20,
+          22
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b37e2565ca5705792de6c55a00967b2261c45ed0678da4d1eaec093a0801abd5"
+      },
+      {
+        "name": "LeanEinstein.Stage2.cellEnergy",
+        "path": "LeanPool/C19FieldSectors/Stage2/Extended.lean",
+        "lines": [
+          72,
+          75
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "5a2aba1d3ce2901057b013f59d3b0424760dcedb910c7942dedd834724a7309c"
+      },
+      {
+        "name": "LeanEinstein.Stage2.cellDent",
+        "path": "LeanPool/C19FieldSectors/Stage2/Extended.lean",
+        "lines": [
+          77,
+          79
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "4a7b5ca205ca719a36b8a99a22412c3ccf2fd5f32e83e7aeb3b63c62cf86de10"
+      },
+      {
+        "name": "LeanEinstein.Stage2.bodyHistory",
+        "path": "LeanPool/C19FieldSectors/Stage2/PopulatedFamily.lean",
+        "lines": [
+          24,
+          27
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8ea14352691d72ae72be69686751f8540009738d0c5feee217a96e28c4c3e186"
+      },
+      {
+        "name": "LeanEinstein.Stage2.bodyDent",
+        "path": "LeanPool/C19FieldSectors/Stage2/PopulatedFamily.lean",
+        "lines": [
+          57,
+          59
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b57e64f97b7b345d404efdb7e0b09a1851a55cda361e157374faa1b53905d7d2"
+      },
+      {
+        "name": "LeanEinstein.Stage2.SolidBallClock",
+        "path": "LeanPool/C19FieldSectors/Stage2/SolidBallClock.lean",
+        "lines": [
+          21,
+          34
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b16a9d1121e9b71c97608b5efaabe1420af7ca0bb2c727ecc7d9b665468a8507"
+      },
+      {
+        "name": "LeanEinstein.Stage2.ballSource",
+        "path": "LeanPool/C19FieldSectors/Stage2/SolidBody.lean",
+        "lines": [
+          21,
+          23
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "4798d73ed5f6f4874fbcd3b2965d9f696db162ac1adfbf5b026cb3fb1dc00e1b"
+      },
+      {
+        "name": "LeanEinstein.Stage2.ballPosition",
+        "path": "LeanPool/C19FieldSectors/Stage2/SolidBody.lean",
+        "lines": [
+          24,
+          27
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "dee3e24f264a483b48743f9dd44d1ec2f3a062481ff02464e0267c0f05b9f7e1"
+      },
+      {
+        "name": "LeanEinstein.ApprovedLight.Probe",
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "lines": [
+          22,
+          24
+        ],
+        "kind": "inductive",
+        "attributes": [],
+        "derives": [
+          "deriving DecidableEq"
+        ],
+        "source_sha256": "fa5ed59a9d7e52ba69a8b212498b30f26688083b2c413ff3773364c546903b14"
+      },
+      {
+        "name": "LeanEinstein.ApprovedLight.Probe.rightHand",
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "lines": [
+          26,
+          29
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "350e0e29340d90a4e5f19c9badf82d83d6b2533c22ba7d71e27ab31e085a3e96"
+      },
+      {
+        "name": "LeanEinstein.ApprovedLight.Probe.hand",
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "lines": [
+          31,
+          32
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9fe083daa29e331480ba278a3d8341da34152810b6d946e9e3c90192f8559fde"
+      },
+      {
+        "name": "LeanEinstein.ApprovedLight.pitch₀",
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "lines": [
+          33,
+          34
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f26ca9b1451c7d4eef416be6d61de508146e88bff96a5692c1765bf2cf7c76ba"
+      },
+      {
+        "name": "LeanEinstein.ApprovedLight.angle₀",
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "lines": [
+          35,
+          36
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "87062c9d0502a8e901dfccf3477f7cfa37e2f5da852b58370caac406a97a70fd"
+      },
+      {
+        "name": "LeanEinstein.ApprovedLight.launch",
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "lines": [
+          37,
+          38
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "5ae6260d9d08d8bf7e69f1574830fd00eb19c28770f220c9a2306c54bf4a8472"
+      },
+      {
+        "name": "LeanEinstein.ApprovedLight.face",
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "lines": [
+          39,
+          40
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3ffbcfe5edffb4806058e6ccb16d5d34f4f1594629e8ead9e35fb9efafe4b37f"
+      },
+      {
+        "name": "LeanEinstein.Corkscrew.field",
+        "path": "LeanPool/C19Maxwell/Corkscrew.lean",
+        "lines": [
+          22,
+          25
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3f53187be2768bbc5ad38434ef5dc70117c7456ed265d3152bec9339da6e49ac"
+      },
+      {
+        "name": "LeanEinstein.Corkscrew.history",
+        "path": "LeanPool/C19Maxwell/Corkscrew.lean",
+        "lines": [
+          27,
+          29
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "991a3fc7282efe24399b0b75fec0117b712953b289c0220c261d1d6fa297e906"
+      },
+      {
+        "name": "LeanEinstein.Corkscrew.face",
+        "path": "LeanPool/C19Maxwell/Corkscrew.lean",
+        "lines": [
+          92,
+          96
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "80a8e03e8e288bf68377252dc5263ec011281e354a7dd20559361ba89481a21b"
+      },
+      {
+        "name": "LeanEinstein.Corkscrew.electric",
+        "path": "LeanPool/C19Maxwell/Corkscrew.lean",
+        "lines": [
+          98,
+          99
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "885fe792fed54bbf198609da8b446151f0aa7d5561e4d5ee674582ac3fb58f77"
+      },
+      {
+        "name": "LeanEinstein.Corkscrew.circulation",
+        "path": "LeanPool/C19Maxwell/Corkscrew.lean",
+        "lines": [
+          100,
+          101
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "145ba6a5a534fec1e4e1568e6dfb1637276316ec4f7e62dce0ec31b479e6c0b3"
+      },
+      {
+        "name": "LeanEinstein.antisymmetricComponents",
+        "path": "LeanPool/C19Maxwell/FaceDifferences.lean",
+        "lines": [
+          31,
+          35
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "37c4bdc22028a771e2d714e694578ff2ac6d4d002e1f6f04b216641daedb829f"
+      },
+      {
+        "name": "LeanEinstein.ApprovedLight.step",
+        "path": "LeanPool/C19Maxwell/FaceDifferences.lean",
+        "lines": [
+          24,
+          25
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "1ed82fd1ca847a7b2e9a31db6d83663e6334ba542402f4a38d87e7c197a31984"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.shift",
+        "path": "LeanPool/C19Maxwell/FaceDifferences.lean",
+        "lines": [
+          27,
+          29
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7692cd1d6a29c412f7c80efd54a0fe52fff3fb732a20379249957404e891e5e3"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.h",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          21,
+          22
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "4201005f0027b7a58ed9bd8cb0c0a0ba86de07c99a9c016ec161136cc890523e"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.F",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          23,
+          24
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "db9326ca8140b377aab64a8062058855033063f770e90fd4c566b0210a6e914c"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.E",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          26,
+          29
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8f6bf463d6ed02707d3f0bc822b0a56b4bcfe520e43705e1b5221f1a567e6dfb"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.B",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          31,
+          34
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8c2774732cbf0ccab763850378037e983187eb946b5e228c78e03a3241363b5c"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.diff",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          36,
+          38
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9914950c70e74083eb35a5c4283ecec5e9e51e27fec9e4f298e15f68b68b6082"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.curl",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          40,
+          42
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "6c56c935508f2b146ca66ea751c3c8aa30588eba1e75bca3eac96105b855d320"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.divg",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          43,
+          45
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "5f235158a709cfd718668ed65413b5f8c2079197eaef0e581d5fe44da16bdc8b"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.LatticeMaxwell",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          51,
+          58
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "877ab12865ef12f6aee6f99d4ede4cb73d1399f9c4a97f82d5d7dc97e97142bb"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.phaseAdvance",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          99,
+          100
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "332e2dd8ab52f9f674bcfd07b2042d174679bf6ca0e8289fe15d5d7ea824bf62"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.profile",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          154,
+          158
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b0f540b7fd9ea51e2a6c858b55ce7cf2f66bb823f72f617d4ab91f566cc54f24"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.tangent",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          160,
+          162
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9a1bb451b1e08a1d080313c37095f59b10ce25eb386c1a57cdd26cd42fde7b0e"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.electricField",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          199,
+          203
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "35e5f1d3b7739eeeaf7bdff57d2a584c229093f9e0943eb09c1e76ce83222601"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.magneticField",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          204,
+          207
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "caee83be77c15ffa19499cec04f3bf6c045af911a0a087bf39053da5138fb814"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.MeasuredFields",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          209,
+          217
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "184424c8dd5b2d7bf982292b691c8904a10fdba11eb73826b86e87c6bdabbf29"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.axialCurl",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          228,
+          230
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "478c86e7461ecf4188b767aeefde559279a4ffabb8a2f97b28fec36efa97c517"
+      },
+      {
+        "name": "LeanEinstein.Stage2.CorkscrewMaxwell.ContinuumMaxwell",
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "lines": [
+          243,
+          248
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7dc0c82ce95ee7b93068c6200f803d558b662cbdf4e6dad23008c28d4ef7e0f0"
+      },
+      {
+        "name": "LeanDirac.cubicalGammaTime",
+        "path": "LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean",
+        "lines": [
+          34,
+          36
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9482aace4b9f1d3aa97610ff57a7e268157f1f61a995d3f208e1bbdf49b2f320"
+      },
+      {
+        "name": "LeanDirac.cubicalAlpha",
+        "path": "LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean",
+        "lines": [
+          38,
+          43
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "db42b576bbae582ad03ef9383e67a79ff655b1153081cda08de54d8467095003"
+      },
+      {
+        "name": "LeanDirac.cubicalGammaSpace",
+        "path": "LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean",
+        "lines": [
+          45,
+          47
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "42e34b4f34b903df694ddf0c01cfa46c18a14b0290438dd77f1bf962c9308906"
+      },
+      {
+        "name": "LeanDirac.cubicalCovariantDiracResidual",
+        "path": "LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean",
+        "lines": [
+          89,
+          99
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9fe448c75996dc12f9f783682c5f7e9cb417ed16978caec97483e5210a3a9820"
+      },
+      {
+        "name": "LeanDirac.CubicalCorner",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          36,
+          37
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "5ebe6e504011eaaae9c9d85cebb4a9cfb8ec47c406c8d6938b1aa40f253aa465"
+      },
+      {
+        "name": "LeanDirac.CubicalCell8",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          38,
+          39
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "a8c98d652c182467a21c8d235db54aa472845536b1eab8c5b813d743476f5d20"
+      },
+      {
+        "name": "LeanDirac.CubicalCell4",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          40,
+          41
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "84a7fcc1a52291d9d49bf31c5001783ef3319223f8ecea8ecdb9136f4291042e"
+      },
+      {
+        "name": "LeanDirac.cubicalFlip0",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          45,
+          48
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "407c8fd1bbba2920b32dcd89d62ce392bdbce08872d0b361e93038bee162285b"
+      },
+      {
+        "name": "LeanDirac.cubicalFlip1",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          50,
+          53
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cdec0349d5745640f4bb371f5710a875a5be55f484adba62834b1f734de6f51d"
+      },
+      {
+        "name": "LeanDirac.cubicalFlip2",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          55,
+          58
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "dc630b0a03711d64d6aaee1a6093a5a67cdc3c70783a2635ecc5ccd800b99d0e"
+      },
+      {
+        "name": "LeanDirac.cubicalBit0",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          60,
+          63
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9ae0575237335e3c2986e7d33eb7f0c0af71d79b067136d2735263df33e7d466"
+      },
+      {
+        "name": "LeanDirac.cubicalBit1",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          65,
+          68
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cf912bbbd0fe23686e8485f45ff118034b75fa9f1c0aa613f6d7f7292f290539"
+      },
+      {
+        "name": "LeanDirac.cubicalFlip",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          75,
+          80
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "334b62c85d6421c5e4d09478f8f8cfdf03a5168a2656f86cddfd4164bd124825"
+      },
+      {
+        "name": "LeanDirac.cubicalIncidenceSign",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          82,
+          87
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3b93096f2b9c24c68d87b03ed4af3a488532a4531ba55ca2d307b3dbce13a413"
+      },
+      {
+        "name": "LeanDirac.cubicalGamma",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          89,
+          92
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "50c003f965744ee9f7b60f76040875758de6efd1d9489c51c9f4e3e9f84ce454"
+      },
+      {
+        "name": "LeanDirac.cubicalIncidenceLinear",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          137,
+          142
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "795fb9a918d1ffbc66984030171f15ab567b38fb23d07a7187bcacf0394dff11"
+      },
+      {
+        "name": "LeanDirac.cubicalEmbedMinus",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          191,
+          194
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "88ebe94cfd0f8eaa4f582981f0e5564b84578484e265e015bccc1a4ce1684ac9"
+      },
+      {
+        "name": "LeanDirac.cubicalStandardBeta",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          238,
+          240
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c4dde61324fb1f23dc18d70f5c19a3360457794440aeca837d59302bade901bf"
+      },
+      {
+        "name": "LeanDirac.cubicalStandardAlphaX",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          242,
+          244
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7d1a1d2fc9542166fddbb674f1eb383c1cafab49a84c4f6997b215531b207593"
+      },
+      {
+        "name": "LeanDirac.cubicalStandardAlphaY",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          246,
+          248
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "d82144105ace3a2e59520cda3f8891af9c7c8100d7e0cca2e7809aa2717a68af"
+      },
+      {
+        "name": "LeanDirac.cubicalStandardAlphaZ",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          250,
+          252
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "0a0fd51c3012e5740de356251230ba3ae8423a62dbfbd3d53c1f547b26f1dbe9"
+      },
+      {
+        "name": "LeanDirac.standardToCubicalMinus",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          267,
+          269
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "092f9f9844cf14098d8910335eac7633da9b64d00afd8966350e59632c7feebd"
+      },
+      {
+        "name": "LeanDirac.cubicalDiracEmbedMinus",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          275,
+          277
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "71a65753e69d637b003cfcb9a661de5f60b1dab65c1730ae058adebc8009d0a5"
+      },
+      {
+        "name": "LeanDirac.cubicalNativeSpatial",
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "lines": [
+          307,
+          310
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b00f409ed1d05eb08cac9ca294c70a7cefdf614a8f50c0e4d1d243c33bdf300d"
+      },
+      {
+        "name": "LeanEinstein.Stage2.FreeDiracSector.state",
+        "path": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+        "lines": [
+          22,
+          23
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f7430e2f638deadf2c5f3128cdde444be9e7d33e39cd8ba6ad2d1ffb12ad6831"
+      },
+      {
+        "name": "LeanEinstein.Stage2.FreeDiracSector.velocity",
+        "path": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+        "lines": [
+          24,
+          25
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "aa4d9696746ccdcfc9ec99af5f58555cefd9244ead750437f970fdf2d4e08392"
+      },
+      {
+        "name": "LeanEinstein.Stage2.FreeDiracSector.lattice",
+        "path": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+        "lines": [
+          26,
+          28
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c1c51f0d05e25e94cf640f13ec090f243bf644f1101f21aa6faceef6679fb1da"
+      },
+      {
+        "name": "LeanEinstein.Stage2.FreeDiracSector.modeAction",
+        "path": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+        "lines": [
+          42,
+          47
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "9f35c755acbfd9986117d6dbcb8272dcea5acad5cc0fd2d89f847ff5d3da3635"
+      },
+      {
+        "name": "LeanEinstein.Stage2.FreeDiracSector.ModeCertificate",
+        "path": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+        "lines": [
+          57,
+          70
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2419327509f29c6e2014ac701ff06260fa89a43836050f4d57978adaea18ede1"
+      },
+      {
+        "name": "LeanDirac.periodicNativeTangentState",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean",
+        "lines": [
+          80,
+          92
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "522e0acb86c9d86976126a6cd432feb510e33655719c8c510475e71ed031a74a"
+      },
+      {
+        "name": "LeanDirac.periodicNativeTangentVelocity",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean",
+        "lines": [
+          94,
+          103
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "822a7c6bb40a86cd5dddb1bf89cf0e65391a3102da547ae1a039f935e9b71dfe"
+      },
+      {
+        "name": "LeanDirac.periodicFullNativeTangentEmbed",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean",
+        "lines": [
+          105,
+          113
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "85d30575b10cede4eb4ea3b126f72210d17df39d27f672f9fb0865fc6c1f8b45"
+      },
+      {
+        "name": "LeanDirac.periodicNativeTransverseTangentGenerator",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean",
+        "lines": [
+          115,
+          137
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "7ace95752b8c4f417cd4259e684c9929afd94f9750c85a289c65fe07d5a07a88"
+      },
+      {
+        "name": "LeanDirac.PeriodicC19FourierMode",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+        "lines": [
+          38,
+          48
+        ],
+        "kind": "structure",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "ec61a2c78123fb6ca25c55e60320ba5d4a0c830359f0c810786a9e1cf12389a5"
+      },
+      {
+        "name": "LeanDirac.periodicModeField",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+        "lines": [
+          140,
+          145
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "71fab875a982e32ca1f3bd0a4ae10c2c6fcecaa86e9104453a1352e19a4fba7a"
+      },
+      {
+        "name": "LeanDirac.periodicModeState",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+        "lines": [
+          147,
+          154
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "8f20fa2a24f12d5f0711b227ac4275fc52fef5d35e94cbfc9e1c714616fe8195"
+      },
+      {
+        "name": "LeanDirac.periodicModeVelocity",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+        "lines": [
+          156,
+          163
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "49a7b11cbb9fa00f744b175bf31cbaa0f8a0664e31695f954bf94633a2e2f952"
+      },
+      {
+        "name": "LeanDirac.periodicSiteCount",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+        "lines": [
+          165,
+          167
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "e0b1bb36c19addf94c859abc6ce5e62a8dee107ac103e909ee5b0f95cd85b7ba"
+      },
+      {
+        "name": "LeanDirac.periodicC19LinearizedAcceleration",
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+        "lines": [
+          461,
+          469
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "e1befdec5c4c62ea75b7b421f5fe6dae5ea9d778e355a862d7957c7c6e4fc42b"
+      },
+      {
+        "name": "LeanDirac.uniformContinuumPx",
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "lines": [
+          44,
+          46
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c1ab1ef2d706b142a95cae8e904cd514c983e3aee052b6e80fbd61d63e164cc5"
+      },
+      {
+        "name": "LeanDirac.uniformContinuumPy",
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "lines": [
+          48,
+          50
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "cacb9d869acb172e80df03554878d40acbc1401dbf4533cdcc4f20094e232f69"
+      },
+      {
+        "name": "LeanDirac.uniformContinuumPz",
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "lines": [
+          52,
+          54
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b489e9c17055a58ea0940326e13c3b26c17972ed0494a8faa0fd14643528da88"
+      },
+      {
+        "name": "LeanDirac.cubicalUpperEmbedding",
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "lines": [
+          88,
+          93
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "0db28d309f377a3b0f2f097584fd2e53af350896081910fb3d4fdecd7fafacca"
+      },
+      {
+        "name": "LeanDirac.cubicalSpatialLower",
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "lines": [
+          95,
+          102
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c8fca2bfd4a1f8f9b7527aa7f0467cb6cde8afb8855ee228b37ed4ec86f4728b"
+      },
+      {
+        "name": "LeanDirac.cubicalPhaseLower",
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "lines": [
+          104,
+          109
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f929dc179353d30f7e4b56b05338e3865a886b64f408a283bd8083d94d330dc7"
+      },
+      {
+        "name": "LeanDirac.cubicalPhaseReadout",
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "lines": [
+          127,
+          135
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "a44f175364e2d1253a9c3cf89c15094681985444dbaf5c1c9a187edf35374ca5"
+      },
+      {
+        "name": "LeanDirac.uniformActionToStandardDirac",
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "lines": [
+          137,
+          144
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f2938d625a5e67ff0a05993f60e1637b83b55dbe3bff5df5d3228795dbe96dbe"
+      },
+      {
+        "name": "LeanDirac.negativeFlavorCoordinateRead",
+        "path": "LeanPool/LatticeDiracDerivation/NativeC19CliffordRoot.lean",
+        "lines": [
+          473,
+          479
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b771623c9221f9f5d78485ee4c2b88c7ee04eda34ead50ff6f5f27c11788f2c4"
+      },
+      {
+        "name": "LeanDirac.orientedCubicalSpatialCoordinates",
+        "path": "LeanPool/LatticeDiracDerivation/NativeC19CliffordRoot.lean",
+        "lines": [
+          488,
+          494
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f19b1e10278ae0683e8adee7e3a14c5943acba18ac7535770be1d18c05b74c94"
+      },
+      {
+        "name": "LeanDirac.uniformPlaneWaveSpatialDerivative",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumCurrentBridge.lean",
+        "lines": [
+          161,
+          165
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2e2b5340999192bdda1c6cb782add980344ff200e3aac34729104e9909f1b87c"
+      },
+      {
+        "name": "LeanDirac.UniformCell2",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          36,
+          37
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "920d16f3365df10934127d56e3a1fd606ea58c73fa3128efa7123beb6d31b683"
+      },
+      {
+        "name": "LeanDirac.UniformTwoChannelPhase",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          38,
+          39
+        ],
+        "kind": "abbrev",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "83243577c584fe96393a192b5d4f9f9500caab43fc47bb1a6b3e3b2e246a4886"
+      },
+      {
+        "name": "LeanDirac.uniformCell2Density",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          158,
+          160
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "b7d01445d5a8f82f6dfa48e73f2d633e068cf0737adb7c5dafffbc4959656e12"
+      },
+      {
+        "name": "LeanDirac.uniformVacuumModalSquare",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          166,
+          168
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "77dd7b14b1e59108239d4c2658e71c06548886e5e151c46a91e31f43e1f62afe"
+      },
+      {
+        "name": "LeanDirac.uniformVacuumModalKinetic",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          170,
+          172
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "0ce954c858f79f7e3dba3eaa14eac8948505ae856fb6953eb11f9b2818fe3c0e"
+      },
+      {
+        "name": "LeanDirac.uniformVacuumModalPotential",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          174,
+          178
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3ad2f97c914d28b1c9ccd10669788b6d16838536278deed74f3ffb8492b9875c"
+      },
+      {
+        "name": "LeanDirac.uniformVacuumModalLagrangian",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          180,
+          185
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3da4da47736084d8adfa735998e152299fc278f7766184f9266867e6cdcb55bb"
+      },
+      {
+        "name": "LeanDirac.uniformVacuumModalAcceleration",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          355,
+          360
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "114af3a3bddfcb1c56fec5d8d263c731f04ae2128c74dbf5436b5d6e96276cca"
+      },
+      {
+        "name": "LeanDirac.uniformVacuumNativeGenerator",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          377,
+          381
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "3a9dc8ba555039db4cd002a301358d69e0e30fce47673b4081e6dac4bb36e325"
+      },
+      {
+        "name": "LeanDirac.uniformVacuumContinuumAcceleration",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          383,
+          388
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "c58d1600575e4da83c605ad78f537ed4c4a25059b4bb374d43bb45e1223502e3"
+      },
+      {
+        "name": "LeanDirac.uniformVacuumContinuumGenerator",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "lines": [
+          390,
+          394
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "f83dbf2227327eaebb39f9f063dc53a4c97fda4c84cb88dfaa466ed60b0db39d"
+      },
+      {
+        "name": "LeanDirac.uniformTransverseState",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumTangent.lean",
+        "lines": [
+          79,
+          86
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "5faba431b3a60e6b4771f68fa1ea69d3fe602400e46180768af4255018d5cda0"
+      },
+      {
+        "name": "LeanDirac.uniformTransverseVelocity",
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumTangent.lean",
+        "lines": [
+          88,
+          95
+        ],
+        "kind": "def",
+        "attributes": [],
+        "derives": [],
+        "source_sha256": "2572df7bb5f0110ae8ba16ed74aee5d948da614663cce38945f06b87656057c4"
+      }
+    ],
+    "challenge_lines": 962,
+    "definitions_lines": 927,
+    "target_sha256": "7c9304390b46b690ca3d64e4eca4c540ee0afef9553bd9cd7340f38d03ef807c"
+  },
+  "review_validation": {
+    "base_branch": "dc053d2dd1c509c9ad4b2eed3781c3d26577c815",
+    "accepted_source_commit": "e17b20495593b6877267a3fdd9856c17959b4e30",
+    "retained_module_bytes_verified": 31,
+    "unmodified_modules_exact": 54,
+    "moved_declaration_kinds": {
+      "abbrev": 27,
+      "def": 180,
+      "theorem": 5,
+      "structure": 9,
+      "inductive": 1
+    },
+    "shared_definition_executable_prefix_equal": true,
+    "challenge_lines": 962,
+    "challenge_bytes": 45219,
+    "shared_lines": 929,
+    "shared_no_sorry_or_target": true,
+    "target_unchanged_sha256": "7c9304390b46b690ca3d64e4eca4c540ee0afef9553bd9cd7340f38d03ef807c",
+    "retained_modules": [
+      {
+        "path": "LeanPool/C19Core/C19Fourier.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "73b4ffe396a354996eebf666430c08af9445989d5a072ac8ffd32376253e9381"
+      },
+      {
+        "path": "LeanPool/C19Core/C19Geometry.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "1db9306cdd44da7d444571ec0957635adc87c47088185be93e720be48e7792bf"
+      },
+      {
+        "path": "LeanPool/C19Core/Differential.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "f92f0afeeaf99e2f28338caa9c149e78db7d755f645c014f81983b0f6c62874d"
+      },
+      {
+        "path": "LeanPool/C19Core/ExteriorArea.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "63694dcce1118f0c3fcd4a0a226c764dd2e913147717c283a98e2de52e13f1af"
+      },
+      {
+        "path": "LeanPool/C19Core/Foundation.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "7c70154b617b27f0c163db197eb6ba25cb0162e845721229819949639ea37606"
+      },
+      {
+        "path": "LeanPool/C19Core/Incident.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "002551cd5daeac0816ef43a1ede703ce13a68f733bafeec05369ae7f2c7d4f78"
+      },
+      {
+        "path": "LeanPool/C19Core/OrbitTools.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "4b88e86b8bf6799a4a837dd218111dc56637b565c7164bf3108c88e2f239bbaf"
+      },
+      {
+        "path": "LeanPool/C19Core/Stationarity.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "93d7ec7d2c594f129bbbdc6cb6078c76cc2c37f087d019d4f475fc2120fc3397"
+      },
+      {
+        "path": "LeanPool/C19Core/V37Substrate.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "fbc2823e0f2b0db70c1cb13212a6d1f42d6eb480c3ae46e3fd7115071280ab44"
+      },
+      {
+        "path": "LeanPool/C19Core/VariationalTools.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "835faf55017c0210cd881bdc0e1c682d226bb29cdd341fcbb48f61dcab1abfea"
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "f02082a25a11c37d0d827c47d47e3282399fd8c85cadb4e26d6a15264d085c60"
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "162c701e559840ba425e55c9a0e3e2bf8d748e71332257f9d7b20eb36b5e9ac3"
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "c72f4ddedcf09244aa9910ca0d5104411dd823fc1dd77e1952cd7b8d777fc190"
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/Extended.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "1595f3d705be4816dfd11b782750332ccddbd8e6370aeff7b877325978062a0d"
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/PopulatedFamily.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "448f4d706161715ff4c7222a4d6499194203a36334f3a37286f2b2c26a17850f"
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/SolidBallClock.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "fac372673b6bfb48afb7f2b4af1947362c6e691c26d4147397ab47425178434a"
+      },
+      {
+        "path": "LeanPool/C19FieldSectors/Stage2/SolidBody.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "f02691688a06a520882e48b309a65c11c325f2f30b3db179a38c1cabc920b7ed"
+      },
+      {
+        "path": "LeanPool/C19Maxwell/ApprovedLight.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "47783d6065b4c30616abc88f6b59ccf674a932ca2c7e039165aee2deaf29c157"
+      },
+      {
+        "path": "LeanPool/C19Maxwell/Corkscrew.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "cad691713895f6c76182e51b756d6ca5008cae2c93c59d754b7270928119d5dc"
+      },
+      {
+        "path": "LeanPool/C19Maxwell/FaceDifferences.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "e701e5eb927d5ae01958bd5be4ffae75e87a9732bce3aba1d440dd6f9be117d2"
+      },
+      {
+        "path": "LeanPool/C19Maxwell/Maxwell.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "5d66cf75d4d8c04f93aa60edba209abda2ab4c6744b1f77a1424269501f71ece"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "c6a089d4a7b36689d85a92bde0111267edc8acd0a1785e1f36e2cbad890b1000"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "7bd7832237c9a2de6113b545126fe631228bd05c65fe100d72987c2a3e229aa0"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "fc799b888bfcb1df43a5e263113dd1fb69cd862ba705064ee1f0493765166de7"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "c6d3ee37f53660c5ec1ae185092ed0dd225dc9068836d9f14aaf58c94a54f154"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "be6d040e4b32a599f222d736183e9ebf2156589df7d12a1253ab304bb0e0a114"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "4d351c8d665f0d408c96fe3689280f9284eb55ae27d4926c7e7f680831b11249"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/NativeC19CliffordRoot.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "55c0611157367ad4acec12f2a3bf8b4fe0fa66928bdcd3664b917023de5e354b"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumCurrentBridge.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "15ffaa666075b5c250735ec4456f31325ff7320a032e4f322e97934402e19313"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "180883d14372b34b312461feba776d2fd3d014df79f033dafc5c32890e8fde94"
+      },
+      {
+        "path": "LeanPool/LatticeDiracDerivation/UniformVacuumTangent.lean",
+        "exact_outside_removed_spans_and_one_import": true,
+        "retained_sha256": "f3f2cea3875163809be4445a992722c80c421f37ec9a89bf16216d1aae12ce46"
+      }
+    ],
+    "status": "private source-only unverified prototype; actual hosted proof and exact official comparator mandatory"
+  },
+  "prior_auxiliary_diagnosis": {
+    "source_run": 53183544409,
+    "official_first_mismatch_run": 53181903181,
+    "direct_normalized_auxiliary_pairs_equal": 56,
+    "generated_name_only_differences": 67,
+    "generated_auxiliary_names_only": 55,
+    "source_context_fix": "Stage1Native.potential now restores original variable {Site Edge : Type}"
+  }
+}

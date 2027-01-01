@@ -1,6 +1,6 @@
 version: "v0.4"
 project:
-  name: "One Action, Many Laws: Three Machine-Checked Electromagnetic, Quantum and Gravitational Clock Readouts"
+  name: "One Action, Three Laws: Maxwell, Free Dirac and Inverse-Distance Clock Response"
   description: >-
     A scoped formal comparison of light, free Dirac and inverse-distance
     clock-response readouts from one reciprocal two-field lattice action.
@@ -15,7 +15,9 @@ project:
     long-wave propagation speed. A prepared populated rotating
     solid ball has positive native energy, mesh-convergent energy and
     clock-dent readouts, and an inverse-distance far-field coefficient.
-    These are distinct preparations; they do not establish simultaneous
+    The compared clock is the explicitly defined magnitude deficit; a separate
+    linked material phase-rate result applies on a prepared point history and
+    is not selected here. These are distinct preparations; they do not establish simultaneous
     nonlinear interacting solutions or empirical physical validation.
   authors:
     - "Greg D. Partin"
@@ -56,10 +58,25 @@ sources:
     type: "paper"
     relationship: "background"
     note: "Prior general asymptotics of discrete Green functions, including Newtonian distance dependence."
+  - title: "Quantum cellular automata and free quantum field theory"
+    authors: ["Giacomo M. D'Ariano", "Paolo Perinotti"]
+    id: "https://arxiv.org/abs/1608.02004"
+    type: "paper"
+    relationship: "background"
+    note: "Prior common discrete quantum-automaton route to Weyl, Dirac and Maxwell dynamics in the relativistic limit. The contribution here is not priority over discrete recovery, but exact proof bridges from the specified reciprocal nonlinear two-field action and distinct preparations."
+  - title: "Emergent gravitational dynamics from multi-Bose-Einstein-condensate hydrodynamics?"
+    authors: ["Lorenzo Sindoni"]
+    id: "10.1103/PhysRevD.83.024022"
+    type: "paper"
+    relationship: "background"
+    note: "Prior multicomponent analogue emergent Newtonian response with long-range potential and quasiparticle coupling under a weaker equivalence principle. Here the admitted rotating prepared family gives a first-order clock response, not a calibrated gravity force or equivalence-principle proof."
 related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/blob/e17b20495593b6877267a3fdd9856c17959b4e30/LeanPool/C19Newton/Phase.lean#L93"
+    relationship: "other"
+    note: "Separate accepted measured two-layer material phase cosine strength derivative on the prepared point-source history, proportional to the clock derivative. Supporting physical-readout work, not a compared declaration or independent calibration."
   - id: "https://github.com/LeanPool/lean-pool/blob/e17b20495593b6877267a3fdd9856c17959b4e30/LeanPool/C19FieldSectors/Stage2/ThreeSectors.lean"
     relationship: "adapts"
-    note: "Exact accepted module-system proof by G. D. Partin, adapted by LeanPool contributors. The complete relevant proof module closure is included verbatim in this submission, with upstream copyright, license and notice. The Solution imports this local substantive proof; the independent Challenge imports only Mathlib. The upstream accepted port is Apache 2.0 and the new adapter remains MIT."
+    note: "Exact accepted module-system proof by G. D. Partin, adapted by LeanPool contributors. The relevant accepted proof source closure is included with upstream copyright, license and notice. A source adaptation centralizes 222 explicitly declared native definitions/helpers in an identical standalone prefix for the Solution; the independent Challenge imports only Mathlib. 31 modules remove only duplicate moved declarations and import the prefix; all retained source bytes were checked, and 54 source modules remain byte-identical. The upstream accepted port is Apache 2.0 and the new adapter remains MIT."
   - id: "https://github.com/gpartin/C19FieldSectors/tree/9ce60bf34ba70cedf385eb24b9fa91f74fc22159"
     relationship: "adapts"
     note: "Exact current substantive owner proof before module-system migration and statement adapter."
@@ -104,7 +121,7 @@ automation:
     - method: "agent"
       models: []
       framework: "ChatGPT and Codex-assisted Lean development and source adapter"
-      tool_setup: "Pinned Lean 4.37.0, Mathlib and verbatim accepted LeanPool substantive source closure; hosted Lean, Comparator and axiom audit."
+      tool_setup: "Pinned Lean 4.37.0, Mathlib and source-adapted accepted LeanPool substantive proof closure; hosted Lean, Comparator and axiom audit."
       prompting_notes: "Human-directed research, source-based proof adaptation, exact definitions, distinct preparations and claim limits. Earlier exact model identifiers were not recorded."
   notes: >-
     Greg D. Partin directed the mathematical investigation. AI assistants

@@ -327,7 +327,7 @@ jobs:
             | none => false
             | some idx =>
               let r := env.header.moduleNames[idx.toNat]!.getRoot
-              r == `LeanPool || r == `PalomarC19ThreeSectorsChallenge || r == `PalomarC19ThreeSectorsSolution
+              r == `LeanPool || r == `PalomarC19ThreeSectorsChallenge || r == `PalomarC19ThreeSectorsSolution || r == `PalomarC19ThreeSectorsNativeDefinitions
           run_cmd do
             let env ← getEnv
             let roots : List String := NAMES

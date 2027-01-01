@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.C19FieldSectors.Stage2.C19Green
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.PolarCoord
@@ -22,13 +24,7 @@ namespace LeanEinstein
 noncomputable section
 open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology MeasureTheory Set
 
-/-- Diagonal and adjacent-slice coefficients of the C19 Fourier operator. -/
-def c19SliceDiagonal (x y : ℝ) : ℝ :=
-  (2/3)*(6-Real.cos x-Real.cos y-Real.cos x*Real.cos y)
 
-/-- Coefficient coupling adjacent axial slices at fixed transverse frequencies. -/
-def c19SliceAdjacent (x y : ℝ) : ℝ :=
-  (2/3)*(1+Real.cos x+Real.cos y)
 
 private theorem sum_c19_offsets (f : ℤ → ℤ → ℤ → ℝ) :
     (∑ n : C19Neighbor, normalizedWeight n * f (c19Coord 0 n) (c19Coord 1 n) (c19Coord 2 n)) =
@@ -76,16 +72,8 @@ theorem c19_slice_gap (x y : ℝ) (hx : |x| ≤ Real.pi) (hy : |y| ≤ Real.pi)
   rw [Real.cos_pi, mul_neg_one, sub_neg_eq_add] at hπ
   exact abs_lt.mpr ⟨by linarith, by linarith⟩
 
-/-- The bounded root of the adjacent-slice recurrence. The argument `b`
-    is signed, so this formula also covers momenta with negative coupling. -/
-def latticeSliceDiscriminant (a b : ℝ) : ℝ := Real.sqrt (a^2-b^2)
 
-/-- Root used for the decaying solution of the axial slice recurrence. -/
-def latticeSliceRoot (a b : ℝ) : ℝ := b/(a+latticeSliceDiscriminant a b)
 
-/-- Axial Green sequence obtained from the slice root and discriminant. -/
-def latticeSliceGreen (a b : ℝ) (n : ℤ) : ℝ :=
-  (latticeSliceRoot a b) ^ n.natAbs / latticeSliceDiscriminant a b
 
 theorem lattice_slice_discriminant_pos {a b : ℝ} (hab : |b| < a) :
     0 < latticeSliceDiscriminant a b := by
@@ -241,22 +229,12 @@ theorem c19_slice_root_majorant (x y : ℝ) (hx : |x| ≤ Real.pi) (hy : |y| ≤
   exact hFirst.trans ((by linarith : 1-d/(a+d) ≤ -(max |x| |y|/(12*Real.pi))+1).trans
     (Real.add_one_le_exp _))
 
-/-- Closed frequency interval from −π to π. -/
-def c19FrequencyInterval : Set ℝ := Icc (-Real.pi) Real.pi
 
-/-- Product of the two transverse frequency intervals. -/
-def c19FrequencySquare : Set (ℝ × ℝ) := c19FrequencyInterval ×ˢ c19FrequencyInterval
 
-/-- Axial Green sequence at a given transverse frequency and diagonal shift. -/
-def c19ShiftedFrequencySlice (shift : ℝ) (p : ℝ × ℝ) (n : ℤ) : ℝ :=
-  latticeSliceGreen (c19SliceDiagonal p.1 p.2+shift) (c19SliceAdjacent p.1 p.2) n
 
 /-- Axial frequency slice at zero shift. -/
 abbrev c19FrequencySlice := c19ShiftedFrequencySlice 0
 
-/-- Transverse cosine factors multiplied by the shifted axial Green sequence. -/
-def c19ShiftedSliceWave (shift : ℝ) (p : ℝ × ℝ) (i : CubicSite) : ℝ :=
-  Real.cos ((i 0 : ℝ)*p.1)*Real.cos ((i 1 : ℝ)*p.2)*c19ShiftedFrequencySlice shift p (i 2)
 
 /-- Slice wave for the unshifted radial operator. -/
 abbrev c19SliceWave := c19ShiftedSliceWave 0
@@ -343,12 +321,7 @@ private theorem c19_shifted_slice_wave_radial (shift : ℝ) (p : ℝ × ℝ) (i 
     one_mul, neg_mul, Real.cos_add, Real.cos_neg, Real.sin_neg, sub_eq_add_neg]
   ring
 
-/-- Partial Fourier inversion of the exact radial operator. -/
-def c19ShiftedSliceKernel (shift : ℝ) (i : CubicSite) : ℝ :=
-  (∫ p in c19FrequencySquare, c19ShiftedSliceWave shift p i)/(2*Real.pi)^2
 
-/-- Unshifted kernel obtained by transverse Fourier inversion. -/
-abbrev c19SliceKernel := c19ShiftedSliceKernel 0
 
 private theorem c19_frequency_integral_cos (n : ℤ) :
     (∫ x in c19FrequencyInterval, Real.cos ((n : ℝ)*x)) =

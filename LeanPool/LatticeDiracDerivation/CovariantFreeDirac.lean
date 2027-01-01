@@ -12,6 +12,8 @@ the permission granted by that license.
 
 module
 
+public import PalomarC19ThreeSectorsNativeDefinitions
+
 public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
 
 /-!
@@ -31,20 +33,8 @@ namespace LeanDirac
 open Complex BigOperators
 noncomputable section
 
-/-- The time-like gamma operator is the cubical degree grading. -/
-def cubicalGammaTime (z : CubicalCell4) : CubicalCell4 :=
-  cubicalStandardBeta z
 
-/-- Coordinate form of the incidence-derived spatial alpha operator. -/
-def cubicalAlpha (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
-  match axis with
-  | 0 => cubicalStandardAlphaX z
-  | 1 => cubicalStandardAlphaY z
-  | _ => cubicalStandardAlphaZ z
 
-/-- `gamma ^ j = beta alpha ^ j`, derived from the same cubical operators. -/
-def cubicalGammaSpace (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
-  cubicalGammaTime (cubicalAlpha axis z)
 
 theorem cubical_gamma_time_square (z : CubicalCell4) :
     cubicalGammaTime (cubicalGammaTime z) = z := by
@@ -86,17 +76,6 @@ theorem cubical_gamma_space_anticommute
         cubicalStandardBeta, cubicalStandardAlphaX,
         cubicalStandardAlphaY, cubicalStandardAlphaZ]
 
-/-- The displayed covariant residual
-`(i gamma ^ 0 d_t + i c gamma ^ j d_j - m) z`. -/
-def cubicalCovariantDiracResidual
-    (mass : ℝ) (z timeDerivative : CubicalCell4)
-    (spatialDerivative : Fin 3 → CubicalCell4) : CubicalCell4 :=
-  fun component =>
-    I * cubicalGammaTime timeDerivative component +
-      I * ∑ axis : Fin 3,
-        (c19ContinuumSpeed : ℂ) *
-          cubicalGammaSpace axis (spatialDerivative axis) component -
-      (mass : ℂ) * z component
 
 /-- Multiplying the covariant residual by `gamma ^ 0` recovers exactly `i`
 times the difference between the proposed time derivative and the already
