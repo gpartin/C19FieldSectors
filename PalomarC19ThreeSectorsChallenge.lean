@@ -5,91 +5,6 @@ public import Mathlib
 It states a precise projection of the original target, retaining all three core sectors.
 The source snapshot is not a registry entry or experimental validation. -/
 @[expose] public section
-namespace LeanEinstein.V37Substrate
-noncomputable section
-open BigOperators
-/-- Three complex field components at a lattice site. -/ abbrev C3 := Fin 3 → ℂ
-/-- Fixed native vacuum scale, not an SI calibration. -/ def chi0 : ℝ := 19
-def kappa : ℝ := 19
-structure State (Site : Type) where
-  psi : Site → C3
-  chi : Site → C3
-structure Velocity (Site : Type) where
-  psiDot : Site → C3
-  chiDot : Site → C3
-def density (v : C3) : ℝ :=
-  ∑ component, Complex.normSq (v component)
-def difference (u v : C3) : C3 :=
-  fun component => v component - u component
-def wedge (u v : C3) : C3
-  | 0 => u 0 * v 1 - u 1 * v 0
-  | 1 => u 0 * v 2 - u 2 * v 0
-  | _ => u 1 * v 2 - u 2 * v 1
-abbrev C19Neighbor := Fin 18
-/-- Integer offset of one of the eighteen noncentral directed neighbours. -/ def c19Coord (axis : Fin 3) (neighbor : C19Neighbor) : ℤ :=
-  match neighbor.val, axis.val with
-  | 0, 0 => 1 | 1, 0 => -1 | 2, 1 => 1 | 3, 1 => -1
-  | 4, 2 => 1 | 5, 2 => -1
-  | 6, 0 => -1 | 6, 1 => -1
-  | 7, 0 => -1 | 7, 1 => 1
-  | 8, 0 => 1 | 8, 1 => -1
-  | 9, 0 => 1 | 9, 1 => 1
-  | 10, 0 => -1 | 10, 2 => -1
-  | 11, 0 => -1 | 11, 2 => 1
-  | 12, 0 => 1 | 12, 2 => -1
-  | 13, 0 => 1 | 13, 2 => 1
-  | 14, 1 => -1 | 14, 2 => -1
-  | 15, 1 => -1 | 15, 2 => 1
-  | 16, 1 => 1 | 16, 2 => -1
-  | 17, 1 => 1 | 17, 2 => 1
-  | _, _ => 0
-/-- Face weight two, edge weight one. -/ def c19Weight (neighbor : C19Neighbor) : ℝ :=
-  if neighbor.val < 6 then 2 else 1
-/-- Reciprocal opposite direction. -/ def c19Reverse (neighbor : C19Neighbor) : C19Neighbor :=
-  ⟨match neighbor.val with
-    | 0 => 1 | 1 => 0 | 2 => 3 | 3 => 2 | 4 => 5 | 5 => 4
-    | 6 => 9 | 7 => 8 | 8 => 7 | 9 => 6
-    | 10 => 13 | 11 => 12 | 12 => 11 | 13 => 10
-    | 14 => 17 | 15 => 16 | 16 => 15 | _ => 14,
-    by
-      have h := neighbor.isLt
-      interval_cases neighbor.val <;> decide⟩
-theorem c19_reverse_coord (axis : Fin 3) (neighbor : C19Neighbor) :
-    c19Coord axis (c19Reverse neighbor) = -c19Coord axis neighbor := by
-  fin_cases axis <;> fin_cases neighbor <;> rfl
-/-- A reciprocal lattice geometry with exactly the declared directions. -/ structure C19Lattice (Site : Type) where
-  neighbor : Site → C19Neighbor → Site
-  neighbor_reverse : ∀ site direction,
-    neighbor (neighbor site direction) (c19Reverse direction) = site
-abbrev C19Edge (Site : Type) := Site × C19Neighbor
-abbrev PeriodicCubicSite (L : ℕ) := Fin 3 → ZMod L
-def periodicC19Neighbor (L : ℕ) (site : PeriodicCubicSite L)
-    (neighbor : C19Neighbor) : PeriodicCubicSite L :=
-  fun axis => site axis + (c19Coord axis neighbor : ℤ)
-theorem periodic_c19_neighbor_reverse (L : ℕ)
-    (site : PeriodicCubicSite L) (neighbor : C19Neighbor) :
-    periodicC19Neighbor L (periodicC19Neighbor L site neighbor)
-      (c19Reverse neighbor) = site := by
-  funext axis
-  simp [periodicC19Neighbor, c19_reverse_coord]
-def periodicC19Geometry (L : ℕ) : C19Lattice (PeriodicCubicSite L) where
-  neighbor := periodicC19Neighbor L
-  neighbor_reverse := periodic_c19_neighbor_reverse L
-/-- Equal kinetic weights for the two complex triplet fields in the finite action. -/ def kinetic [Fintype S] (v : Velocity S) : ℝ :=
-  (∑ i, density (v.psiDot i)) / 2 + 1 * (∑ i, density (v.chiDot i)) / 2
-/-- Sixth-power radial potential at the fixed native vacuum scale. -/ def radialWell (y : ℝ) : ℝ := (y - chi0^2)^6 / (4 * chi0^8)
-/-- Full finite onsite, cross-area, and direct substrate bond potential. -/ def potential [Fintype S] (g : C19Lattice S) (q : State S) : ℝ :=
-  (∑ i, (radialWell (density (q.chi i)) +
-    density (q.chi i) * density (q.psi i) / 2 + density (q.psi i)^2 / 4)) +
-  (∑ e : C19Edge S, c19Weight e.2 / (2 * chi0^2) * density
-    (difference (wedge (q.chi e.1) (q.psi e.1))
-      (wedge (q.chi (g.neighbor e.1 e.2)) (q.psi (g.neighbor e.1 e.2))))) +
-  ∑ e : C19Edge S, c19Weight e.2 / 2 * density
-    (difference (q.chi e.1) (q.chi (g.neighbor e.1 e.2)))
-/-- The finite native Lagrangian, kinetic minus potential. -/ def action [Fintype S] (g : C19Lattice S) (q : State S) (v : Velocity S) : ℝ :=
-  kinetic v - potential g q
-end
-end LeanEinstein.V37Substrate
 namespace LeanDirac
 variable {Site : Type} {Edge : Type*}
 noncomputable section
@@ -201,6 +116,68 @@ def periodicC19Geometry (L : ℕ) : C19Lattice (PeriodicCubicSite L) where
   neighbor := periodicC19Neighbor L
   neighbor_reverse := periodic_c19_neighbor_reverse L
 end LeanDirac
+namespace LeanEinstein.V37Substrate
+noncomputable section
+open BigOperators
+/-- Three complex field components at a lattice site. -/ abbrev C3 := Fin 3 → ℂ
+/-- Fixed native vacuum scale, not an SI calibration. -/ def chi0 : ℝ := 19
+def kappa : ℝ := 19
+structure State (Site : Type) where
+  psi : Site → C3
+  chi : Site → C3
+structure Velocity (Site : Type) where
+  psiDot : Site → C3
+  chiDot : Site → C3
+def density (v : C3) : ℝ :=
+  ∑ component, Complex.normSq (v component)
+def difference (u v : C3) : C3 :=
+  fun component => v component - u component
+def wedge (u v : C3) : C3
+  | 0 => u 0 * v 1 - u 1 * v 0
+  | 1 => u 0 * v 2 - u 2 * v 0
+  | _ => u 1 * v 2 - u 2 * v 1
+abbrev C19Neighbor := Fin 18
+def c19Coord (axis : Fin 3) (neighbor : C19Neighbor) : ℤ :=
+  LeanDirac.c19Coord axis neighbor
+def c19Weight (neighbor : C19Neighbor) : ℝ :=
+  LeanDirac.c19Weight neighbor
+def c19Reverse (neighbor : C19Neighbor) : C19Neighbor :=
+  LeanDirac.c19Reverse neighbor
+theorem c19_reverse_coord (axis : Fin 3) (neighbor : C19Neighbor) :
+    c19Coord axis (c19Reverse neighbor) = -c19Coord axis neighbor :=
+  LeanDirac.c19_reverse_coord axis neighbor
+/-- A reciprocal lattice geometry with exactly the declared directions. -/ structure C19Lattice (Site : Type) where
+  neighbor : Site → C19Neighbor → Site
+  neighbor_reverse : ∀ site direction,
+    neighbor (neighbor site direction) (c19Reverse direction) = site
+abbrev C19Edge (Site : Type) := Site × C19Neighbor
+abbrev PeriodicCubicSite (L : ℕ) := Fin 3 → ZMod L
+def periodicC19Neighbor (L : ℕ) (site : PeriodicCubicSite L)
+    (neighbor : C19Neighbor) : PeriodicCubicSite L :=
+  LeanDirac.periodicC19Neighbor L site neighbor
+theorem periodic_c19_neighbor_reverse (L : ℕ)
+    (site : PeriodicCubicSite L) (neighbor : C19Neighbor) :
+    periodicC19Neighbor L (periodicC19Neighbor L site neighbor)
+      (c19Reverse neighbor) = site :=
+  LeanDirac.periodic_c19_neighbor_reverse L site neighbor
+def periodicC19Geometry (L : ℕ) : C19Lattice (PeriodicCubicSite L) where
+  neighbor := periodicC19Neighbor L
+  neighbor_reverse := periodic_c19_neighbor_reverse L
+/-- Equal kinetic weights for the two complex triplet fields in the finite action. -/ def kinetic [Fintype S] (v : Velocity S) : ℝ :=
+  (∑ i, density (v.psiDot i)) / 2 + 1 * (∑ i, density (v.chiDot i)) / 2
+/-- Sixth-power radial potential at the fixed native vacuum scale. -/ def radialWell (y : ℝ) : ℝ := (y - chi0^2)^6 / (4 * chi0^8)
+/-- Full finite onsite, cross-area, and direct substrate bond potential. -/ def potential [Fintype S] (g : C19Lattice S) (q : State S) : ℝ :=
+  (∑ i, (radialWell (density (q.chi i)) +
+    density (q.chi i) * density (q.psi i) / 2 + density (q.psi i)^2 / 4)) +
+  (∑ e : C19Edge S, c19Weight e.2 / (2 * chi0^2) * density
+    (difference (wedge (q.chi e.1) (q.psi e.1))
+      (wedge (q.chi (g.neighbor e.1 e.2)) (q.psi (g.neighbor e.1 e.2))))) +
+  ∑ e : C19Edge S, c19Weight e.2 / 2 * density
+    (difference (q.chi e.1) (q.chi (g.neighbor e.1 e.2)))
+/-- The finite native Lagrangian, kinetic minus potential. -/ def action [Fintype S] (g : C19Lattice S) (q : State S) (v : Velocity S) : ℝ :=
+  kinetic v - potential g q
+end
+end LeanEinstein.V37Substrate
 namespace LeanDirac
 variable {Site : Type} {Edge : Type*}
 noncomputable section
@@ -611,14 +588,11 @@ end Stage1Native
 namespace Stage1Native
 noncomputable section
 open BigOperators
-def c3RealPair (u v : C3) : ℝ :=
-  ∑ component, (u component * star (v component)).re
-def c3Add (u v : C3) : C3 := fun component => u component + v component
-def c3ScaleReal (a : ℝ) (u : C3) : C3 :=
-  fun component => (a : ℂ) * u component
-def c3Zero : C3 := fun _ => 0
-def c3Line (u v : C3) (eps : ℝ) : C3 :=
-  c3Add u (c3ScaleReal eps v)
+abbrev c3RealPair (u v : C3) : ℝ := LeanDirac.c3RealPair u v
+abbrev c3Add (u v : C3) : C3 := LeanDirac.c3Add u v
+abbrev c3ScaleReal (a : ℝ) (u : C3) : C3 := LeanDirac.c3ScaleReal a u
+abbrev c3Zero : C3 := LeanDirac.c3Zero
+abbrev c3Line (u v : C3) (eps : ℝ) : C3 := LeanDirac.c3Line u v eps
 end
 end Stage1Native
 namespace LeanEinstein.Stage1
@@ -789,13 +763,19 @@ def launch (p : Probe) := Corkscrew.history 1 p.hand (Real.sqrt 360) pitch₀ an
 def face (p : Probe) := Corkscrew.face 1 p.hand (Real.sqrt 360) pitch₀ angle₀
 end
 end LeanEinstein.ApprovedLight
+namespace LeanEinstein
+/-- The oriented antisymmetric components of three face-difference rows. -/
+def antisymmetricComponents {α : Type*} [Sub α] (differences : Fin 3 → Fin 3 → α) : Fin 3 → α :=
+  ![differences 1 2 - differences 2 1, differences 2 0 - differences 0 2,
+    differences 0 1 - differences 1 0]
+end LeanEinstein
 namespace LeanEinstein.Stage2.CorkscrewMaxwell
 noncomputable section
 open Stage1Native Stage1Native.SharedAction Corkscrew Filter Topology
 abbrev h := ApprovedLight.step
 abbrev F := ℕ → CubicSite → C3
-def shift (i : CubicSite) (axis : Fin 3) (s : ℤ) : CubicSite :=
-  fun j => i j + if j=axis then s else 0
+def shift (i : Fin 3 → ℤ) (axis : Fin 3) (s : ℤ) : Fin 3 → ℤ :=
+  fun j => i j + if j = axis then s else 0
 def E (p : ApprovedLight.Probe) : F := fun n i j =>
   -electric (ApprovedLight.face p j) h n (i 2)
 def B (p : ApprovedLight.Probe) : F := fun n i =>
@@ -804,8 +784,7 @@ def B (p : ApprovedLight.Probe) : F := fun n i =>
 def diff (forward : Bool) (v : CubicSite → C3) (i : CubicSite) (a j : Fin 3) :=
   if forward then v (shift i a 1) j-v i j else v i j-v (shift i a (-1)) j
 def curl (s : Bool) (v : CubicSite → C3) (i : CubicSite) : C3 :=
-  let D := diff s v i
-  ![D 1 2-D 2 1,D 2 0-D 0 2,D 0 1-D 1 0]
+  antisymmetricComponents (diff s v i)
 def divg (s : Bool) (v : CubicSite → C3) (i : CubicSite) :=
   diff s v i 0 0+diff s v i 1 1+diff s v i 2 2
 /-- All four staggered source-free Maxwell identities and the actual freely evolving approved history. -/ def LatticeMaxwell (p : ApprovedLight.Probe) : Prop :=
