@@ -1,6 +1,37 @@
 /- Copyright (c) 2026 G. D. Partin. MIT. Verification branch: independent statement surface. -/
 module
-public import Mathlib
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Order.FixedPoints
+public import Mathlib.Order.CompleteLatticeIntervals
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Data.Pi.Interval
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Analysis.Calculus.DSlope
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+public import Mathlib.Analysis.RCLike.Inner
 /-! This independent statement surface is undergoing hosted mechanical verification.
 It states a precise projection of the original target, retaining all three core sectors.
 The source snapshot is not a registry entry or experimental validation. -/
