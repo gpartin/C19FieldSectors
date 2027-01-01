@@ -4230,5 +4230,20 @@
     "generated_name_only_differences": 67,
     "generated_auxiliary_names_only": 55,
     "source_context_fix": "Stage1Native.potential now restores original variable {Site Edge : Type}"
+  },
+  "diagnostic_notation_deduplication": {
+    "compiler_run": 53184874555,
+    "adapted_path": "LeanPool/C19FieldSectors/Stage2.lean",
+    "adapted_lines_removed": [
+      22,
+      23
+    ],
+    "exact_scoped_notation": "scoped notation \"χref\" => (7565233 / 500000 : ℝ)",
+    "same_notation_in_shared_prefix": true,
+    "removed_doc_and_notation_sha256": "178e3e9b8b72f0f6687f9e25f1bb9da8e80e7ab3a10bb19ed99da578eeafe683",
+    "before_sha256": "f02082a25a11c37d0d827c47d47e3282399fd8c85cadb4e26d6a15264d085c60",
+    "after_sha256": "579d7ce415628a643ca87f6b609d045ef56e3430d654bc350ae0460634db025f",
+    "proof_statement_and_body_bytes_unchanged": true,
+    "reason": "Both identical scoped aliases were active after shared prefix import; compiler saw ambiguous identical real term. Remove only duplicate notation; remaining prefix has exact source notation."
   }
 }

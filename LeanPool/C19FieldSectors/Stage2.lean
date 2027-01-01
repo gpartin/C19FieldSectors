@@ -19,8 +19,6 @@ namespace LeanEinstein.Stage2
 noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37WeakSourceBalance
 
-/-- Radius of the rotating reference, fixed before measuring the source response. -/
-scoped notation "χref" => (7565233 / 500000 : ℝ)
 
 
 theorem cancellation : slope*D = K+bath/2 := by norm_num [slope,D,K,bath,w]
